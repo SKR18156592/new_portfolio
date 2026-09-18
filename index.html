@@ -1687,8 +1687,8 @@
             chatInput.value = '';
 
             try {
-                // Securely communicating with your active Vercel backend serverless function
-                const res = await fetch('https://new-portfolio-cppovq9ug-sr-8532.vercel.app/api/chat', {
+                // Using clean relative path since frontend and backend are hosted together on Vercel
+                const res = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ message: text })
