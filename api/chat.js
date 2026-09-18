@@ -40,31 +40,22 @@ export default async function handler(req, res) {
         
         Always answer questions accurately, warmly, and professionally on behalf of Suman based on this knowledge base.`;
 
-        // Try models with automatic fallback to prevent high-demand outages
-        const models = ['gemini-3.6-flash', 'gemini-1.5-flash'];
-        let data = null;
-        let success = false;
+        // Active production endpoint model
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
-        for (const model of models) {
-            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-            const apiRes = await fetch(endpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: message }] }],
-                    systemInstruction: { parts: [{ text: systemInstruction }] }
-                })
-            });
+        const apiRes = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: message }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            })
+        });
 
-            data = await apiRes.json();
-            if (apiRes.ok) {
-                success = true;
-                break;
-            }
-        }
+        const data = await apiRes.json();
 
-        if (!success) {
-            return res.status(200).json({ reply: `Gemini API Error: ${data?.error?.message || 'Service temporarily unavailable.'}` });
+        if (!apiRes.ok) {
+            return res.status(200).json({ reply: `Gemini API Error: ${data.error?.message || 'Unknown error'}` });
         }
 
         const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a response.";
