@@ -1,9 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
 export default async function handler(req, res) {
-    // Enable CORS for your GitHub Pages frontend
+    // Enable CORS for your frontend
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -17,7 +15,23 @@ export default async function handler(req, res) {
     }
 
     try {
-        const { message } = req.body;
+        // Safely parse the request body
+        let body = req.body;
+        if (typeof body === 'string') {
+            body = JSON.parse(body);
+        }
+        const message = body?.message;
+
+        if (!message) {
+            return res.status(400).json({ error: 'Message is required' });
+        }
+
+        const apiKey = process.env.GEMINI_API_KEY;
+        if (!apiKey) {
+            return res.status(500).json({ error: 'GEMINI_API_KEY is not configured on Vercel' });
+        }
+
+        const ai = new GoogleGenAI({ apiKey: apiKey });
 
         const systemInstruction = `You are Suman Kumar Raj's professional AI twin on his portfolio website. 
         Knowledge base:
@@ -32,7 +46,7 @@ export default async function handler(req, res) {
         Always answer accurately, warmly, and professionally on behalf of Suman.`;
 
         const response = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-2.0-flash',
             contents: message,
             config: {
                 systemInstruction: systemInstruction,
@@ -41,7 +55,7 @@ export default async function handler(req, res) {
 
         return res.status(200).json({ reply: response.text });
     } catch (error) {
-        console.error(error);
-        return res.status(500).json({ error: 'Failed to generate response' });
+        console.error('Server Error:', error);
+        return res.status(500).json({ error: error.message || 'Failed to generate response' });
     }
 }
