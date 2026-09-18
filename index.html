@@ -1656,22 +1656,51 @@
         chatToggle.addEventListener('click', toggleChat);
         chatClose.addEventListener('click', toggleChat);
 
+        // Lightweight Markdown formatter for clean chat output
+        function formatMarkdown(text) {
+            if (!text) return '';
+            return text
+                .replace(/### (.*?)\n/g, '<strong class="block text-studio-ink font-bold text-sm mt-2 mb-1">$1</strong>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\* (.*?)(?:\n|$)/g, '<div class="flex items-start gap-1.5 my-1"><span class="text-studio-ripe font-bold">•</span><span>$1</span></div>')
+                .replace(/\n/g, '<br>');
+        }
+
         function appendMessage(sender, text) {
             const isUser = sender === 'user';
             const msgDiv = document.createElement('div');
             msgDiv.className = `flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`;
             
+            // Apply markdown formatting for AI responses
+            const displayedText = isUser ? escapeHTML(text) : formatMarkdown(text);
+
             msgDiv.innerHTML = `
                 <div class="w-7 h-7 rounded-lg ${isUser ? 'bg-banana-400 text-studio-ink' : 'bg-studio-ink text-banana-400'} border-[1.5px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-bold">
                     ${isUser ? 'YOU' : 'AI'}
                 </div>
-                <div class="p-3.5 rounded-2xl ${isUser ? 'bg-banana-300 text-studio-ink' : 'bg-banana-200 text-studio-ink'} border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] max-w-[85%] leading-relaxed">
-                    ${text}
+                <div class="p-3.5 rounded-2xl ${isUser ? 'bg-banana-300 text-studio-ink' : 'bg-banana-200 text-studio-ink'} border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] max-w-[85%] leading-relaxed text-xs sm:text-sm">
+                    ${displayedText}
                 </div>
             `;
             chatMessages.appendChild(msgDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
+        // function appendMessage(sender, text) {
+        //     const isUser = sender === 'user';
+        //     const msgDiv = document.createElement('div');
+        //     msgDiv.className = `flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`;
+            
+        //     msgDiv.innerHTML = `
+        //         <div class="w-7 h-7 rounded-lg ${isUser ? 'bg-banana-400 text-studio-ink' : 'bg-studio-ink text-banana-400'} border-[1.5px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-bold">
+        //             ${isUser ? 'YOU' : 'AI'}
+        //         </div>
+        //         <div class="p-3.5 rounded-2xl ${isUser ? 'bg-banana-300 text-studio-ink' : 'bg-banana-200 text-studio-ink'} border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] max-w-[85%] leading-relaxed">
+        //             ${text}
+        //         </div>
+        //     `;
+        //     chatMessages.appendChild(msgDiv);
+        //     chatMessages.scrollTop = chatMessages.scrollHeight;
+        // }
 
         function sendPresetQuery(query) {
             chatInput.value = query;
