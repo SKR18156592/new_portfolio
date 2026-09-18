@@ -19,7 +19,8 @@ export default async function handler(req, res) {
             return res.status(200).json({ reply: "Configuration Error: GEMINI_API_KEY is missing in your Vercel Environment Variables." });
         }
 
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+        // Updated model endpoint
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
         const apiRes = await fetch(endpoint, {
             method: 'POST',
