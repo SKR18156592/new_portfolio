@@ -40,8 +40,8 @@ export default async function handler(req, res) {
         
         Always answer questions accurately, warmly, and professionally on behalf of Suman based on this knowledge base.`;
 
-        // Using the stable production v1 endpoint for gemini-1.5-flash
-        const endpoint = `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+        // Using the latest active production model endpoint (gemini-3.8-flash)
+        const endpoint = `https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
 
         const apiRes = await fetch(endpoint, {
             method: 'POST',
