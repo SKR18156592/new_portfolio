@@ -40,22 +40,31 @@ export default async function handler(req, res) {
         
         Always answer questions accurately, warmly, and professionally on behalf of Suman based on this knowledge base.`;
 
-        // Updated model endpoint to gemini-3.6-flash
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`;
+        // Try models with automatic fallback to prevent high-demand outages
+        const models = ['gemini-3.6-flash', 'gemini-1.5-flash'];
+        let data = null;
+        let success = false;
 
-        const apiRes = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: message }] }],
-                systemInstruction: { parts: [{ text: systemInstruction }] }
-            })
-        });
+        for (const model of models) {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            const apiRes = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: message }] }],
+                    systemInstruction: { parts: [{ text: systemInstruction }] }
+                })
+            });
 
-        const data = await apiRes.json();
+            data = await apiRes.json();
+            if (apiRes.ok) {
+                success = true;
+                break;
+            }
+        }
 
-        if (!apiRes.ok) {
-            return res.status(200).json({ reply: `Gemini API Error: ${data.error?.message || 'Unknown error'}` });
+        if (!success) {
+            return res.status(200).json({ reply: `Gemini API Error: ${data?.error?.message || 'Service temporarily unavailable.'}` });
         }
 
         const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a response.";
