@@ -1,3 +1,5 @@
+import OpenAI from "openai";
+
 export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -14,12 +16,13 @@ export default async function handler(req, res) {
             return res.status(400).json({ reply: "Please enter a message." });
         }
 
-        const apiKey = process.env.GEMINI_API_KEY;
+        const apiKey = process.env.OPENAI_API_KEY;
         if (!apiKey) {
-            return res.status(200).json({ reply: "Configuration Error: GEMINI_API_KEY is missing in your Vercel Environment Variables." });
+            return res.status(200).json({ reply: "Configuration Error: OPENAI_API_KEY is missing in your Vercel Environment Variables." });
         }
 
-        // Comprehensive knowledge base about Suman Kumar Raj
+        const openai = new OpenAI({ apiKey });
+
         const systemInstruction = `You are Suman Kumar Raj's professional AI twin on his portfolio website. 
         Here is your complete knowledge base about Suman:
         - Name: Suman Kumar Raj (Age 23)
@@ -40,27 +43,18 @@ export default async function handler(req, res) {
         
         Always answer questions accurately, warmly, and professionally on behalf of Suman based on this knowledge base.`;
 
-        // High-speed production endpoint for gemini-3.8-flash
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
-
-        const apiRes = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: message }] }],
-                systemInstruction: { parts: [{ text: systemInstruction }] }
-            })
+        const completion = await openai.chat.completions.create({
+            model: "gpt-4o-mini", // Cost-effective and fast model, or use "gpt-4o"
+            messages: [
+                { role: "system", content: systemInstruction },
+                { role: "user", content: message }
+            ],
+            temperature: 0.7,
         });
 
-        const data = await apiRes.json();
-
-        if (!apiRes.ok) {
-            return res.status(200).json({ reply: `Gemini API Error: ${data.error?.message || 'Unknown error'}` });
-        }
-
-        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a response.";
+        const reply = completion.choices[0]?.message?.content || "Sorry, I couldn't generate a response.";
         return res.status(200).json({ reply });
     } catch (err) {
-        return res.status(200).json({ reply: `Server Error: ${err.message}` });
+        return res.status(200).json({ reply: `OpenAI API Error: ${err.message}` });
     }
 }
