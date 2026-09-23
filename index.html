@@ -239,7 +239,7 @@
 
     <!-- Navigation Bar -->
     <header class="sticky top-0 z-50 bg-[#FFFBF0]/90 border-b-[2px] border-studio-ink shadow-sm backdrop-blur-md">
-        <nav class="max-w-7xl mx-auto px-3 sm:px-5 h-18 flex items-center justify-between gap-4 py-3">
+        <nav class="max-w-[90%] mx-auto px-3 sm:px-5 h-18 flex items-center justify-between gap-4 py-3">
             <a href="#" class="text-lg sm:text-xl font-bold tracking-tight text-studio-ink flex items-center gap-3 shrink-0 group">
                 <span class="w-10 h-10 rounded-xl bg-banana-400 border-[2px] border-studio-ink flex items-center justify-center shadow-[3px_3px_0_#191A17] group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                     <span class="font-mono text-sm font-black text-studio-ink">SK</span>
@@ -294,7 +294,7 @@
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-3 sm:px-5">
+    <main class="max-w-[90%] mx-auto px-3 sm:px-5">
         <!-- Hero Section -->
         <section class="pt-24 pb-20 md:pt-36 md:pb-28 reveal-on-scroll">
             <div class="w-full space-y-6">
@@ -1172,7 +1172,6 @@
         <!-- Chat Messages Container -->
         <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 font-body text-xs sm:text-sm bg-banana-50/50">
             <!-- Initial Greeting Message -->
-            <!-- Initial Greeting Message -->
             <div class="flex items-start gap-2.5">
                 <div class="w-7 h-7 rounded-lg bg-studio-ink text-banana-400 border-[1.5px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-bold">
                     AI
@@ -1181,14 +1180,6 @@
                     Hi there! 👋 I'm Suman Kumar Raj's AI assistant. Ask me anything about his Dual Degree at <strong>IIT Kharagpur</strong>, his projects like <strong>Multi-Agent Research Assistant</strong> or <strong>CodeBeat</strong>, his <strong>GATE AIR 64</strong> score, or his experience!
                 </div>
             </div>
-            <!-- <div class="flex items-start gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-studio-ink text-banana-400 border-[1.5px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-bold">
-                    AI
-                </div>
-                <div class="p-3.5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink text-studio-ink shadow-[3px_3px_0_#191A17] max-w-[85%] leading-relaxed">
-                    Hi there! 👋 I'm Suman Kumar Raj's AI assistant powered by Gemini. Ask me anything about his Dual Degree at **IIT Kharagpur**, his projects like **Multi-Agent Research Assistant** or **CodeBeat**, his **GATE AIR 64** score, or his experience!
-                </div>
-            </div> -->
         </div>
 
         <!-- Quick Prompt Suggestion Chips -->
@@ -1617,7 +1608,7 @@
                 let repos = await response.json();
                 repos = repos.filter(repo => {
                     const name = repo.name.toLowerCase();
-                    return name !== 'portfolio' && name !== 'skr18156592' && name !== 'new_portfolio';
+                    return name !== 'portfolio' && name !== 'skr18156592';
                 });
 
                 localStorage.setItem(cacheKey, JSON.stringify(repos));
@@ -1680,7 +1671,6 @@
             const msgDiv = document.createElement('div');
             msgDiv.className = `flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`;
             
-            // Apply markdown formatting for AI responses
             const displayedText = isUser ? escapeHTML(text) : formatMarkdown(text);
 
             msgDiv.innerHTML = `
@@ -1694,22 +1684,6 @@
             chatMessages.appendChild(msgDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
-        // function appendMessage(sender, text) {
-        //     const isUser = sender === 'user';
-        //     const msgDiv = document.createElement('div');
-        //     msgDiv.className = `flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`;
-            
-        //     msgDiv.innerHTML = `
-        //         <div class="w-7 h-7 rounded-lg ${isUser ? 'bg-banana-400 text-studio-ink' : 'bg-studio-ink text-banana-400'} border-[1.5px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-bold">
-        //             ${isUser ? 'YOU' : 'AI'}
-        //         </div>
-        //         <div class="p-3.5 rounded-2xl ${isUser ? 'bg-banana-300 text-studio-ink' : 'bg-banana-200 text-studio-ink'} border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] max-w-[85%] leading-relaxed">
-        //             ${text}
-        //         </div>
-        //     `;
-        //     chatMessages.appendChild(msgDiv);
-        //     chatMessages.scrollTop = chatMessages.scrollHeight;
-        // }
 
         function sendPresetQuery(query) {
             chatInput.value = query;
@@ -1725,7 +1699,6 @@
             chatInput.value = '';
 
             try {
-                // Using clean relative path since frontend and backend are hosted together on Vercel
                 const res = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
