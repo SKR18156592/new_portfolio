@@ -44,7 +44,7 @@ export default async function handler(req, res) {
         Always answer questions accurately, warmly, and professionally on behalf of Suman based on this knowledge base.`;
 
         const completion = await openai.chat.completions.create({
-            model: "gpt-4o-mini", // Cost-effective and fast model, or use "gpt-4o"
+            model: "gpt-4o-mini",
             messages: [
                 { role: "system", content: systemInstruction },
                 { role: "user", content: message }

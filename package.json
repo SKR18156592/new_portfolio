@@ -10,7 +10,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@google/genai": "^2.23.0",
     "openai": "^7.22.0"
   }
 }
