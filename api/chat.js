@@ -21,7 +21,11 @@ export default async function handler(req, res) {
             return res.status(200).json({ reply: "Configuration Error: OPENAI_API_KEY is missing in your Vercel Environment Variables." });
         }
 
-        const openai = new OpenAI({ apiKey });
+        // Initialize OpenAI SDK routed through OpenRouter
+        const openai = new OpenAI({
+            apiKey: apiKey,
+            baseURL: "https://openrouter.ai/api/v1",
+        });
 
         const systemInstruction = `You are Suman Kumar Raj's professional AI twin on his portfolio website. 
         Here is your complete knowledge base about Suman:
@@ -44,7 +48,7 @@ export default async function handler(req, res) {
         Always answer questions accurately, warmly, and professionally on behalf of Suman based on this knowledge base.`;
 
         const completion = await openai.chat.completions.create({
-            model: "gpt-4o-mini",
+            model: "openai/gpt-4o-mini", // OpenRouter model string format
             messages: [
                 { role: "system", content: systemInstruction },
                 { role: "user", content: message }
@@ -55,6 +59,6 @@ export default async function handler(req, res) {
         const reply = completion.choices[0]?.message?.content || "Sorry, I couldn't generate a response.";
         return res.status(200).json({ reply });
     } catch (err) {
-        return res.status(200).json({ reply: `OpenAI API Error: ${err.message}` });
+        return res.status(200).json({ reply: `OpenRouter API Error: ${err.message}` });
     }
 }
