@@ -1666,26 +1666,26 @@
                 .replace(/>/g, '&gt;')
                 
                 // Code blocks
-                .replace(/```([\s\S]*?)```/g, '<pre class="bg-studio-ink text-banana-400 p-2.5 rounded-xl my-2 font-mono text-xs overflow-x-auto"><code>$1</code></pre>')
+                .replace(/```([\s\S]*?)```/g, '<pre class="bg-studio-ink text-banana-400 p-2.5 rounded-xl my-1.5 font-mono text-xs overflow-x-auto"><code>$1</code></pre>')
                 
                 // Inline code
                 .replace(/`([^`]+)`/g, '<code class="bg-banana-200 px-1 py-0.5 rounded text-xs font-mono font-bold text-studio-ink">$1</code>')
                 
                 // Headers
-                .replace(/### (.*?)(?:<br>|\n|$)/g, '<strong class="block text-studio-ink font-display font-extrabold text-xs sm:text-sm mt-2 mb-1 tracking-tight">$1</strong>')
+                .replace(/### (.*?)(?:<br>|\n|$)/g, '<strong class="block text-studio-ink font-display font-extrabold text-xs sm:text-sm mt-1.5 mb-0.5 tracking-tight">$1</strong>')
                 
                 // Bold text
                 .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-studio-ink">$1</strong>')
                 
-                // Bullet points (tightened margins)
-                .replace(/^\s*[\*\-]\s+(.*)$/gm, '<div class="flex items-start gap-1.5 my-1 pl-0.5"><span class="text-studio-ripe font-bold shrink-0">•</span><span class="flex-1 leading-normal">$1</span></div>')
+                // Tightened bullet points (removed extra margin stack)
+                .replace(/^\s*[\*\-]\s+(.*)$/gm, '<div class="flex items-start gap-1.5 my-0.5 pl-0.5"><span class="text-studio-ripe font-bold shrink-0">•</span><span class="flex-1 leading-normal">$1</span></div>')
                 
-                // Numbered lists (tightened margins: changed my-1.5 to my-1)
-                .replace(/^\s*(\d+)\.\s+(.*)$/gm, '<div class="flex items-start gap-1.5 my-1 pl-0.5"><span class="font-mono font-bold text-vine-600 shrink-0">$1.</span><span class="flex-1 leading-normal">$2</span></div>')
+                // Tightened numbered lists
+                .replace(/^\s*(\d+)\.\s+(.*)$/gm, '<div class="flex items-start gap-1.5 my-0.5 pl-0.5"><span class="font-mono font-bold text-vine-600 shrink-0">$1.</span><span class="flex-1 leading-normal">$2</span></div>')
                 
-                // Clean up extra breaks
-                .replace(/<br>\s*<br>/g, '<br>')
-                .replace(/\n/g, '<br>');
+                // Clean up extra line breaks
+                .replace(/(?:<br>\s*)+/g, '<br>')
+                .trim();
         }
 
         function appendMessage(sender, text) {
