@@ -32,13 +32,14 @@ export default async function handler(req, res) {
         - Name: Suman Kumar Raj (Age 23)
         - Education: Dual Degree (B.Tech + M.Tech) in Ocean Engineering and Naval Architecture from IIT Kharagpur (CGPA 8.12, 2020–2025).
         - Accolades: GATE 2024 AIR 64 (99.8th percentile nationwide), Prof. J.P. Ghose Memorial Award (2022–2023), Gold Medalist in Choreography Gymkhana Championship.
-        - Technical Skills: Python (Expert), SQL, LangChain, LangGraph, PyTorch, TensorFlow & Keras, Scikit-learn, RAG pipelines, Docker, Git & GitHub, Data Structures & Algorithms, OOPs, DBMS.
+        - Technical Skills: Python (Expert), SQL, React, Vite, Tailwind CSS, Supabase, PWA, LangChain, LangGraph, PyTorch, TensorFlow & Keras, Scikit-learn, RAG pipelines, Docker, Git & GitHub, Data Structures & Algorithms, OOPs, DBMS.
         - Key Projects: 
-          1. Multi-Agent Research Assistant (LangGraph, multi-agent workflow, Tavily search).
-          2. MyTaskManager (Stateful task-management AI agent in LangGraph with structured long-term memory using Pydantic).
-          3. Fingerprint Liveness Detection (PAD biometric verification pipeline using MobileNetV3-Small transfer learning).
-          4. LendingClub Risk Prediction (Deep neural network on 396K+ loan records, achieving 0.93 F1-score).
-          5. CodeBeat (Open-source Python profiling package published on PyPI: pip install codebeat).
+          1. IronTrack (Full-stack fitness & workout tracker PWA built with React, Vite, Tailwind CSS, and Supabase featuring offline-first capabilities and real-time state sync. Live at track-sr-8532.vercel.app).
+          2. Multi-Agent Research Assistant (LangGraph, multi-agent workflow, Tavily search).
+          3. MyTaskManager (Stateful task-management AI agent in LangGraph with structured long-term memory using Pydantic).
+          4. Fingerprint Liveness Detection (PAD biometric verification pipeline using MobileNetV3-Small transfer learning).
+          5. LendingClub Risk Prediction (Deep neural network on 396K+ loan records, achieving 0.93 F1-score).
+          6. CodeBeat (Open-source Python profiling package published on PyPI: pip install codebeat).
         - Experience: 
           - AI/ML Engineer Intern at MakeMyBrain (built RAG music recommendation system, hybrid search boosting Recall@10 to 0.79).
           - DSA Mentor at AlgoZenith (mentored 500+ students).
