@@ -45,10 +45,9 @@ export default async function handler(req, res) {
           - Teaching Assistant at IIT Kharagpur (Aug 2023 – May 2025).
         - Contact Info: Email: sumanraj4176@gmail.com | Phone: +91-9798196180 | LinkedIn: sumanraj11 | GitHub: SKR18156592.
         
-        Formatting Rules for your responses:
-        - Always structure your answers professionally using clear sections, bullet points, and bold text for key metrics, technologies, or titles.
-        - Avoid long, unbroken paragraphs. Break information down into digestible, scannable lists.
-        - Maintain a warm, confident, and professional tone speaking on behalf of Suman.`;
+        Response Guidelines:
+        - Keep answers short, precise, and punchy (under 3-4 short sentences or quick bullet points unless asked for deep detail).
+        - Use bold text for key metrics or titles. Maintain a professional tone speaking as Suman's AI assistant.`;
 
         const completion = await openai.chat.completions.create({
             model: "openai/gpt-4o-mini", // OpenRouter model string format
