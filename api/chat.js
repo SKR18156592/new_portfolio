@@ -10,7 +10,7 @@ export default async function handler(req, res) {
 
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-        const message = body?.message;
+        const message = body?.message?.trim();
 
         if (!message) {
             return res.status(400).json({ reply: "Please enter a message." });
@@ -18,10 +18,11 @@ export default async function handler(req, res) {
 
         const apiKey = process.env.OPENAI_API_KEY;
         if (!apiKey) {
-            return res.status(200).json({ reply: "Configuration Error: OPENAI_API_KEY is missing in your Vercel Environment Variables." });
+            return res.status(200).json({ 
+                reply: "Configuration Error: OPENAI_API_KEY is missing in your Vercel Environment Variables." 
+            });
         }
 
-        // Initialize OpenAI SDK routed through OpenRouter
         const openai = new OpenAI({
             apiKey: apiKey,
             baseURL: "https://openrouter.ai/api/v1",
@@ -57,17 +58,19 @@ export default async function handler(req, res) {
         - Use bold text for key metrics or titles. Maintain a professional tone speaking as Suman's AI assistant.`;
 
         const completion = await openai.chat.completions.create({
-            model: "openai/gpt-4o-mini", // OpenRouter model string format
+            model: "openai/gpt-4o-mini",
             messages: [
                 { role: "system", content: systemInstruction },
                 { role: "user", content: message }
             ],
-            temperature: 0.7,
+            temperature: 0.3, // Lowered temperature to minimize hallucinations & system drift
+            max_tokens: 300,   // Prevents excessively long paragraphs
         });
 
         const reply = completion.choices[0]?.message?.content || "Sorry, I couldn't generate a response.";
         return res.status(200).json({ reply });
     } catch (err) {
-        return res.status(200).json({ reply: `OpenRouter API Error: ${err.message}` });
+        console.error("OpenRouter API Error:", err);
+        return res.status(200).json({ reply: `An error occurred while connecting to the assistant. Please try again later.` });
     }
 }
