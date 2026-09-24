@@ -615,9 +615,9 @@
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">Fingerprint Liveness Detection (PAD)</h3>
                         <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
-                            <li>Created a Presentation Attack Detection (PAD) biometric verification pipeline using MobileNetV3-Small transfer learning.</li>
-                            <li>Developed an end-to-end processing pipeline: 70/15/15 split, image augmentation, ImageNet normalization, and single-image inference.</li>
-                            <li>Calibrated decision thresholds against a target 3% BPCER; evaluated with APCER, BPCER, ACER, EER, and ROC-AUC metrics.</li>
+                            <li>Engineered an end-to-end Presentation Attack Detection (PAD) system fine-tuning MobileNetV3-Small (490K trainable parameters) with TensorFlow/Keras to classify fingerprint images as LIVE or SPOOF.</li>
+                            <li>Calibrated an optimal decision boundary of 0.3300 targeting a BPCER of ~3%, securing an Accuracy of 97.22%, an ROC-AUC of 1.000, an F1-Score of 0.9730, and zero false-negative spoof bypasses (APCER: 0.0000).</li>
+                            <li>Designed automated preprocessing and evaluation pipelines using OpenCV and Scikit-Learn, generating diagnostic PAD curves and enabling single-image inference with confidence scores up to 99.84%.</li>
                         </ul>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
