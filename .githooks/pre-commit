@@ -1,0 +1,23 @@
+#!/bin/sh
+# Rebuilds styles.css whenever a commit touches anything Tailwind reads,
+# so the committed CSS always matches the classes in index.html.
+
+if ! git diff --cached --name-only | grep -qE '^(index\.html|tailwind\.config\.js|src/tailwind\.css)$'; then
+    exit 0
+fi
+
+# GUI git clients often start hooks without the shell's PATH.
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
+if [ ! -x node_modules/.bin/tailwindcss ]; then
+    echo "pre-commit: Tailwind isn't installed. Run 'npm install' and commit again." >&2
+    exit 1
+fi
+
+echo "pre-commit: rebuilding styles.css"
+if ! npm run --silent build:css >/dev/null 2>&1; then
+    echo "pre-commit: 'npm run build:css' failed. Run it manually to see the error." >&2
+    exit 1
+fi
+
+git add styles.css
