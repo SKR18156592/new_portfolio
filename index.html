@@ -201,6 +201,13 @@
             from { transform: scaleX(0); }
         }
 
+        /* Faint secondary diagram labels would render around 4px on phones. */
+        @media (max-width: 639px) {
+            .project-visual text[fill-opacity="0.6"] {
+                display: none;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .project-card-item:hover .pv-flow,
             .project-card-item:hover .pv-scan,
@@ -511,106 +518,95 @@
 
             <div id="projects-grid" class="grid md:grid-cols-2 gap-8">
                 <!-- 1. Multi-Agent Research Assistant (Banana 300) -->
-                <article data-category="genai" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-banana-300 reveal-child">
+                <article data-category="genai" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-banana-300 reveal-child">
                     <div>
 
-                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
-                            <svg viewBox="0 0 480 272" class="w-full h-auto block" role="img" aria-label="LangGraph workflow in three phases. Plan: create_analysts, then human_feedback with interrupt before, which can loop back. Research: one conduct_interview subgraph per analyst via Send, running ask_question, search_web and search_wikipedia in parallel, answer_question looping back to ask_question, then save_interview and write_section. Write: write_conclusion, write_introduction and write_report, then finalize_report.">
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden p-2 sm:p-4 flex items-center justify-center" style="background-color:#FFFDF5">
+                            <svg viewBox="0 0 480 240" class="w-full h-full block" role="img" aria-label="LangGraph workflow: create_analysts, then human_feedback, which can loop back for revisions; Send() starts one conduct_interview subgraph per analyst (ask_question, search_web and search_wikipedia in parallel, answer_question looping back, save_interview, write_section); then write_conclusion, write_introduction and write_report feed finalize_report">
     <defs>
         <marker id="pv-a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
         <marker id="pv-a1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
     </defs>
-
-    <!-- 01 PLAN -->
-    <text x="58" y="18" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" fill-opacity="0.45"><tspan fill="#E2542A" fill-opacity="1">01</tspan>  PLAN</text>
     
-    <rect x="15" y="43" width="92" height="50" rx="8" fill="#191A17"/>
-    <rect x="12" y="40" width="92" height="50" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
-    <text x="58" y="58" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">create_analysts</text>
+    <rect x="15" y="33" width="92" height="34" rx="8" fill="#191A17"/>
+    <rect x="12" y="30" width="92" height="34" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="58" y="50" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">create_analysts</text>
     
-    <path d="M40 78 a5 5 0 0 1 10 0 z" fill="#B8D8D0" stroke="#191A17" stroke-width="1.2"/>
-    <circle cx="45" cy="68" r="3.4" fill="#B8D8D0" stroke="#191A17" stroke-width="1.2"/>
-    <path d="M53 78 a5 5 0 0 1 10 0 z" fill="#FFEDE1" stroke="#191A17" stroke-width="1.2"/>
-    <circle cx="58" cy="68" r="3.4" fill="#FFEDE1" stroke="#191A17" stroke-width="1.2"/>
-    <path d="M66 78 a5 5 0 0 1 10 0 z" fill="#FFFDF5" stroke="#191A17" stroke-width="1.2"/>
-    <circle cx="71" cy="68" r="3.4" fill="#FFFDF5" stroke="#191A17" stroke-width="1.2"/>
-    
-    <rect x="15" y="135" width="92" height="42" rx="8" fill="#191A17"/>
-    <rect x="12" y="132" width="92" height="42" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
-    <circle cx="23" cy="153" r="6" fill="#191A17"/><rect x="20.5" y="150.2" width="1.7" height="5.6" fill="#FDD835"/><rect x="23.8" y="150.2" width="1.7" height="5.6" fill="#FDD835"/>
-    <text x="66" y="156" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7.5" fill="#191A17">human_feedback</text>
+    <rect x="15" y="115" width="92" height="40" rx="8" fill="#191A17"/>
+    <rect x="12" y="112" width="92" height="40" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
+    <text x="58" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">human_feedback</text>
+    <text x="58" y="142" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">interrupt</text>
     <g fill="none" stroke-width="1.8">
-        <path d="M40 94 V128" stroke="#191A17" marker-end="url(#pv-a1)"/>
-        <path class="pv-flow" d="M76 128 V96" stroke="#E2542A" marker-end="url(#pv-a1r)"/>
-        <path class="pv-flow" style="stroke-dasharray:3 2" d="M108 153 H124" stroke="#E2542A" marker-end="url(#pv-a1r)"/>
+        <path d="M40 68 V108" stroke="#191A17" marker-end="url(#pv-a1)"/>
+        <path class="pv-flow" d="M76 108 V70" stroke="#E2542A" marker-end="url(#pv-a1r)"/>
+        <path class="pv-flow" style="stroke-dasharray:3 2" d="M108 132 H124" stroke="#E2542A" marker-end="url(#pv-a1r)"/>
     </g>
-    <text x="94" y="115" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#E2542A">revise</text>
-    <text x="58" y="194" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#E2542A">Send() × N</text>
+    <text x="94" y="92" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#E2542A" xml:space="preserve">revise</text>
+    <text x="58" y="172" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#E2542A" xml:space="preserve">Send() × N</text>
 
-    <!-- 02 RESEARCH: conduct_interview subgraph, one per analyst -->
-    <text x="234" y="18" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" fill-opacity="0.45"><tspan fill="#E2542A" fill-opacity="1">02</tspan>  RESEARCH</text>
-    <rect x="133" y="35" width="212" height="228" rx="12" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/>
-    <rect x="128" y="30" width="212" height="228" rx="12" fill="#E2F0EC"/>
-    <path d="M128 54 V42 a12 12 0 0 1 12 -12 H328 a12 12 0 0 1 12 12 V54 Z" fill="#2C7466"/>
-    <rect x="128" y="30" width="212" height="228" rx="12" fill="none" stroke="#191A17" stroke-width="2"/>
-    <path d="M128 54 H340" stroke="#191A17" stroke-width="2"/>
-    <text x="140" y="45.5" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FFFDF5">conduct_interview</text>
-    <text x="328" y="45.5" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FDD835">× N</text>
+    <rect x="133" y="15" width="212" height="218" rx="12" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/>
+    <rect x="128" y="10" width="212" height="218" rx="12" fill="#E2F0EC"/>
+    <path d="M128 34 V22 a12 12 0 0 1 12 -12 H328 a12 12 0 0 1 12 12 V34 Z" fill="#2C7466"/>
+    <rect x="128" y="10" width="212" height="218" rx="12" fill="none" stroke="#191A17" stroke-width="2"/>
+    <path d="M128 34 H340" stroke="#191A17" stroke-width="2"/>
+    <text x="140" y="25.5" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FFFDF5" xml:space="preserve">conduct_interview</text>
+    <text x="328" y="25.5" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FDD835" xml:space="preserve">× N</text>
     
-    <rect x="172" y="72" width="120" height="26" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
-    <text x="238" y="88" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">ask_question</text><path d="M180 81 h10 v7 h-5.5 l-3 2.6 v-2.6 h-1.5 z" fill="#FDD835" stroke="#191A17" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="172" y="50" width="120" height="26" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="232" y="66" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">ask_question</text>
     
-    <rect x="148" y="120" width="82" height="38" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/><g fill="none" stroke="#191A17" stroke-width="1.2"><circle cx="189" cy="132" r="5.5" fill="#FFFDF5"/><ellipse cx="189" cy="132" rx="2.3" ry="5.5"/><path d="M183.5 132 H194.5"/></g><text x="189" y="151" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">search_web</text>
+    <rect x="144" y="98" width="88" height="26" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/>
+    <text x="188" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">search_web</text>
     
-    <rect x="240" y="120" width="94" height="38" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/><circle cx="287" cy="132" r="5.5" fill="#FFFDF5" stroke="#191A17" stroke-width="1.2"/><text x="287" y="134.6" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="7.5" fill="#191A17">W</text><text x="287" y="151" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">search_wikipedia</text>
+    <rect x="240" y="98" width="94" height="26" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/>
+    <text x="287" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">search_wikipedia</text>
     
-    <rect x="172" y="180" width="120" height="26" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
-    <text x="238" y="196" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">answer_question</text><path d="M180 189 h10 v7 h-5.5 l-3 2.6 v-2.6 h-1.5 z" fill="#FDD835" stroke="#191A17" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="172" y="146" width="120" height="26" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="232" y="162" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">answer_question</text>
     
-    <rect x="142" y="226" width="94" height="22" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
-    <text x="189" y="240" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">save_interview</text>
+    <rect x="142" y="194" width="94" height="24" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="189" y="209" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">save_interview</text>
     
-    <rect x="250" y="226" width="84" height="22" rx="8" fill="#FFF176" stroke="#191A17" stroke-width="1.5"/>
-    <text x="292" y="240" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">write_section</text>
+    <rect x="250" y="194" width="84" height="24" rx="8" fill="#FFF176" stroke="#191A17" stroke-width="1.5"/>
+    <text x="292" y="209" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">write_section</text>
     <g fill="none" stroke="#191A17" stroke-width="1.5" marker-end="url(#pv-a1)">
-        <path d="M212 99 L193 117"/>
-        <path d="M252 99 L280 117"/>
-        <path d="M193 159 L212 177"/>
-        <path d="M280 159 L252 177"/>
-        <path d="M237 237 H247"/>
+        <path d="M212 77 L193 95"/>
+        <path d="M252 77 L280 95"/>
+        <path d="M193 125 L212 143"/>
+        <path d="M280 125 L252 143"/>
+        <path d="M237 206 H247"/>
     </g>
     <g fill="none" stroke="#E2542A" stroke-width="1.8">
-        <path class="pv-flow" style="stroke-dasharray:3 2" d="M195 207 L190 223" marker-end="url(#pv-a1r)"/>
-        <path class="pv-flow" d="M170 193 C126 193 126 85 169 85" marker-end="url(#pv-a1r)"/>
+        <path class="pv-flow" style="stroke-dasharray:3 2" d="M195 173 L190 191" marker-end="url(#pv-a1r)"/>
+        <path class="pv-flow" d="M170 159 C126 159 126 63 169 63" marker-end="url(#pv-a1r)"/>
     </g>
 
-    <!-- 03 WRITE -->
-    <text x="414" y="18" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" fill-opacity="0.45"><tspan fill="#E2542A" fill-opacity="1">03</tspan>  WRITE</text>
     
-    <rect x="360" y="40" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
-    <text x="415" y="56" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">write_conclusion</text>
+    <rect x="360" y="22" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="38" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">write_conclusion</text>
     
-    <rect x="360" y="82" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
-    <text x="415" y="98" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">write_introduction</text>
+    <rect x="360" y="62" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="78" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">write_introduction</text>
     
-    <rect x="360" y="124" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
-    <text x="415" y="140" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">write_report</text>
+    <rect x="360" y="102" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="118" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">write_report</text>
     
-    <rect x="363" y="199" width="110" height="34" rx="8" fill="#191A17"/>
-    <rect x="360" y="196" width="110" height="34" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><rect x="370.5" y="207" width="9" height="12" rx="1.5" fill="#FFFDF5" stroke="#191A17" stroke-width="1.2"/><path d="M372.8 211 h4.4 M372.8 214 h4.4 M372.8 217 h2.8" stroke="#191A17" stroke-width="1"/><text x="422" y="216" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">finalize_report</text>
+    <rect x="363" y="173" width="110" height="32" rx="8" fill="#191A17"/>
+    <rect x="360" y="170" width="110" height="32" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="415" y="189" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">finalize_report</text>
     <g fill="none" stroke="#191A17" stroke-width="1.5" stroke-linejoin="round">
-        <path d="M335 237 H350 V53"/>
-        <path d="M350 53 H357" marker-end="url(#pv-a1)"/>
-        <path d="M350 95 H357" marker-end="url(#pv-a1)"/>
-        <path d="M350 137 H357" marker-end="url(#pv-a1)"/>
-        <path d="M470 53 H476 V213"/>
-        <path d="M470 95 H476"/>
-        <path d="M470 137 H476"/>
-        <path d="M476 213 H473" marker-end="url(#pv-a1)"/>
+        <path d="M335 206 H350 V35"/>
+        <path d="M350 35 H357" marker-end="url(#pv-a1)"/>
+        <path d="M350 75 H357" marker-end="url(#pv-a1)"/>
+        <path d="M350 115 H357" marker-end="url(#pv-a1)"/>
+        <path d="M470 35 H476 V186"/>
+        <path d="M470 75 H476"/>
+        <path d="M470 115 H476"/>
+        <path d="M476 186 H473" marker-end="url(#pv-a1)"/>
     </g>
                             </svg>
                         </div>
-                        <div class="flex items-center justify-between mb-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">LangGraph &bull; Multi-Agent</span>
                             <a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer" aria-label="View Multi-Agent Research Assistant on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
                                 <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -635,11 +631,11 @@
                 </article>
 
                 <!-- 2. MyTaskManager (Vine 200) -->
-                <article data-category="genai" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-vine-200 reveal-child">
+                <article data-category="genai" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-vine-200 reveal-child">
                     <div>
 
-                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
-                            <svg viewBox="0 0 480 160" class="w-full h-auto block" role="img" aria-label="LangGraph workflow: a user message goes to my_task_manager, which reads profile, todo and instruction memories, then either ends the turn or calls update_instructions, update_profile or update_todos, each of which returns to my_task_manager">
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 p-2 sm:p-4 flex items-center justify-center rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
+                            <svg viewBox="0 0 480 160" class="w-full h-full block" role="img" aria-label="LangGraph workflow: a user message goes to my_task_manager, which reads profile, todo and instruction memories, then either ends the turn or calls update_instructions, update_profile or update_todos, each of which returns to my_task_manager">
     <defs>
         <marker id="pv-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
         <marker id="pv-a2r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
@@ -672,7 +668,7 @@
     <text x="416" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">Trustcall insert</text>
                             </svg>
                         </div>
-                        <div class="flex items-center justify-between mb-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Stateful Memory &bull; Routing</span>
                             <a href="https://github.com/SKR18156592/MyTaskManager" target="_blank" rel="noopener noreferrer" aria-label="View MyTaskManager on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
                                 <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -696,52 +692,15 @@
                 </article>
 
                 <!-- 3. IronTrack PWA Project (Banana 200) -->
-                <article data-category="tools" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-banana-200 reveal-child">
+                <article data-category="tools" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-banana-200 reveal-child">
                     <div>
 
-                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#E2F0EC">
-                            <svg viewBox="0 0 480 200" class="w-full h-auto block" role="img" aria-label="Illustration: the IronTrack app on a phone showing a weekly workout chart, with offline support, installable PWA and Supabase sync">
-    <defs><marker id="pv-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker></defs>
-    <rect x="45" y="17" width="110" height="180" rx="18" fill="#191A17" fill-opacity="0.25"/>
-    <rect x="40" y="12" width="110" height="180" rx="18" fill="#191A17"/>
-    <rect x="48" y="24" width="94" height="160" rx="10" fill="#FFFDF5"/>
-    <text x="56" y="40" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="11" fill="#191A17">IronTrack</text>
-    <text x="56" y="54" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">THIS WEEK</text>
-    <rect x="56" y="88" width="8" height="22" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="68" y="76" width="8" height="34" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="80" y="94" width="8" height="16" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="92" y="70" width="8" height="40" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="104" y="82" width="8" height="28" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="116" y="64" width="8" height="46" rx="2" fill="#FDD835" stroke="#191A17" stroke-width="1.5"/><rect x="128" y="80" width="8" height="30" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/>
-    <path d="M54 111 H138" stroke="#191A17" stroke-width="1.5"/>
-    <rect x="54" y="120" width="82" height="20" rx="5" fill="#FFF176" stroke="#191A17" stroke-width="1.2"/>
-    <rect x="59" y="126" width="8" height="8" rx="2" fill="#2C7466"/>
-    <text x="72" y="133" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17">Bench 3×8</text>
-    <rect x="54" y="145" width="82" height="20" rx="5" fill="#FFF6D6" stroke="#191A17" stroke-width="1.2"/>
-    <rect x="59" y="151" width="8" height="8" rx="2" fill="#FFFDF5" stroke="#191A17"/>
-    <text x="72" y="158" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17">Squat 5×5</text>
-    <rect x="80" y="174" width="30" height="3" rx="1.5" fill="#191A17" fill-opacity="0.4"/>
-    
-    <rect x="197" y="41" width="150" height="30" rx="15" fill="#191A17"/>
-    <rect x="194" y="38" width="150" height="30" rx="15" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
-    <circle cx="212" cy="53" r="5" fill="#191A17"/>
-    <text x="226" y="57" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">Offline-first</text>
-    
-    <rect x="197" y="89" width="150" height="30" rx="15" fill="#191A17"/>
-    <rect x="194" y="86" width="150" height="30" rx="15" fill="#FFFDF5" stroke="#191A17" stroke-width="2"/>
-    <circle cx="212" cy="101" r="5" fill="#191A17"/>
-    <text x="226" y="105" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">Installable PWA</text>
-    
-    <rect x="197" y="137" width="150" height="30" rx="15" fill="#191A17"/>
-    <rect x="194" y="134" width="150" height="30" rx="15" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/>
-    <circle cx="212" cy="149" r="5" fill="#191A17"/>
-    <text x="226" y="153" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">Realtime sync</text>
-    <path class="pv-flow" d="M348 149 H392" fill="none" stroke="#191A17" stroke-width="2" marker-start="url(#pv-a3)" marker-end="url(#pv-a3)"/>
-    <g stroke="#191A17" stroke-width="2">
-        <path d="M398 118 V168 A30 9 0 0 0 458 168 V118" fill="#2C7466"/>
-        <ellipse cx="428" cy="118" rx="30" ry="9" fill="#B8D8D0"/>
-        <path d="M398 142 A30 9 0 0 0 458 142" fill="none" stroke="#FFFDF5" stroke-opacity="0.6"/>
-    </g>
-    <text x="428" y="196" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">Supabase</text>
-                            </svg>
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 h-56 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden pt-6 flex items-start justify-center gap-4 sm:gap-6" style="background-color:#E2F0EC">
+                            <img src="images/projects/irontrack-workout.webp" alt="IronTrack workout screen with the weekly split, Day 1 chest focus, session timer and first exercise" width="400" height="615" loading="lazy" decoding="async" class="w-[44%] sm:w-[38%] max-w-[190px] h-auto rounded-t-[22px] border-[3px] border-b-0 border-studio-ink shadow-[5px_5px_0_#191A17] transition-transform duration-500 group-hover:-translate-y-1.5 " />
+                            <img src="images/projects/irontrack-tools.webp" alt="IronTrack tools screen with the calorie calculator showing BMR and maintenance calories" width="400" height="615" loading="lazy" decoding="async" class="w-[44%] sm:w-[38%] max-w-[190px] h-auto rounded-t-[22px] border-[3px] border-b-0 border-studio-ink shadow-[5px_5px_0_#191A17] transition-transform duration-500 group-hover:-translate-y-1.5 mt-6" />
                         </div>
-                        <div class="flex items-center justify-between mb-5">
-                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">React &bull; PWA &bull; Supabase</span>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Vanilla JS &bull; PWA &bull; Supabase</span>
                             <div class="flex items-center gap-2">
                                 <a href="https://track-sr-8532.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="View IronTrack live demo" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-100 transition-colors leading-none active:scale-95">
                                     <i data-lucide="external-link" class="w-4 h-4 text-vine-600 shrink-0"></i>
@@ -757,24 +716,24 @@
                         <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Developed a production-ready, cross-platform Progressive Web App (PWA) workout tracker with seamless offline capabilities and real-time state sync.</li>
                             <li>Integrated Supabase for backend database management, user authentication, and multi-device data persistence.</li>
-                            <li>Designed a responsive, mobile-optimized fitness dashboard utilizing Tailwind CSS for clean UI styling and fast performance.</li>
+                            <li>Built framework-free with vanilla JavaScript ES modules and Vite, storing workout history in IndexedDB and caching the app with a Workbox service worker.</li>
                         </ul>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">React</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">JavaScript</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Vite</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Tailwind CSS</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">IndexedDB</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Supabase</span>
                         <span class="text-xs font-mono font-bold px-3.5 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">PWA</span>
                     </div>
                 </article>
 
                 <!-- 4. Fingerprint Liveness Detection (Banana 50) -->
-                <article data-category="dl-cv" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-banana-50 reveal-child">
+                <article data-category="dl-cv" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-banana-50 reveal-child">
                     <div>
 
-                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#191A17">
-                            <svg viewBox="0 0 480 200" class="w-full h-auto block" role="img" aria-label="Diagram: a fingerprint image is scanned by a fine-tuned MobileNetV3-Small model and classified as live or spoof, with 97.22% accuracy and zero spoof bypasses">
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 p-2 sm:p-4 flex items-center justify-center rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden" style="background-color:#191A17">
+                            <svg viewBox="0 0 480 200" class="w-full h-full block" role="img" aria-label="Diagram: a fingerprint image is scanned by a fine-tuned MobileNetV3-Small model and classified as live or spoof, with 97.22% accuracy and zero spoof bypasses">
     <defs>
         <marker id="pv-a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FDD835"/></marker>
         <clipPath id="pv-fp-clip"><rect x="40" y="40" width="96" height="112" rx="10"/></clipPath>
@@ -803,7 +762,7 @@
     <text x="240" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FDD835">ACC 97.22%  ·  ROC-AUC 1.000  ·  APCER 0.0000</text>
                             </svg>
                         </div>
-                        <div class="flex items-center justify-between mb-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Computer Vision &bull; PAD</span>
                             <a href="https://github.com/SKR18156592/Fingerprint-Liveness-Detection" target="_blank" rel="noopener noreferrer" aria-label="View Fingerprint Liveness Detection on GitHub" class="px-4 py-2 rounded-xl bg-banana-200 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-300 transition-colors leading-none active:scale-95">
                                 <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -827,31 +786,52 @@
                 </article>
 
                 <!-- 5. LendingClub Risk Prediction (Vine 200) -->
-                <article data-category="dl-cv" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-vine-200 reveal-child">
+                <article data-category="dl-cv" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-vine-200 reveal-child">
                     <div>
 
-                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
-                            <svg viewBox="0 0 480 200" class="w-full h-auto block" role="img" aria-label="Diagram: 396 thousand loan records feed a dense neural network with ReLU layers and dropout, reaching an F1-score of 0.93">
-    <rect x="19" y="65" width="62" height="88" rx="6" fill="#191A17"/>
-    <rect x="16" y="62" width="62" height="88" rx="6" fill="#FFF6D6" stroke="#191A17" stroke-width="2"/>
-    <rect x="16" y="62" width="62" height="18" rx="6" fill="#191A17"/>
-    <path d="M24 92 H74" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M24 104 H74" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M24 116 H74" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M24 128 H74" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M24 140 H74" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
-    <text x="47" y="172" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">396K+ loans</text>
-    <path class="pv-flow" d="M84 106 H102" stroke="#191A17" stroke-width="2"/>
-    <g stroke="#191A17" stroke-opacity="0.22" stroke-width="1"><path d="M116 60 L172 45"/><path d="M116 60 L172 75"/><path d="M116 60 L172 105"/><path d="M116 60 L172 135"/><path d="M116 60 L172 165"/><path d="M116 90 L172 45"/><path d="M116 90 L172 75"/><path d="M116 90 L172 105"/><path d="M116 90 L172 135"/><path d="M116 90 L172 165"/><path d="M116 120 L172 45"/><path d="M116 120 L172 75"/><path d="M116 120 L172 105"/><path d="M116 120 L172 135"/><path d="M116 120 L172 165"/><path d="M116 150 L172 45"/><path d="M116 150 L172 75"/><path d="M116 150 L172 105"/><path d="M116 150 L172 135"/><path d="M116 150 L172 165"/><path d="M172 45 L228 60"/><path d="M172 45 L228 90"/><path d="M172 45 L228 120"/><path d="M172 45 L228 150"/><path d="M172 75 L228 60"/><path d="M172 75 L228 90"/><path d="M172 75 L228 120"/><path d="M172 75 L228 150"/><path d="M172 105 L228 60"/><path d="M172 105 L228 90"/><path d="M172 105 L228 120"/><path d="M172 105 L228 150"/><path d="M172 135 L228 60"/><path d="M172 135 L228 90"/><path d="M172 135 L228 120"/><path d="M172 135 L228 150"/><path d="M172 165 L228 60"/><path d="M172 165 L228 90"/><path d="M172 165 L228 120"/><path d="M172 165 L228 150"/><path d="M228 60 L284 105"/><path d="M228 90 L284 105"/><path d="M228 120 L284 105"/><path d="M228 150 L284 105"/></g>
-    <circle cx="116" cy="60" r="8" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/><circle cx="116" cy="90" r="8" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/><circle cx="116" cy="120" r="8" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/><circle cx="116" cy="150" r="8" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/><circle cx="172" cy="45" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="172" cy="75" r="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="172" cy="105" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="172" cy="135" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="172" cy="165" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="228" cy="60" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="228" cy="90" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="228" cy="120" r="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="228" cy="150" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="284" cy="105" r="8" fill="#E2542A" stroke="#191A17" stroke-width="2"/>
-    <g font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#191A17" fill-opacity="0.65" text-anchor="middle">
-        <text x="116" y="190">input</text><text x="172" y="190">ReLU</text><text x="228" y="190">dropout</text><text x="284" y="190">σ</text>
-    </g>
-    <rect x="335" y="45" width="128" height="116" rx="10" fill="#191A17"/>
-    <rect x="330" y="40" width="128" height="116" rx="10" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
-    <text x="394" y="104" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="46" fill="#191A17">0.93</text>
-    <text x="394" y="128" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">F1 · TEST SET</text>
-    <text x="394" y="182" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#2C7466">class imbalance handled</text>
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden p-2 sm:p-4 flex items-center justify-center" style="background-color:#FFFDF5">
+                            <svg viewBox="0 0 480 200" class="w-full h-full block" role="img" aria-label="Keras model: 395 thousand LendingClub loans with 78 features feed Dense layers of 78, 39 and 19 ReLU units with dropout 0.2, then one sigmoid unit predicting whether the loan is repaid">
+    <defs>
+        <marker id="pv-a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="pv-a5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+    <rect x="15" y="51" width="58" height="80" rx="6" fill="#191A17"/>
+    <rect x="12" y="48" width="58" height="80" rx="6" fill="#FFF6D6" stroke="#191A17" stroke-width="1.8"/>
+    <rect x="12" y="48" width="58" height="16" rx="6" fill="#191A17"/>
+    <path d="M22 74 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M22 85 H66" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M22 96 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M22 107 H66" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M22 118 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <text x="41" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">395K loans</text>
+    <text x="41" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">78 features</text>
+    <path class="pv-flow" d="M76 92 H112" fill="none" stroke="#191A17" stroke-width="1.8" marker-end="url(#pv-a5)"/>
+    <polygon points="148,28 198,54 198,130 148,156" fill="#191A17" fill-opacity="0.08"/>
+    <text x="173" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    <polygon points="228,54 278,70 278,114 228,130" fill="#191A17" fill-opacity="0.08"/>
+    <text x="253" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    <polygon points="308,70 358,84 358,100 308,114" fill="#191A17" fill-opacity="0.08"/>
+    <text x="333" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    
+    <rect x="120.5" y="30.5" width="30" height="128" rx="5" fill="#191A17"/>
+    <rect x="118" y="28" width="30" height="128" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="133" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 78</text>
+    <text x="133" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="200.5" y="56.5" width="30" height="76" rx="5" fill="#191A17"/>
+    <rect x="198" y="54" width="30" height="76" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="213" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 39</text>
+    <text x="213" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="280.5" y="72.5" width="30" height="44" rx="5" fill="#191A17"/>
+    <rect x="278" y="70" width="30" height="44" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="293" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 19</text>
+    <text x="293" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="360.5" y="86.5" width="30" height="16" rx="5" fill="#191A17"/>
+    <rect x="358" y="84" width="30" height="16" rx="5" fill="#E2542A" stroke="#191A17" stroke-width="1.8"/>
+    <text x="373" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 1</text>
+    <text x="373" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">sigmoid</text>
+    <path class="pv-flow" d="M392 92 H410" fill="none" stroke="#191A17" stroke-width="1.8" marker-end="url(#pv-a5)"/>
+    <rect x="413" y="80" width="58" height="24" rx="12" fill="#191A17"/>
+    <text x="442" y="96" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FDD835" xml:space="preserve">repaid?</text>
                             </svg>
                         </div>
-                        <div class="flex items-center justify-between mb-5">
-                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Deep Learning &bull; 0.93 F1-Score</span>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Deep Learning &bull; Keras</span>
                             <a href="https://github.com/SKR18156592/Lendingclub-risk-prediction" target="_blank" rel="noopener noreferrer" aria-label="View Credit Risk Prediction on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
                                 <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                                 <span>GitHub</span>
@@ -861,7 +841,7 @@
                         <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Built an end-to-end credit risk classification system on 396K+ loan records with missing value handling, categorical encoding, and MinMax scaling.</li>
                             <li>Trained a deep neural network with ReLU activations, dropout regularization, and sigmoid output to classify loan default risk.</li>
-                            <li>Attained a 0.93 F1-score on the test set while effectively resolving severe class imbalance.</li>
+                            <li>Reached 0.89 test accuracy and a 0.93 F1-score on repaid loans; recall on defaults (0.43) is the main gap, with class weighting or SMOTE as next steps.</li>
                         </ul>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
@@ -873,38 +853,62 @@
                 </article>
 
                 <!-- 6. CodeBeat (Vine 200 - Side by Side) -->
-                <article data-category="tools" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-vine-200 reveal-child">
+                <article data-category="tools" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-vine-200 reveal-child">
                     <div>
 
-                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#191A17">
-                            <svg viewBox="0 0 480 200" class="w-full h-auto block" role="img" aria-label="Illustration: a terminal showing a line-by-line profile with the time spent on each line of a function">
-    <rect x="0" y="0" width="480" height="28" fill="#2A2B27"/>
-    <circle cx="18" cy="14" r="5" fill="#E2542A"/><circle cx="36" cy="14" r="5" fill="#FDD835"/><circle cx="54" cy="14" r="5" fill="#B8D8D0"/>
-    <text x="240" y="18" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.5">codebeat · line-by-line profile</text>
-    <text x="28" y="56" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FDD835">$ <tspan fill="#FFFDF5">python main.py</tspan></text>
-    <text x="28" y="80" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45">LINE  TIME     CODE</text>
-    <text x="300" y="80" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45">SHARE</text>
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden p-2 sm:p-4 flex items-center justify-center" style="background-color:#191A17">
+                            <svg viewBox="0 0 440 226" class="w-full h-full block" role="img" aria-label="Real CodeBeat output for the matrix_sum example: per-line mean and standard deviation in milliseconds over 10 runs; the outer for loop is the slowest line at 0.014 ms">
     
-    <text x="28" y="102" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" fill-opacity="0.45">12</text>
-    <text x="60" y="102" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFF176">0.4ms</text>
-    <text x="128" y="102" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" xml:space="preserve">data = load(path)</text>
-    <rect class="pv-bar" x="300" y="93" width="4" height="10" rx="2" fill="#B8D8D0"/>
-    <text x="28" y="124" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" fill-opacity="0.45">13</text>
-    <text x="60" y="124" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFF176">18.2ms</text>
-    <text x="128" y="124" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" xml:space="preserve">for row in data:</text>
-    <rect class="pv-bar" x="300" y="115" width="70" height="10" rx="2" fill="#FDD835"/>
-    <text x="28" y="146" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" fill-opacity="0.45">14</text>
-    <text x="60" y="146" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFF176">41.7ms</text>
-    <text x="128" y="146" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" xml:space="preserve">    parse(row)</text>
-    <rect class="pv-bar" x="300" y="137" width="150" height="10" rx="2" fill="#E2542A"/>
-    <text x="28" y="168" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" fill-opacity="0.45">15</text>
-    <text x="60" y="168" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFF176">0.9ms</text>
-    <text x="128" y="168" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" xml:space="preserve">save(out)</text>
-    <rect class="pv-bar" x="300" y="159" width="8" height="10" rx="2" fill="#B8D8D0"/>
-    <text x="28" y="188" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#B8D8D0">✓ total 61.2ms · hotspot: line 14</text>
+    <rect x="0" y="0" width="440" height="24" rx="6" fill="#2A2B27"/>
+    <circle cx="16" cy="12" r="4.5" fill="#E2542A"/><circle cx="31" cy="12" r="4.5" fill="#FDD835"/><circle cx="46" cy="12" r="4.5" fill="#B8D8D0"/>
+    <text x="220" y="16" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.5" xml:space="preserve">example.ipynb</text>
+    <text x="26" y="46" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve"><tspan fill="#FDD835">&gt;&gt;&gt;</tspan> obj = code_tracker(matrix_sum)</text>
+    <text x="26" y="61" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve"><tspan fill="#FDD835">&gt;&gt;&gt;</tspan> obj(5, 6)</text>
+    <text x="26" y="84" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">No  Line</text>
+    <text x="268" y="84" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">mean ms</text>
+    <text x="318" y="84" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">std</text>
+    <path d="M24 90 H420" stroke="#FFFDF5" stroke-opacity="0.2"/>
+    
+    <text x="26" y="104" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">0</text>
+    <text x="44" y="104" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">total = 0</text>
+    <text x="268" y="104" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.000</text>
+    <text x="318" y="104" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
+    <rect class="pv-bar" x="336" y="96" width="2.0" height="9" rx="2" fill="#B8D8D0"/>
+    <text x="26" y="119" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">1</text>
+    <text x="44" y="119" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">for i in range(x):</text>
+    <text x="268" y="119" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.014</text>
+    <text x="318" y="119" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.003</text>
+    <rect class="pv-bar" x="336" y="111" width="84.0" height="9" rx="2" fill="#E2542A"/>
+    <text x="26" y="134" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">2</text>
+    <text x="44" y="134" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">    row = 0</text>
+    <text x="268" y="134" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.001</text>
+    <text x="318" y="134" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
+    <rect class="pv-bar" x="336" y="126" width="6.0" height="9" rx="2" fill="#B8D8D0"/>
+    <text x="26" y="149" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">3</text>
+    <text x="44" y="149" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">    for j in range(y):</text>
+    <text x="268" y="149" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.003</text>
+    <text x="318" y="149" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
+    <rect class="pv-bar" x="336" y="141" width="18.0" height="9" rx="2" fill="#B8D8D0"/>
+    <text x="26" y="164" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">4</text>
+    <text x="44" y="164" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">        row += i + j</text>
+    <text x="268" y="164" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.001</text>
+    <text x="318" y="164" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
+    <rect class="pv-bar" x="336" y="156" width="6.0" height="9" rx="2" fill="#B8D8D0"/>
+    <text x="26" y="179" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">5</text>
+    <text x="44" y="179" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">    total += row</text>
+    <text x="268" y="179" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.001</text>
+    <text x="318" y="179" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
+    <rect class="pv-bar" x="336" y="171" width="6.0" height="9" rx="2" fill="#B8D8D0"/>
+    <text x="26" y="194" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">6</text>
+    <text x="44" y="194" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">return total</text>
+    <text x="268" y="194" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">nan</text>
+    <text x="318" y="194" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">nan</text>
+    
+    <path d="M24 203 H420" stroke="#FFFDF5" stroke-opacity="0.2"/>
+    <text x="26" y="220" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#B8D8D0" xml:space="preserve">#iter:10 · mean_time 0.021 ms · std 0.003 ms</text>
                             </svg>
                         </div>
-                        <div class="flex items-center justify-between gap-4 mb-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Open-Source Python Package &bull; PyPI</span>
                             <div class="flex items-center gap-3 shrink-0">
                                 <a href="https://pypi.org/project/codebeat/" target="_blank" rel="noopener noreferrer" aria-label="View CodeBeat package on PyPI" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
