@@ -104,17 +104,18 @@ filterButtons.forEach(btn => {
     });
 });
 
-// The filter tabs scroll sideways on phones; fade the right edge while more tabs are hidden.
-const filterScroll = document.getElementById('filter-scroll');
-
-function updateFilterFade() {
-    const hasMore = filterScroll.scrollLeft + filterScroll.clientWidth < filterScroll.scrollWidth - 4;
-    filterScroll.classList.toggle('has-more', hasMore);
+// Rows that scroll sideways (filter tabs on phones, chat chips): fade the right edge while more is hidden.
+function updateScrollFade(row) {
+    const hasMore = row.scrollLeft + row.clientWidth < row.scrollWidth - 4;
+    row.classList.toggle('has-more', hasMore);
 }
 
-filterScroll.addEventListener('scroll', updateFilterFade, { passive: true });
-window.addEventListener('resize', updateFilterFade);
-updateFilterFade();
+const fadeRows = [document.getElementById('filter-scroll'), document.getElementById('chat-chips')];
+fadeRows.forEach(row => {
+    row.addEventListener('scroll', () => updateScrollFade(row), { passive: true });
+    updateScrollFade(row);
+});
+window.addEventListener('resize', () => fadeRows.forEach(updateScrollFade));
 
 // ==========================================
 // ENLARGE PROJECT DIAGRAMS (PHONES)
@@ -521,6 +522,8 @@ function toggleChat() {
     if (isHidden) {
         chatModal.classList.remove('hidden');
         chatModal.classList.add('flex');
+        // The chips can't be measured while the panel is hidden, so check the fade once it shows.
+        updateScrollFade(document.getElementById('chat-chips'));
         chatInput.focus();
     } else {
         chatModal.classList.remove('flex');
