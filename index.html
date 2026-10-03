@@ -87,11 +87,6 @@
             box-shadow: 8px 8px 0 #191A17;
         }
 
-        .banana-gradient-text {
-            background: linear-gradient(135deg, #E2542A 0%, #C49A00 50%, #2C7466 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
 
         .btn-primary {
             background-color: #FDD835;
@@ -212,8 +207,9 @@
             }
         }
 
-        /* Fades the right edge of the filter tabs while more tabs are off-screen. */
-        #filter-scroll.has-more {
+        /* Fades the right edge of the filter tabs and chat chips while more are off-screen. */
+        #filter-scroll.has-more,
+        #chat-chips.has-more {
             -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
             mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
         }
@@ -332,7 +328,7 @@
                         </h1>
                     </div>
                     <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-bold min-h-[48px] flex items-center gap-2">
-                        <span class="banana-gradient-text" id="typewriter-text">GenAI & Machine Learning Engineer</span>
+                        <span class="text-studio-ripe" id="typewriter-text">GenAI & Machine Learning Engineer</span>
                         <span class="w-2 h-8 bg-studio-ripe inline-block animate-pulse"></span>
                     </div>
                 </div>
@@ -942,7 +938,7 @@
         <!-- Technical Arsenal -->
         <section id="skills" class="py-20 border-t-[2px] border-studio-ink/20 reveal-on-scroll">
             <div class="mb-12">
-                <span class="eyebrow text-studio-ripe bg-studio-peach px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Capabilities</span>
+                <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Capabilities</span>
                 <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">Technical Arsenal</h2>
                 <p class="text-studio-ink/75 text-base mt-2">Core languages, frameworks, and production tools powering my AI & engineering projects.</p>
             </div>
@@ -1050,10 +1046,8 @@
         <section id="education" class="py-20 border-t-[2px] border-studio-ink/20 reveal-on-scroll">
             <div class="grid md:grid-cols-2 gap-10">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-studio-ink mb-6 flex items-center gap-3">
-                        <i data-lucide="book-open" class="w-6 h-6 text-vine-600"></i>
-                        <span>Education</span>
-                    </h2>
+                    <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Academics</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink mb-6">Education</h2>
                     <div class="space-y-5">
                         <div class="hard-card p-7 bg-banana-300 reveal-child">
                             <div class="flex justify-between items-start mb-2">
@@ -1085,10 +1079,8 @@
                 </div>
 
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-studio-ink mb-6 flex items-center gap-3">
-                        <i data-lucide="award" class="w-6 h-6 text-studio-ripe"></i>
-                        <span>Awards & Achievements</span>
-                    </h2>
+                    <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Recognition</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink mb-6">Awards & Achievements</h2>
                     <div class="space-y-5">
                         <div class="hard-card p-7 flex items-start gap-5 bg-vine-200 reveal-child">
                             <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
@@ -1127,8 +1119,8 @@
         <!-- Licenses & Certifications Section -->
         <section id="certificates" class="py-20 border-t-[2px] border-studio-ink/20 reveal-on-scroll">
             <div class="mb-12">
-                <span class="eyebrow text-vine-600 bg-banana-300 px-3.5 py-1.5 rounded-lg border-[2px] border-studio-ink font-bold inline-block mb-3 shadow-[3px_3px_0_#191A17]">Verified Credentials</span>
-                <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink mt-2">Licenses & Certifications</h2>
+                <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Verified Credentials</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">Licenses & Certifications</h2>
                 <p class="text-sm sm:text-base text-studio-ink/75 mt-2">Specialized training, advanced coursework, and technical certifications.</p>
             </div>
 
@@ -1275,8 +1267,9 @@
 
         <!-- Live GitHub Repositories Section -->
         <section id="github-repos" class="py-20 border-t-[2px] border-studio-ink/20 reveal-on-scroll">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
                 <div>
+                    <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Open Source</span>
                     <div class="flex items-center gap-3 mb-2">
                         <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">All GitHub Repositories</h2>
                         <span class="px-3.5 py-1 rounded-full bg-vine-200 text-studio-ink border-[2px] border-studio-ink text-xs font-mono font-bold shadow-[3px_3px_0_#191A17]">Live API</span>
@@ -1337,7 +1330,7 @@
         <section id="contact" class="py-24 border-t-[2px] border-studio-ink/20 reveal-on-scroll">
             <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,42rem)] lg:gap-16 items-start">
                 <div class="mb-12 lg:mb-0">
-                    <span class="eyebrow text-studio-ripe bg-studio-peach px-3.5 py-1.5 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Connect</span>
+                    <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Connect</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">Get in Touch</h2>
                     <p class="text-studio-ink/75 text-base font-body max-w-xl mt-2">
                         Feel free to reach out for collaborations on agentic systems, deep learning pipelines, or software roles.
@@ -1475,7 +1468,6 @@
                 <div>
                     <h3 class="font-display font-extrabold text-sm sm:text-base text-studio-ink tracking-tight flex items-center gap-2">
                         <span>Suman's AI Twin</span>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-vine-200 text-vine-600 border-[1.5px] border-studio-ink font-bold shadow-[1px_1px_0_#191A17]">PRO</span>
                     </h3>
                     <div class="text-[11px] font-mono text-vine-600 font-bold flex items-center gap-1.5 mt-0.5">
                         <span class="w-2 h-2 rounded-full bg-vine-600 animate-pulse"></span> 
@@ -1505,11 +1497,13 @@
         </div>
 
         <!-- Quick Prompt Suggestion Chips -->
-        <div class="px-3.5 py-2.5 bg-banana-100 border-t-[1.5px] border-studio-ink/20 flex gap-2 overflow-x-auto no-scrollbar">
+        <div class="bg-banana-100 border-t-[1.5px] border-studio-ink/20">
+            <div id="chat-chips" class="px-3.5 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
             <button onclick="sendPresetQuery('Tell me about Suman\'s background')" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-banana-300 border-[1.5px] border-studio-ink text-[11px] font-mono font-bold text-studio-ink hover:bg-banana-400 shadow-[2px_2px_0_#191A17] active:scale-95 transition-all">🎓 IIT KGP Background</button>
             <button onclick="sendPresetQuery('What are his top projects?')" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-banana-300 border-[1.5px] border-studio-ink text-[11px] font-mono font-bold text-studio-ink hover:bg-banana-400 shadow-[2px_2px_0_#191A17] active:scale-95 transition-all">🚀 Top Projects</button>
             <button onclick="sendPresetQuery('Tell me about IronTrack')" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-banana-300 border-[1.5px] border-studio-ink text-[11px] font-mono font-bold text-studio-ink hover:bg-banana-400 shadow-[2px_2px_0_#191A17] active:scale-95 transition-all">🏋️‍♂️ IronTrack PWA</button>
             <button onclick="sendPresetQuery('How can I contact Suman?')" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-banana-300 border-[1.5px] border-studio-ink text-[11px] font-mono font-bold text-studio-ink hover:bg-banana-400 shadow-[2px_2px_0_#191A17] active:scale-95 transition-all">✉️ Contact Info</button>
+            </div>
         </div>
 
         <!-- Chat Input Form -->
