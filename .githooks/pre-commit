@@ -2,7 +2,7 @@
 # Rebuilds styles.css whenever a commit touches anything Tailwind reads,
 # so the committed CSS always matches the classes in index.html.
 
-if ! git diff --cached --name-only | grep -qE '^(index\.html|tailwind\.config\.js|src/tailwind\.css)$'; then
+if ! git diff --cached --name-only | grep -qE '^(index\.html|script\.js|tailwind\.config\.js|src/tailwind\.css)$'; then
     exit 0
 fi
 
