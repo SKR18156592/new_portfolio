@@ -7,10 +7,11 @@ A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed 
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: content, inline styles and all client-side JavaScript. |
+| `index.html` | The whole site's content and inline styles. |
+| `script.js` | All client-side JavaScript, loaded as a classic script so the page's `onclick` handlers can call its functions. |
 | `api/chat.js` | Vercel serverless function behind the chat widget. Calls `openai/gpt-4o-mini` through OpenRouter. |
 | `styles.css` | Tailwind output built from `src/tailwind.css` and `tailwind.config.js`. **Committed**, so Vercel serves it as-is. |
-| `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html` or the Tailwind config is committed. |
+| `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html`, `script.js` or the Tailwind config is committed. |
 | `test/` | Tests for the chat API (Node's built-in test runner). |
 
 **`index.html` is the single source of truth.** The chat API reads the visible text inside `<main>`
@@ -45,7 +46,7 @@ minutes) and Vercel Web Analytics.
 ```sh
 npm install
 npm run hooks:install   # once per clone: enables the pre-commit CSS rebuild
-npm run watch:css       # rebuild styles.css while editing index.html
+npm run watch:css       # rebuild styles.css while editing index.html or script.js
 npm test
 ```
 
