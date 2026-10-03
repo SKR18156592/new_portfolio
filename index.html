@@ -175,7 +175,38 @@
             background: rgba(253, 216, 53, 0.3);
         }
 
+        .project-visual .pv-flow {
+            stroke-dasharray: 6 4;
+        }
+        .project-card-item:hover .pv-flow {
+            animation: pv-dash 0.9s linear infinite;
+        }
+        .project-card-item:hover .pv-scan {
+            animation: pv-scan 1.6s ease-in-out infinite alternate;
+        }
+        .project-visual .pv-bar {
+            transform-box: fill-box;
+            transform-origin: left;
+        }
+        .project-card-item:hover .pv-bar {
+            animation: pv-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes pv-dash {
+            to { stroke-dashoffset: -20; }
+        }
+        @keyframes pv-scan {
+            to { transform: translateY(100px); }
+        }
+        @keyframes pv-grow {
+            from { transform: scaleX(0); }
+        }
+
         @media (prefers-reduced-motion: reduce) {
+            .project-card-item:hover .pv-flow,
+            .project-card-item:hover .pv-scan,
+            .project-card-item:hover .pv-bar {
+                animation: none;
+            }
             .reveal-init {
                 opacity: 1 !important;
                 transform: none !important;
@@ -482,6 +513,103 @@
                 <!-- 1. Multi-Agent Research Assistant (Banana 300) -->
                 <article data-category="genai" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-banana-300 reveal-child">
                     <div>
+
+                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
+                            <svg viewBox="0 0 480 272" class="w-full h-auto block" role="img" aria-label="LangGraph workflow in three phases. Plan: create_analysts, then human_feedback with interrupt before, which can loop back. Research: one conduct_interview subgraph per analyst via Send, running ask_question, search_web and search_wikipedia in parallel, answer_question looping back to ask_question, then save_interview and write_section. Write: write_conclusion, write_introduction and write_report, then finalize_report.">
+    <defs>
+        <marker id="pv-a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="pv-a1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+
+    <!-- 01 PLAN -->
+    <text x="58" y="18" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" fill-opacity="0.45"><tspan fill="#E2542A" fill-opacity="1">01</tspan>  PLAN</text>
+    
+    <rect x="15" y="43" width="92" height="50" rx="8" fill="#191A17"/>
+    <rect x="12" y="40" width="92" height="50" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="58" y="58" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">create_analysts</text>
+    
+    <path d="M40 78 a5 5 0 0 1 10 0 z" fill="#B8D8D0" stroke="#191A17" stroke-width="1.2"/>
+    <circle cx="45" cy="68" r="3.4" fill="#B8D8D0" stroke="#191A17" stroke-width="1.2"/>
+    <path d="M53 78 a5 5 0 0 1 10 0 z" fill="#FFEDE1" stroke="#191A17" stroke-width="1.2"/>
+    <circle cx="58" cy="68" r="3.4" fill="#FFEDE1" stroke="#191A17" stroke-width="1.2"/>
+    <path d="M66 78 a5 5 0 0 1 10 0 z" fill="#FFFDF5" stroke="#191A17" stroke-width="1.2"/>
+    <circle cx="71" cy="68" r="3.4" fill="#FFFDF5" stroke="#191A17" stroke-width="1.2"/>
+    
+    <rect x="15" y="135" width="92" height="42" rx="8" fill="#191A17"/>
+    <rect x="12" y="132" width="92" height="42" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
+    <circle cx="23" cy="153" r="6" fill="#191A17"/><rect x="20.5" y="150.2" width="1.7" height="5.6" fill="#FDD835"/><rect x="23.8" y="150.2" width="1.7" height="5.6" fill="#FDD835"/>
+    <text x="66" y="156" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7.5" fill="#191A17">human_feedback</text>
+    <g fill="none" stroke-width="1.8">
+        <path d="M40 94 V128" stroke="#191A17" marker-end="url(#pv-a1)"/>
+        <path class="pv-flow" d="M76 128 V96" stroke="#E2542A" marker-end="url(#pv-a1r)"/>
+        <path class="pv-flow" style="stroke-dasharray:3 2" d="M108 153 H124" stroke="#E2542A" marker-end="url(#pv-a1r)"/>
+    </g>
+    <text x="94" y="115" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#E2542A">revise</text>
+    <text x="58" y="194" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#E2542A">Send() × N</text>
+
+    <!-- 02 RESEARCH: conduct_interview subgraph, one per analyst -->
+    <text x="234" y="18" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" fill-opacity="0.45"><tspan fill="#E2542A" fill-opacity="1">02</tspan>  RESEARCH</text>
+    <rect x="133" y="35" width="212" height="228" rx="12" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/>
+    <rect x="128" y="30" width="212" height="228" rx="12" fill="#E2F0EC"/>
+    <path d="M128 54 V42 a12 12 0 0 1 12 -12 H328 a12 12 0 0 1 12 12 V54 Z" fill="#2C7466"/>
+    <rect x="128" y="30" width="212" height="228" rx="12" fill="none" stroke="#191A17" stroke-width="2"/>
+    <path d="M128 54 H340" stroke="#191A17" stroke-width="2"/>
+    <text x="140" y="45.5" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FFFDF5">conduct_interview</text>
+    <text x="328" y="45.5" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FDD835">× N</text>
+    
+    <rect x="172" y="72" width="120" height="26" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="238" y="88" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">ask_question</text><path d="M180 81 h10 v7 h-5.5 l-3 2.6 v-2.6 h-1.5 z" fill="#FDD835" stroke="#191A17" stroke-width="1.2" stroke-linejoin="round"/>
+    
+    <rect x="148" y="120" width="82" height="38" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/><g fill="none" stroke="#191A17" stroke-width="1.2"><circle cx="189" cy="132" r="5.5" fill="#FFFDF5"/><ellipse cx="189" cy="132" rx="2.3" ry="5.5"/><path d="M183.5 132 H194.5"/></g><text x="189" y="151" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">search_web</text>
+    
+    <rect x="240" y="120" width="94" height="38" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/><circle cx="287" cy="132" r="5.5" fill="#FFFDF5" stroke="#191A17" stroke-width="1.2"/><text x="287" y="134.6" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="7.5" fill="#191A17">W</text><text x="287" y="151" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">search_wikipedia</text>
+    
+    <rect x="172" y="180" width="120" height="26" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="238" y="196" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">answer_question</text><path d="M180 189 h10 v7 h-5.5 l-3 2.6 v-2.6 h-1.5 z" fill="#FDD835" stroke="#191A17" stroke-width="1.2" stroke-linejoin="round"/>
+    
+    <rect x="142" y="226" width="94" height="22" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="189" y="240" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">save_interview</text>
+    
+    <rect x="250" y="226" width="84" height="22" rx="8" fill="#FFF176" stroke="#191A17" stroke-width="1.5"/>
+    <text x="292" y="240" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">write_section</text>
+    <g fill="none" stroke="#191A17" stroke-width="1.5" marker-end="url(#pv-a1)">
+        <path d="M212 99 L193 117"/>
+        <path d="M252 99 L280 117"/>
+        <path d="M193 159 L212 177"/>
+        <path d="M280 159 L252 177"/>
+        <path d="M237 237 H247"/>
+    </g>
+    <g fill="none" stroke="#E2542A" stroke-width="1.8">
+        <path class="pv-flow" style="stroke-dasharray:3 2" d="M195 207 L190 223" marker-end="url(#pv-a1r)"/>
+        <path class="pv-flow" d="M170 193 C126 193 126 85 169 85" marker-end="url(#pv-a1r)"/>
+    </g>
+
+    <!-- 03 WRITE -->
+    <text x="414" y="18" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" fill-opacity="0.45"><tspan fill="#E2542A" fill-opacity="1">03</tspan>  WRITE</text>
+    
+    <rect x="360" y="40" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="56" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">write_conclusion</text>
+    
+    <rect x="360" y="82" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="98" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">write_introduction</text>
+    
+    <rect x="360" y="124" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="140" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">write_report</text>
+    
+    <rect x="363" y="199" width="110" height="34" rx="8" fill="#191A17"/>
+    <rect x="360" y="196" width="110" height="34" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><rect x="370.5" y="207" width="9" height="12" rx="1.5" fill="#FFFDF5" stroke="#191A17" stroke-width="1.2"/><path d="M372.8 211 h4.4 M372.8 214 h4.4 M372.8 217 h2.8" stroke="#191A17" stroke-width="1"/><text x="422" y="216" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17">finalize_report</text>
+    <g fill="none" stroke="#191A17" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M335 237 H350 V53"/>
+        <path d="M350 53 H357" marker-end="url(#pv-a1)"/>
+        <path d="M350 95 H357" marker-end="url(#pv-a1)"/>
+        <path d="M350 137 H357" marker-end="url(#pv-a1)"/>
+        <path d="M470 53 H476 V213"/>
+        <path d="M470 95 H476"/>
+        <path d="M470 137 H476"/>
+        <path d="M476 213 H473" marker-end="url(#pv-a1)"/>
+    </g>
+                            </svg>
+                        </div>
                         <div class="flex items-center justify-between mb-5">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">LangGraph &bull; Multi-Agent</span>
                             <a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer" aria-label="View Multi-Agent Research Assistant on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
@@ -509,6 +637,41 @@
                 <!-- 2. MyTaskManager (Vine 200) -->
                 <article data-category="genai" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-vine-200 reveal-child">
                     <div>
+
+                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
+                            <svg viewBox="0 0 480 160" class="w-full h-auto block" role="img" aria-label="LangGraph workflow: a user message goes to my_task_manager, which reads profile, todo and instruction memories, then either ends the turn or calls update_instructions, update_profile or update_todos, each of which returns to my_task_manager">
+    <defs>
+        <marker id="pv-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="pv-a2r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+    <rect x="115" y="27" width="360" height="38" rx="8" fill="#191A17"/>
+    <rect x="112" y="24" width="360" height="38" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="292" y="42" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">my_task_manager</text>
+    <text x="292" y="55" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">reads profile · todo · instructions</text>
+    <rect x="12" y="32" width="84" height="22" rx="11" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/>
+    <text x="54" y="46" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7.5" fill="#191A17">user message</text>
+    <path d="M98 43 H108" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
+    <path class="pv-flow" d="M112 58 C80 62 52 76 52 102" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
+    <rect x="12" y="108" width="80" height="24" rx="12" fill="#191A17"/>
+    <text x="52" y="123.5" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FDD835">__end__</text>
+    
+    <path class="pv-flow" d="M146 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
+    <path d="M190 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
+    <rect x="112" y="104" width="112" height="40" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.6"/>
+    <text x="168" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_instructions</text>
+    <text x="168" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">LLM rewrite</text>
+    <path class="pv-flow" d="M270 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
+    <path d="M314 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
+    <rect x="236" y="104" width="112" height="40" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.6"/>
+    <text x="292" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_profile</text>
+    <text x="292" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">Trustcall patch</text>
+    <path class="pv-flow" d="M394 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
+    <path d="M438 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
+    <rect x="360" y="104" width="112" height="40" rx="8" fill="#FFF176" stroke="#191A17" stroke-width="1.6"/>
+    <text x="416" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_todos</text>
+    <text x="416" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">Trustcall insert</text>
+                            </svg>
+                        </div>
                         <div class="flex items-center justify-between mb-5">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Stateful Memory &bull; Routing</span>
                             <a href="https://github.com/SKR18156592/MyTaskManager" target="_blank" rel="noopener noreferrer" aria-label="View MyTaskManager on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
@@ -535,6 +698,48 @@
                 <!-- 3. IronTrack PWA Project (Banana 200) -->
                 <article data-category="tools" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-banana-200 reveal-child">
                     <div>
+
+                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#E2F0EC">
+                            <svg viewBox="0 0 480 200" class="w-full h-auto block" role="img" aria-label="Illustration: the IronTrack app on a phone showing a weekly workout chart, with offline support, installable PWA and Supabase sync">
+    <defs><marker id="pv-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker></defs>
+    <rect x="45" y="17" width="110" height="180" rx="18" fill="#191A17" fill-opacity="0.25"/>
+    <rect x="40" y="12" width="110" height="180" rx="18" fill="#191A17"/>
+    <rect x="48" y="24" width="94" height="160" rx="10" fill="#FFFDF5"/>
+    <text x="56" y="40" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="11" fill="#191A17">IronTrack</text>
+    <text x="56" y="54" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">THIS WEEK</text>
+    <rect x="56" y="88" width="8" height="22" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="68" y="76" width="8" height="34" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="80" y="94" width="8" height="16" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="92" y="70" width="8" height="40" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="104" y="82" width="8" height="28" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/><rect x="116" y="64" width="8" height="46" rx="2" fill="#FDD835" stroke="#191A17" stroke-width="1.5"/><rect x="128" y="80" width="8" height="30" rx="2" fill="#2C7466" stroke="#191A17" stroke-width="0"/>
+    <path d="M54 111 H138" stroke="#191A17" stroke-width="1.5"/>
+    <rect x="54" y="120" width="82" height="20" rx="5" fill="#FFF176" stroke="#191A17" stroke-width="1.2"/>
+    <rect x="59" y="126" width="8" height="8" rx="2" fill="#2C7466"/>
+    <text x="72" y="133" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17">Bench 3×8</text>
+    <rect x="54" y="145" width="82" height="20" rx="5" fill="#FFF6D6" stroke="#191A17" stroke-width="1.2"/>
+    <rect x="59" y="151" width="8" height="8" rx="2" fill="#FFFDF5" stroke="#191A17"/>
+    <text x="72" y="158" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17">Squat 5×5</text>
+    <rect x="80" y="174" width="30" height="3" rx="1.5" fill="#191A17" fill-opacity="0.4"/>
+    
+    <rect x="197" y="41" width="150" height="30" rx="15" fill="#191A17"/>
+    <rect x="194" y="38" width="150" height="30" rx="15" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <circle cx="212" cy="53" r="5" fill="#191A17"/>
+    <text x="226" y="57" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">Offline-first</text>
+    
+    <rect x="197" y="89" width="150" height="30" rx="15" fill="#191A17"/>
+    <rect x="194" y="86" width="150" height="30" rx="15" fill="#FFFDF5" stroke="#191A17" stroke-width="2"/>
+    <circle cx="212" cy="101" r="5" fill="#191A17"/>
+    <text x="226" y="105" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">Installable PWA</text>
+    
+    <rect x="197" y="137" width="150" height="30" rx="15" fill="#191A17"/>
+    <rect x="194" y="134" width="150" height="30" rx="15" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/>
+    <circle cx="212" cy="149" r="5" fill="#191A17"/>
+    <text x="226" y="153" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">Realtime sync</text>
+    <path class="pv-flow" d="M348 149 H392" fill="none" stroke="#191A17" stroke-width="2" marker-start="url(#pv-a3)" marker-end="url(#pv-a3)"/>
+    <g stroke="#191A17" stroke-width="2">
+        <path d="M398 118 V168 A30 9 0 0 0 458 168 V118" fill="#2C7466"/>
+        <ellipse cx="428" cy="118" rx="30" ry="9" fill="#B8D8D0"/>
+        <path d="M398 142 A30 9 0 0 0 458 142" fill="none" stroke="#FFFDF5" stroke-opacity="0.6"/>
+    </g>
+    <text x="428" y="196" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">Supabase</text>
+                            </svg>
+                        </div>
                         <div class="flex items-center justify-between mb-5">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">React &bull; PWA &bull; Supabase</span>
                             <div class="flex items-center gap-2">
@@ -567,6 +772,37 @@
                 <!-- 4. Fingerprint Liveness Detection (Banana 50) -->
                 <article data-category="dl-cv" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-banana-50 reveal-child">
                     <div>
+
+                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#191A17">
+                            <svg viewBox="0 0 480 200" class="w-full h-auto block" role="img" aria-label="Diagram: a fingerprint image is scanned by a fine-tuned MobileNetV3-Small model and classified as live or spoof, with 97.22% accuracy and zero spoof bypasses">
+    <defs>
+        <marker id="pv-a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FDD835"/></marker>
+        <clipPath id="pv-fp-clip"><rect x="40" y="40" width="96" height="112" rx="10"/></clipPath>
+    </defs>
+    <rect x="40" y="40" width="96" height="112" rx="10" fill="#191A17" stroke="#FDD835" stroke-width="2"/>
+    <g clip-path="url(#pv-fp-clip)">
+        <g fill="none" stroke="#FFF176" stroke-width="2.4" stroke-linecap="round" transform="rotate(-8 88 96)"><ellipse cx="88" cy="96" rx="7.800000000000001" ry="10" stroke-dasharray="40 6"/><ellipse cx="88" cy="96" rx="13.26" ry="17" stroke-dasharray="28 8 50 6"/><ellipse cx="88" cy="96" rx="18.72" ry="24" stroke-dasharray="60 10"/><ellipse cx="88" cy="96" rx="24.18" ry="31" stroke-dasharray="34 6 70 8"/><ellipse cx="88" cy="96" rx="29.64" ry="38" stroke-dasharray="80 12"/><ellipse cx="88" cy="96" rx="35.1" ry="45" stroke-dasharray="50 9 90 10"/><ellipse cx="88" cy="96" rx="40.56" ry="52" stroke-dasharray="120 14"/></g>
+        <rect class="pv-scan" x="40" y="44" width="96" height="3" fill="#E2542A"/>
+    </g>
+    <g fill="none" stroke="#FDD835" stroke-width="2" marker-end="url(#pv-a4)">
+        <path class="pv-flow" d="M142 96 H172"/>
+        <path class="pv-flow" d="M300 96 C318 96 316 64 336 64"/>
+        <path class="pv-flow" d="M300 96 C318 96 316 128 336 128"/>
+    </g>
+    <rect x="190" y="58" width="104" height="64" rx="8" fill="#191A17" stroke="#B8D8D0" stroke-width="2"/>
+    <rect x="184" y="64" width="104" height="64" rx="8" fill="#191A17" stroke="#B8D8D0" stroke-width="2"/>
+    <rect x="178" y="70" width="104" height="64" rx="8" fill="#B8D8D0" stroke="#FDD835" stroke-width="2"/>
+    <text x="230" y="98" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">MobileNetV3</text>
+    <text x="230" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#191A17" fill-opacity="0.7">Small · 490K</text>
+    <rect x="340" y="48" width="120" height="32" rx="16" fill="#2C7466" stroke="#FDD835" stroke-width="2"/>
+    <text x="400" y="69" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="12" fill="#FFFDF5">LIVE ✓</text>
+    <rect x="340" y="112" width="120" height="32" rx="16" fill="#E2542A" stroke="#FDD835" stroke-width="2"/>
+    <text x="400" y="133" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="12" fill="#FFFDF5">SPOOF ✕</text>
+    <text x="400" y="100" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" fill-opacity="0.8">threshold 0.33</text>
+    <path d="M24 170 H456" stroke="#FDD835" stroke-opacity="0.25"/>
+    <text x="240" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FDD835">ACC 97.22%  ·  ROC-AUC 1.000  ·  APCER 0.0000</text>
+                            </svg>
+                        </div>
                         <div class="flex items-center justify-between mb-5">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Computer Vision &bull; PAD</span>
                             <a href="https://github.com/SKR18156592/Fingerprint-Liveness-Detection" target="_blank" rel="noopener noreferrer" aria-label="View Fingerprint Liveness Detection on GitHub" class="px-4 py-2 rounded-xl bg-banana-200 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-300 transition-colors leading-none active:scale-95">
@@ -593,6 +829,27 @@
                 <!-- 5. LendingClub Risk Prediction (Vine 200) -->
                 <article data-category="dl-cv" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-vine-200 reveal-child">
                     <div>
+
+                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
+                            <svg viewBox="0 0 480 200" class="w-full h-auto block" role="img" aria-label="Diagram: 396 thousand loan records feed a dense neural network with ReLU layers and dropout, reaching an F1-score of 0.93">
+    <rect x="19" y="65" width="62" height="88" rx="6" fill="#191A17"/>
+    <rect x="16" y="62" width="62" height="88" rx="6" fill="#FFF6D6" stroke="#191A17" stroke-width="2"/>
+    <rect x="16" y="62" width="62" height="18" rx="6" fill="#191A17"/>
+    <path d="M24 92 H74" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M24 104 H74" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M24 116 H74" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M24 128 H74" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M24 140 H74" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <text x="47" y="172" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">396K+ loans</text>
+    <path class="pv-flow" d="M84 106 H102" stroke="#191A17" stroke-width="2"/>
+    <g stroke="#191A17" stroke-opacity="0.22" stroke-width="1"><path d="M116 60 L172 45"/><path d="M116 60 L172 75"/><path d="M116 60 L172 105"/><path d="M116 60 L172 135"/><path d="M116 60 L172 165"/><path d="M116 90 L172 45"/><path d="M116 90 L172 75"/><path d="M116 90 L172 105"/><path d="M116 90 L172 135"/><path d="M116 90 L172 165"/><path d="M116 120 L172 45"/><path d="M116 120 L172 75"/><path d="M116 120 L172 105"/><path d="M116 120 L172 135"/><path d="M116 120 L172 165"/><path d="M116 150 L172 45"/><path d="M116 150 L172 75"/><path d="M116 150 L172 105"/><path d="M116 150 L172 135"/><path d="M116 150 L172 165"/><path d="M172 45 L228 60"/><path d="M172 45 L228 90"/><path d="M172 45 L228 120"/><path d="M172 45 L228 150"/><path d="M172 75 L228 60"/><path d="M172 75 L228 90"/><path d="M172 75 L228 120"/><path d="M172 75 L228 150"/><path d="M172 105 L228 60"/><path d="M172 105 L228 90"/><path d="M172 105 L228 120"/><path d="M172 105 L228 150"/><path d="M172 135 L228 60"/><path d="M172 135 L228 90"/><path d="M172 135 L228 120"/><path d="M172 135 L228 150"/><path d="M172 165 L228 60"/><path d="M172 165 L228 90"/><path d="M172 165 L228 120"/><path d="M172 165 L228 150"/><path d="M228 60 L284 105"/><path d="M228 90 L284 105"/><path d="M228 120 L284 105"/><path d="M228 150 L284 105"/></g>
+    <circle cx="116" cy="60" r="8" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/><circle cx="116" cy="90" r="8" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/><circle cx="116" cy="120" r="8" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/><circle cx="116" cy="150" r="8" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/><circle cx="172" cy="45" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="172" cy="75" r="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="172" cy="105" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="172" cy="135" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="172" cy="165" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="228" cy="60" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="228" cy="90" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="228" cy="120" r="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="228" cy="150" r="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/><circle cx="284" cy="105" r="8" fill="#E2542A" stroke="#191A17" stroke-width="2"/>
+    <g font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#191A17" fill-opacity="0.65" text-anchor="middle">
+        <text x="116" y="190">input</text><text x="172" y="190">ReLU</text><text x="228" y="190">dropout</text><text x="284" y="190">σ</text>
+    </g>
+    <rect x="335" y="45" width="128" height="116" rx="10" fill="#191A17"/>
+    <rect x="330" y="40" width="128" height="116" rx="10" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="394" y="104" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="46" fill="#191A17">0.93</text>
+    <text x="394" y="128" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">F1 · TEST SET</text>
+    <text x="394" y="182" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#2C7466">class imbalance handled</text>
+                            </svg>
+                        </div>
                         <div class="flex items-center justify-between mb-5">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Deep Learning &bull; 0.93 F1-Score</span>
                             <a href="https://github.com/SKR18156592/Lendingclub-risk-prediction" target="_blank" rel="noopener noreferrer" aria-label="View Credit Risk Prediction on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
@@ -618,6 +875,35 @@
                 <!-- 6. CodeBeat (Vine 200 - Side by Side) -->
                 <article data-category="tools" class="project-card-item group hard-card p-8 flex flex-col justify-between bg-vine-200 reveal-child">
                     <div>
+
+                        <div class="project-visual mb-6 rounded-lg border-[2px] border-studio-ink overflow-hidden" style="background-color:#191A17">
+                            <svg viewBox="0 0 480 200" class="w-full h-auto block" role="img" aria-label="Illustration: a terminal showing a line-by-line profile with the time spent on each line of a function">
+    <rect x="0" y="0" width="480" height="28" fill="#2A2B27"/>
+    <circle cx="18" cy="14" r="5" fill="#E2542A"/><circle cx="36" cy="14" r="5" fill="#FDD835"/><circle cx="54" cy="14" r="5" fill="#B8D8D0"/>
+    <text x="240" y="18" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.5">codebeat · line-by-line profile</text>
+    <text x="28" y="56" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FDD835">$ <tspan fill="#FFFDF5">python main.py</tspan></text>
+    <text x="28" y="80" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45">LINE  TIME     CODE</text>
+    <text x="300" y="80" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45">SHARE</text>
+    
+    <text x="28" y="102" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" fill-opacity="0.45">12</text>
+    <text x="60" y="102" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFF176">0.4ms</text>
+    <text x="128" y="102" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" xml:space="preserve">data = load(path)</text>
+    <rect class="pv-bar" x="300" y="93" width="4" height="10" rx="2" fill="#B8D8D0"/>
+    <text x="28" y="124" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" fill-opacity="0.45">13</text>
+    <text x="60" y="124" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFF176">18.2ms</text>
+    <text x="128" y="124" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" xml:space="preserve">for row in data:</text>
+    <rect class="pv-bar" x="300" y="115" width="70" height="10" rx="2" fill="#FDD835"/>
+    <text x="28" y="146" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" fill-opacity="0.45">14</text>
+    <text x="60" y="146" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFF176">41.7ms</text>
+    <text x="128" y="146" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" xml:space="preserve">    parse(row)</text>
+    <rect class="pv-bar" x="300" y="137" width="150" height="10" rx="2" fill="#E2542A"/>
+    <text x="28" y="168" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" fill-opacity="0.45">15</text>
+    <text x="60" y="168" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFF176">0.9ms</text>
+    <text x="128" y="168" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FFFDF5" xml:space="preserve">save(out)</text>
+    <rect class="pv-bar" x="300" y="159" width="8" height="10" rx="2" fill="#B8D8D0"/>
+    <text x="28" y="188" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#B8D8D0">✓ total 61.2ms · hotspot: line 14</text>
+                            </svg>
+                        </div>
                         <div class="flex items-center justify-between gap-4 mb-4">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Open-Source Python Package &bull; PyPI</span>
                             <div class="flex items-center gap-3 shrink-0">
