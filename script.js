@@ -1,7 +1,12 @@
 lucide.createIcons();
 
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+
 function openResumeModal() {
     const modal = document.getElementById('resume-modal');
+    // The PDF is about 550 KB, so it only loads the first time someone opens the preview.
+    const frame = document.getElementById('resume-frame');
+    if (!frame.src) frame.src = frame.dataset.src;
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';

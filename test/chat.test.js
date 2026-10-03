@@ -28,6 +28,11 @@ test("extractProfileText keeps visible text and links, drops scripts, forms and 
     assert.doesNotMatch(text, /secretScript|private note|access_key|ignored/);
 });
 
+test("extractProfileText decodes entities and drops spaces left before punctuation", () => {
+    const text = extractProfileText(`<main><p>Hybrid (&alpha; = 0.4) &#8212; <strong>LangGraph</strong>.</p></main>`);
+    assert.equal(text, "Hybrid (α = 0.4) — LangGraph.");
+});
+
 test("extractProfileText on the real page covers every section", () => {
     const text = extractProfileText(readFileSync(new URL("../index.html", import.meta.url), "utf8"));
     for (const heading of ["About Me", "Technical Arsenal", "Featured Projects", "Get in Touch"]) {
