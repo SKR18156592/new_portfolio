@@ -88,6 +88,14 @@
         }
 
 
+        /* Supporting sections (skills, education, certificates, activities): flat, so the
+           projects and experience above keep the bold offset-shadow look. */
+        .soft-card {
+            background-color: #FFFDF5;
+            border: 1.5px solid rgba(25, 26, 23, 0.35);
+            border-radius: 12px;
+        }
+
         .btn-primary {
             background-color: #FDD835;
             color: #191A17;
@@ -207,6 +215,16 @@
             }
         }
 
+        /* Phones: each project shows its first point until "Show more" is tapped. */
+        @media (max-width: 639px) {
+            .project-card-item:not(.points-open) .project-points li:nth-child(n+2) {
+                display: none;
+            }
+            .project-card-item:not(.points-open) .project-points {
+                margin-bottom: 0.75rem;
+            }
+        }
+
         /* Fades the right edge of the filter tabs and chat chips while more are off-screen. */
         #filter-scroll.has-more,
         #chat-chips.has-more {
@@ -308,11 +326,11 @@
 
     <main class="max-w-[90%] mx-auto px-3 sm:px-5">
         <!-- Hero Section -->
-        <section class="pt-24 pb-20 md:pt-36 md:pb-28 reveal-on-scroll">
+        <section class="pt-10 pb-16 sm:pt-24 sm:pb-20 md:pt-36 md:pb-28 reveal-on-scroll">
             <div class="w-full space-y-6">
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-[2px] border-studio-ink bg-vine-200 text-studio-ink text-xs font-mono font-bold shadow-[3px_3px_0_#191A17] animate-float">
                     <span class="w-2.5 h-2.5 rounded-full bg-studio-ripe animate-ping"></span>
-                    <span>Available for Full-Time Roles & Collaborations</span>
+                    <span>Available for Full-Time Roles<span class="hidden sm:inline"> & Collaborations</span></span>
                 </div>
 
                 <div class="space-y-4">
@@ -327,9 +345,9 @@
                             Hi, I'm Suman Kumar Raj
                         </h1>
                     </div>
-                    <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-bold min-h-[48px] flex items-center gap-2">
-                        <span class="text-studio-ripe" id="typewriter-text">GenAI & Machine Learning Engineer</span>
-                        <span class="w-2 h-8 bg-studio-ripe inline-block animate-pulse"></span>
+                    <!-- Block, not flex, so the cursor follows the last letter when the phrase wraps on phones. -->
+                    <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-bold min-h-[56px] sm:min-h-[48px]">
+                        <span class="text-studio-ripe" id="typewriter-text">GenAI & Machine Learning Engineer</span><span aria-hidden="true" class="inline-block w-2 h-6 sm:h-8 ml-1.5 align-middle bg-studio-ripe animate-pulse"></span>
                     </div>
                 </div>
 
@@ -338,7 +356,7 @@
                     Experienced in architecting stateful multi-agent workflows with <strong class="text-studio-ink font-semibold">LangGraph</strong> and production <strong class="text-studio-ink font-semibold">RAG pipelines</strong>.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-4 pt-4">
+                <div id="hero-actions" class="flex flex-wrap items-center gap-4 pt-4">
                     <a href="#featured-projects" class="btn-primary flex items-center gap-2.5 text-base">
                         <span>Explore Projects</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -524,7 +542,7 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">Multi-Agent Research Assistant</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Built a multi-agent research system in LangGraph that decomposes complex topics into specialized analyst perspectives with human-in-the-loop refinement.</li>
                             <li>Implemented parallel information retrieval using Tavily and Wikipedia to synthesize context across diverse domains.</li>
                             <li>Designed a map-reduce workflow to parallelize analyst interviews and aggregate insights into structured research reports.</li>
@@ -586,7 +604,7 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">MyTaskManager</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Engineered a stateful task-management AI agent in LangGraph maintaining short-term conversational context and structured long-term memory.</li>
                             <li>Architected distinct Profile, To-Do, and Instruction memories using Pydantic schemas for precise extraction and adaptive execution.</li>
                             <li>Implemented cyclic workflows and dynamic routing to manage memory updates before safely returning control to the primary agent.</li>
@@ -623,7 +641,7 @@
                             </div>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">IronTrack — Fitness & Workout Tracker PWA</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Developed a production-ready, cross-platform Progressive Web App (PWA) workout tracker with seamless offline capabilities and real-time state sync.</li>
                             <li>Integrated Supabase for backend database management, user authentication, and multi-device data persistence.</li>
                             <li>Built framework-free with vanilla JavaScript ES modules and Vite, storing workout history in IndexedDB and caching the app with a Workbox service worker.</li>
@@ -680,7 +698,7 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">Fingerprint Liveness Detection (PAD)</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Engineered an end-to-end Presentation Attack Detection (PAD) system fine-tuning MobileNetV3-Small (490K trainable parameters) with TensorFlow/Keras to classify fingerprint images as LIVE or SPOOF.</li>
                             <li>Calibrated an optimal decision boundary of 0.3300 targeting a BPCER of ~3%, securing an Accuracy of 97.22%, an ROC-AUC of 1.000, an F1-Score of 0.9730, and zero false-negative spoof bypasses (APCER: 0.0000).</li>
                             <li>Designed automated preprocessing and evaluation pipelines using OpenCV and Scikit-Learn, generating diagnostic PAD curves and enabling single-image inference with confidence scores up to 99.84%.</li>
@@ -748,7 +766,7 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">LendingClub Risk Prediction</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Built an end-to-end credit risk classification system on 396K+ loan records with missing value handling, categorical encoding, and MinMax scaling.</li>
                             <li>Trained a deep neural network with ReLU activations, dropout regularization, and sigmoid output to classify loan default risk.</li>
                             <li>Reached 0.89 test accuracy and a 0.93 F1-score on repaid loans; recall on defaults (0.43) is the main gap, with class weighting or SMOTE as next steps.</li>
@@ -868,7 +886,7 @@
 
             <div class="space-y-6">
                 <!-- 1. MakeMyBrain -->
-                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-banana-200 reveal-child">
+                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-banana-50 reveal-child">
                     <div class="flex items-start gap-5">
                         <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                             <i data-lucide="brain-circuit" class="w-7 h-7"></i>
@@ -893,7 +911,7 @@
                 </div>
 
                 <!-- 2. AlgoZenith -->
-                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-vine-200 reveal-child">
+                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-banana-50 reveal-child">
                     <div class="flex items-start gap-5">
                         <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                             <i data-lucide="users" class="w-7 h-7"></i>
@@ -943,7 +961,7 @@
                 <p class="text-studio-ink/75 text-base mt-2">Core languages, frameworks, and production tools powering my AI & engineering projects.</p>
             </div>
 
-            <div class="bg-banana-50 border-[2px] border-studio-ink rounded-xl shadow-[5px_5px_0_#191A17] reveal-child">
+            <div class="soft-card reveal-child">
                 <div class="grid md:grid-cols-[16rem_minmax(0,1fr)] gap-4 md:gap-8 p-6 sm:p-7">
                     <h3 class="flex items-center gap-3 font-display font-bold text-studio-ink text-lg">
                         <span class="w-10 h-10 rounded-lg bg-studio-ink text-banana-400 flex items-center justify-center shrink-0">
@@ -1063,7 +1081,7 @@
                     <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Academics</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink mb-6">Education</h2>
                     <div class="space-y-5">
-                        <div class="hard-card p-7 bg-banana-300 reveal-child">
+                        <div class="soft-card p-7 reveal-child">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="font-display font-extrabold text-studio-ink text-lg">IIT Kharagpur</h3>
                                 <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">CGPA: 8.12</span>
@@ -1072,7 +1090,7 @@
                             <p class="text-xs font-mono text-studio-ink/70 mt-3">2020 – 2025</p>
                         </div>
 
-                        <div class="hard-card p-7 bg-vine-200 reveal-child">
+                        <div class="soft-card p-7 reveal-child">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="font-display font-extrabold text-studio-ink text-lg">S K P Vidya Vihar, Bhagalpur</h3>
                                 <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">92%</span>
@@ -1081,7 +1099,7 @@
                             <p class="text-xs font-mono text-studio-ink/70 mt-3">2020</p>
                         </div>
 
-                        <div class="hard-card p-7 bg-banana-50 reveal-child">
+                        <div class="soft-card p-7 reveal-child">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="font-display font-extrabold text-studio-ink text-lg">D P S Sabour, Bhagalpur</h3>
                                 <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">10 CGPA</span>
@@ -1096,7 +1114,7 @@
                     <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Recognition</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink mb-6">Awards & Achievements</h2>
                     <div class="space-y-5">
-                        <div class="hard-card p-7 flex items-start gap-5 bg-vine-200 reveal-child">
+                        <div class="soft-card p-7 flex items-start gap-5 reveal-child">
                             <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                                 <i data-lucide="trophy" class="w-6 h-6"></i>
                             </div>
@@ -1106,7 +1124,7 @@
                             </div>
                         </div>
 
-                        <div class="hard-card p-7 flex items-start gap-5 bg-banana-300 reveal-child">
+                        <div class="soft-card p-7 flex items-start gap-5 reveal-child">
                             <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                                 <i data-lucide="star" class="w-6 h-6"></i>
                             </div>
@@ -1116,7 +1134,7 @@
                             </div>
                         </div>
 
-                        <div class="hard-card p-7 flex items-start gap-5 bg-banana-50 reveal-child">
+                        <div class="soft-card p-7 flex items-start gap-5 reveal-child">
                             <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                                 <i data-lucide="medal" class="w-6 h-6"></i>
                             </div>
@@ -1139,7 +1157,7 @@
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
-                <article class="p-6 sm:p-7 flex flex-col bg-banana-50 border-[2px] border-studio-ink rounded-xl shadow-[5px_5px_0_#191A17] reveal-child">
+                <article class="soft-card p-6 sm:p-7 flex flex-col reveal-child">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
                         <span class="px-3 py-0.5 text-[11px] font-mono font-bold bg-studio-ink text-banana-400 rounded-full">DeepLearning.AI</span>
                         <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued August 19, 2026</span>
@@ -1159,7 +1177,7 @@
                     </a>
                 </article>
 
-                <article class="p-6 sm:p-7 flex flex-col bg-banana-50 border-[2px] border-studio-ink rounded-xl shadow-[5px_5px_0_#191A17] reveal-child">
+                <article class="soft-card p-6 sm:p-7 flex flex-col reveal-child">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
                         <span class="px-3 py-0.5 text-[11px] font-mono font-bold bg-studio-ink text-banana-400 rounded-full">LangChain Academy</span>
                         <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued August 4, 2026</span>
@@ -1179,7 +1197,7 @@
                     </a>
                 </article>
 
-                <article class="p-6 sm:p-7 flex flex-col bg-banana-50 border-[2px] border-studio-ink rounded-xl shadow-[5px_5px_0_#191A17] reveal-child">
+                <article class="soft-card p-6 sm:p-7 flex flex-col reveal-child">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
                         <span class="px-3 py-0.5 text-[11px] font-mono font-bold bg-studio-ink text-banana-400 rounded-full">Udemy</span>
                         <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued May 20, 2026</span>
@@ -1198,7 +1216,7 @@
                     </a>
                 </article>
 
-                <article class="p-6 sm:p-7 flex flex-col bg-banana-50 border-[2px] border-studio-ink rounded-xl shadow-[5px_5px_0_#191A17] reveal-child">
+                <article class="soft-card p-6 sm:p-7 flex flex-col reveal-child">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
                         <span class="px-3 py-0.5 text-[11px] font-mono font-bold bg-studio-ink text-banana-400 rounded-full">Udemy</span>
                         <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued May 27, 2021</span>
@@ -1261,7 +1279,7 @@
             </div>
 
             <div class="space-y-6">
-                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-vine-200 reveal-child">
+                <div class="soft-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 reveal-child">
                     <div class="flex items-start gap-5">
                         <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                             <i data-lucide="heart-handshake" class="w-7 h-7"></i>
@@ -1275,7 +1293,7 @@
                             </ul>
                         </div>
                     </div>
-                    <span class="text-xs font-mono font-bold text-studio-ink self-start md:self-center px-4 py-2 rounded-full bg-banana-300 border-[2px] border-studio-ink shrink-0 shadow-[3px_3px_0_#191A17]">IIT Kharagpur</span>
+                    <span class="text-xs font-mono font-bold text-studio-ink self-start md:self-center px-4 py-2 rounded-full bg-banana-300 border-[2px] border-studio-ink shrink-0">IIT Kharagpur</span>
                 </div>
             </div>
         </section>
