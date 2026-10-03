@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
     content: ['./index.html'],
+    darkMode: 'class',
     theme: {
         extend: {
             fontFamily: {
@@ -8,24 +9,28 @@ export default {
                 body: ['"Instrument Sans"', 'sans-serif'],
                 mono: ['"Space Mono"', 'monospace'],
             },
+            // Colours come from CSS variables (src/tailwind.css) so dark mode can swap them.
             colors: {
                 banana: {
-                    50: '#FFFDF5',
-                    100: '#FFF9DC',
-                    200: '#FFF6D6',
-                    300: '#FFF176',
-                    400: '#FDD835',
-                    500: '#FBC02D',
+                    50: 'rgb(var(--c-banana-50) / <alpha-value>)',
+                    100: 'rgb(var(--c-banana-100) / <alpha-value>)',
+                    200: 'rgb(var(--c-banana-200) / <alpha-value>)',
+                    300: 'rgb(var(--c-banana-300) / <alpha-value>)',
+                    400: 'rgb(var(--c-banana-400) / <alpha-value>)',
+                    500: 'rgb(var(--c-banana-500) / <alpha-value>)',
                 },
                 vine: {
-                    100: '#E2F0EC',
-                    200: '#B8D8D0',
-                    600: '#2C7466',
+                    100: 'rgb(var(--c-vine-100) / <alpha-value>)',
+                    200: 'rgb(var(--c-vine-200) / <alpha-value>)',
+                    600: 'rgb(var(--c-vine-600) / <alpha-value>)',
                 },
                 studio: {
-                    ink: '#191A17',
-                    ripe: '#E2542A',
-                    peach: '#FFEDE1',
+                    ink: 'rgb(var(--c-ink) / <alpha-value>)',        // text, borders
+                    tile: 'rgb(var(--c-tile) / <alpha-value>)',      // dark icon tiles and pills
+                    paper: 'rgb(var(--c-paper) / <alpha-value>)',    // page background
+                    field: 'rgb(var(--c-field) / <alpha-value>)',    // form inputs
+                    ripe: 'rgb(var(--c-ripe) / <alpha-value>)',
+                    peach: 'rgb(var(--c-peach) / <alpha-value>)',
                 }
             },
             animation: {
