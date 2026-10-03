@@ -206,6 +206,23 @@
             .project-visual text[fill-opacity="0.6"] {
                 display: none;
             }
+            /* The enlarged view is big enough to show them. */
+            .project-visual.diagram-zoom text[fill-opacity="0.6"] {
+                display: inline;
+            }
+        }
+
+        /* Fades the right edge of the filter tabs while more tabs are off-screen. */
+        #filter-scroll.has-more {
+            -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+        }
+
+        /* Enlarged diagram: wide enough that the smallest labels read at about 10px. */
+        .diagram-zoom svg {
+            width: 720px;
+            max-width: none;
+            height: auto;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -307,9 +324,13 @@
                         <span class="px-3.5 py-1.5 rounded-lg bg-banana-300 border-[2px] border-studio-ink font-mono text-xs font-bold text-studio-ink shadow-[3px_3px_0_#191A17]">IIT KHARAGPUR</span>
                         <span class="px-3.5 py-1.5 rounded-lg bg-vine-200 border-[2px] border-studio-ink font-mono text-xs font-bold text-studio-ink shadow-[3px_3px_0_#191A17] flex items-center gap-1.5"><i data-lucide="trophy" class="w-4 h-4 text-studio-ripe"></i> GATE AIR 64</span>
                     </div>
-                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-studio-ink leading-[1.06]">
-                        Hi, I'm Suman Kumar Raj
-                    </h1>
+                    <div class="flex items-center gap-4">
+                        <!-- Phones only: the About photo is hidden there, so the face shows up front. -->
+                        <img src="suman-kumar-raj.webp" alt="Suman Kumar Raj" width="72" height="72" decoding="async" class="sm:hidden w-[72px] h-[72px] shrink-0 rounded-xl object-cover border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]" />
+                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-studio-ink leading-[1.06]">
+                            Hi, I'm Suman Kumar Raj
+                        </h1>
+                    </div>
                     <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-bold min-h-[48px] flex items-center gap-2">
                         <span class="banana-gradient-text" id="typewriter-text">GenAI & Machine Learning Engineer</span>
                         <span class="w-2 h-8 bg-studio-ripe inline-block animate-pulse"></span>
@@ -364,7 +385,7 @@
                         </p>
                     </div>
 
-                    <div class="lg:col-span-4 flex justify-center">
+                    <div class="lg:col-span-4 hidden sm:flex justify-center">
                         <div class="relative w-56 h-56 sm:w-[240px] sm:h-[240px] rounded-2xl overflow-hidden border-[2px] border-studio-ink shadow-2xl aspect-square group transition-all duration-300 hover:scale-[1.02] bg-banana-50">
                             <img src="suman-kumar-raj.webp" alt="Suman Kumar Raj" width="240" height="240" loading="lazy" decoding="async" class="w-full h-full object-cover object-center filter contrast-[1.08] saturate-[1.05] group-hover:scale-105 transition-transform duration-700" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#191A17]/30 via-transparent to-transparent opacity-60 pointer-events-none"></div>
@@ -383,7 +404,7 @@
                 </div>
 
                 <!-- Segmented Filter Control Bar -->
-                <div class="overflow-x-auto no-scrollbar pb-1">
+                <div id="filter-scroll" class="overflow-x-auto no-scrollbar pb-1">
                     <div class="p-1.5 rounded-xl bg-banana-200 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] inline-flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Filter projects by domain">
                         <button data-filter="all" role="tab" aria-selected="true" class="filter-btn active-filter whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider transition-all duration-300">
                             <i data-lucide="layers" class="w-4 h-4"></i>
@@ -1401,6 +1422,17 @@
                 <iframe src="suman_resume.pdf" class="w-full h-full rounded-md border border-slate-300" title="Resume PDF Viewer"></iframe>
             </div>
         </div>
+    </div>
+
+    <!-- Enlarged Project Diagram (phones) -->
+    <div id="diagram-modal" role="dialog" aria-modal="true" aria-label="Enlarged project diagram" class="fixed inset-0 z-[100] bg-studio-ink/80 backdrop-blur-sm hidden flex-col justify-center p-4">
+        <div class="flex justify-end mb-3">
+            <button id="diagram-modal-close" aria-label="Close diagram" class="p-2 rounded-lg bg-studio-ripe text-white border-[1.5px] border-studio-ink hover:bg-red-600 transition-colors shadow-[2px_2px_0_#191A17]">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="diagram-modal-body" class="project-visual diagram-zoom max-h-[75vh] overflow-auto rounded-xl border-[2px] border-studio-ink p-3"></div>
+        <p class="mt-3 text-center text-xs font-mono font-bold text-banana-100">Swipe sideways to see the whole diagram</p>
     </div>
 
     <!-- Floating Back to Top Button -->

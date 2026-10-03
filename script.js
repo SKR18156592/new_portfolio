@@ -23,6 +23,7 @@ document.getElementById('resume-modal').addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeResumeModal();
+        closeDiagram();
         const chat = document.getElementById('ai-chat-modal');
         if (!chat.classList.contains('hidden')) toggleChat();
     }
@@ -101,6 +102,68 @@ filterButtons.forEach(btn => {
             }
         });
     });
+});
+
+// The filter tabs scroll sideways on phones; fade the right edge while more tabs are hidden.
+const filterScroll = document.getElementById('filter-scroll');
+
+function updateFilterFade() {
+    const hasMore = filterScroll.scrollLeft + filterScroll.clientWidth < filterScroll.scrollWidth - 4;
+    filterScroll.classList.toggle('has-more', hasMore);
+}
+
+filterScroll.addEventListener('scroll', updateFilterFade, { passive: true });
+window.addEventListener('resize', updateFilterFade);
+updateFilterFade();
+
+// ==========================================
+// ENLARGE PROJECT DIAGRAMS (PHONES)
+// ==========================================
+// On phones the diagrams shrink until their labels can't be read, so tapping one
+// opens a copy at a readable size in an overlay that scrolls sideways.
+const diagramModal = document.getElementById('diagram-modal');
+const diagramBody = document.getElementById('diagram-modal-body');
+const phoneQuery = window.matchMedia('(max-width: 639px)');
+
+function openDiagram(visual) {
+    const svg = visual.querySelector('svg');
+    diagramBody.replaceChildren(svg.cloneNode(true));
+    diagramBody.style.backgroundColor = visual.style.backgroundColor;
+    diagramModal.classList.remove('hidden');
+    diagramModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    diagramBody.scrollLeft = 0;
+}
+
+function closeDiagram() {
+    if (diagramModal.classList.contains('hidden')) return;
+    diagramModal.classList.remove('flex');
+    diagramModal.classList.add('hidden');
+    diagramBody.replaceChildren();
+    document.body.style.overflow = 'auto';
+}
+
+document.querySelectorAll('.project-card-item .project-visual').forEach(visual => {
+    if (!visual.querySelector(':scope > svg')) return; // screenshots, not diagrams
+
+    const hint = document.createElement('button');
+    hint.type = 'button';
+    hint.className = 'sm:hidden absolute bottom-2 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-studio-ink text-banana-400 border-[1.5px] border-banana-400 text-[10px] font-mono font-bold';
+    hint.setAttribute('aria-label', 'Enlarge diagram');
+    hint.innerHTML = '<i data-lucide="maximize-2" class="w-3 h-3"></i><span>Tap to enlarge</span>';
+    // Extra bottom padding on phones keeps the hint off the diagram (sm:p-4 resets it).
+    visual.classList.add('relative', 'pb-10');
+    visual.appendChild(hint);
+
+    visual.addEventListener('click', () => {
+        if (phoneQuery.matches) openDiagram(visual);
+    });
+});
+lucide.createIcons();
+
+document.getElementById('diagram-modal-close').addEventListener('click', closeDiagram);
+diagramModal.addEventListener('click', (e) => {
+    if (e.target === diagramModal) closeDiagram();
 });
 
 const phrases = [
