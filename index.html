@@ -1059,7 +1059,7 @@
                     </a>
                 </div>
 
-                <!-- Direct Backend Email Form (Web3Forms) -->
+                <!-- Direct Backend Email Form (Web3Forms). The access key is public by design: it only lets this form deliver to Suman's inbox. -->
                 <form id="contact-form" class="space-y-5">
                     <input type="hidden" name="access_key" value="8f9683c9-ede3-4df9-bb3e-0e1b879f5725" />
                     
@@ -1661,7 +1661,9 @@
                 .replace(/>/g, '&gt;')
                 .replace(/```\w*\n?([\s\S]*?)\n?```/g, '<pre class="bg-studio-ink text-banana-400 p-2.5 rounded-xl my-1.5 font-mono text-xs overflow-x-auto"><code>$1</code></pre>')
                 .replace(/`([^`]+)`/g, '<code class="bg-banana-200 px-1 py-0.5 rounded text-xs font-mono font-bold text-studio-ink">$1</code>')
-                .replace(/### (.*?)(?:<br>|\n|$)/g, '<strong class="block text-studio-ink font-display font-extrabold text-xs sm:text-sm mt-1.5 mb-0.5 tracking-tight">$1</strong>')
+                // Markdown links, https only. Quotes are excluded from the URL so it can't break out of href.
+                .replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)"']+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="font-bold text-vine-600 underline underline-offset-2 hover:text-studio-ripe">$1</a>')
+                .replace(/###(.*?)(?:<br>|\n|$)/g, '<strong class="block text-studio-ink font-display font-extrabold text-xs sm:text-sm mt-1.5 mb-0.5 tracking-tight">$1</strong>')
                 .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-studio-ink">$1</strong>')
                 .replace(/^\s*[\*\-]\s+(.*)$/gm, '<div class="flex items-start gap-1.5 my-0.5 pl-0.5"><span class="text-studio-ripe font-bold shrink-0">•</span><span class="flex-1 leading-normal">$1</span></div>')
                 .replace(/^\s*(\d+)\.\s+(.*)$/gm, '<div class="flex items-start gap-1.5 my-0.5 pl-0.5"><span class="font-mono font-bold text-vine-600 shrink-0">$1.</span><span class="flex-1 leading-normal">$2</span></div>')
@@ -1748,9 +1750,10 @@
                 const data = await res.json();
                 setChatBusy(false);
                 appendMessage('ai', data.reply || "Sorry, I couldn't process that.");
-                // Only successful exchanges become context for follow-up questions.
-                if (res.ok && data.reply) {
-                    chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply });
+                // Only successful exchanges become context for follow-up questions. The server
+                // signs each reply and ignores history turns without a valid signature.
+                if (res.ok && data.reply && data.sig) {
+                    chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply, sig: data.sig });
                 }
             } catch (err) {
                 setChatBusy(false);

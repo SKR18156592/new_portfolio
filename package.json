@@ -1,9 +1,10 @@
 {
-  "name": "suman-portfolio-backend",
+  "name": "suman-portfolio",
   "version": "1.0.0",
   "type": "module",
-  "description": "",
+  "description": "Suman Kumar Raj's portfolio site with an AI chat assistant, deployed on Vercel.",
   "scripts": {
+    "test": "node --test test/",
     "build:css": "tailwindcss -i ./src/tailwind.css -o ./styles.css --minify",
     "watch:css": "tailwindcss -i ./src/tailwind.css -o ./styles.css --watch",
     "hooks:install": "git config core.hooksPath .githooks"
