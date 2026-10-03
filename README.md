@@ -1,0 +1,53 @@
+# Suman Kumar Raj — Portfolio
+
+A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed on Vercel at
+<https://sumankumarraj-portfolio.vercel.app/>.
+
+## How it works
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole site: content, inline styles and all client-side JavaScript. |
+| `api/chat.js` | Vercel serverless function behind the chat widget. Calls `openai/gpt-4o-mini` through OpenRouter. |
+| `styles.css` | Tailwind output built from `src/tailwind.css` and `tailwind.config.js`. **Committed**, so Vercel serves it as-is. |
+| `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html` or the Tailwind config is committed. |
+| `test/` | Tests for the chat API (Node's built-in test runner). |
+
+**`index.html` is the single source of truth.** The chat API reads the visible text inside `<main>`
+and uses it as the assistant's knowledge base, so editing the page updates what the assistant knows.
+`vercel.json` bundles `index.html` into the function for this reason.
+
+Other services used by the page: [Web3Forms](https://web3forms.com) for the contact form (its access
+key is public by design), the GitHub API for the repository list (cached in `localStorage` for 30
+minutes) and Vercel Web Analytics.
+
+### Chat API safeguards
+
+- **Origin check:** only the site's own host and origins listed in `ALLOWED_ORIGINS` may call it.
+- **Rate limit:** 10 requests per minute per IP, shared across instances via Upstash Redis, with an
+  in-memory fallback.
+- **Signed history:** each reply comes back with an HMAC signature. The browser sends earlier turns
+  back for context, and turns without a valid signature are dropped, so a visitor can't forge what
+  the assistant "said".
+- **Caps:** messages are limited to 1,000 characters and history to the last 8 messages.
+
+## Environment variables (Vercel)
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `OPENROUTER_API_KEY` | Yes | OpenRouter key for the model. `OPENAI_API_KEY` is accepted as a fallback. |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Recommended | Shared rate limiting. Vercel's Upstash integration names (`KV_REST_API_URL` / `KV_REST_API_TOKEN`) also work. |
+| `ALLOWED_ORIGINS` | No | Extra allowed origins, comma-separated, e.g. `http://localhost:3000`. |
+| `CHAT_HISTORY_SECRET` | No | Secret for signing chat history. Defaults to the OpenRouter key. |
+
+## Development
+
+```sh
+npm install
+npm run hooks:install   # once per clone: enables the pre-commit CSS rebuild
+npm run watch:css       # rebuild styles.css while editing index.html
+npm test
+```
+
+To run the site and chat API locally, use `vercel dev` with the environment variables above,
+for example in `.env.local`, which git ignores.

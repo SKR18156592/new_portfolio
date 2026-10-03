@@ -2,6 +2,7 @@ import OpenAI from "openai";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { readFileSync } from "node:fs";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import path from "node:path";
 
 const MAX_MESSAGE_LENGTH = 1000;
@@ -55,7 +56,7 @@ function isRateLimitedInMemory(ip) {
 
 // Requests are accepted from the site itself (same host) plus any origins in
 // ALLOWED_ORIGINS (comma-separated, e.g. "https://sumanraj.dev,http://localhost:3000").
-function isAllowedOrigin(origin, host) {
+export function isAllowedOrigin(origin, host) {
     if (!origin) return false;
     const extra = (process.env.ALLOWED_ORIGINS || "").split(",").map(o => o.trim()).filter(Boolean);
     if (extra.includes(origin)) return true;
@@ -107,14 +108,43 @@ function getProfileText() {
     return cachedProfile;
 }
 
-// Earlier turns sent by the browser. Only user/assistant roles are kept (a client
-// can't inject system messages), and the count and length are capped.
-function sanitizeHistory(history) {
+// Each reply is returned with an HMAC over the (question, reply) pair. The browser
+// sends earlier turns back as history, and only pairs with a valid signature are
+// used, so a client can't put words in the assistant's mouth. CHAT_HISTORY_SECRET
+// is optional; without it the OpenRouter key (already server-only) is the secret.
+function historySecret() {
+    return process.env.CHAT_HISTORY_SECRET || process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY || "";
+}
+
+export function signTurn(question, reply, secret = historySecret()) {
+    return createHmac("sha256", secret).update(JSON.stringify([question, reply])).digest("hex");
+}
+
+function isValidSignature(question, reply, sig, secret) {
+    if (typeof sig !== "string" || !secret) return false;
+    const expected = Buffer.from(signTurn(question, reply, secret), "hex");
+    const given = Buffer.from(sig, "hex");
+    return given.length === expected.length && timingSafeEqual(given, expected);
+}
+
+// Earlier turns sent by the browser as [{ role: 'user' }, { role: 'assistant', sig }]
+// pairs. Unsigned or tampered pairs are dropped, and the count and length are capped.
+export function sanitizeHistory(history, secret = historySecret()) {
     if (!Array.isArray(history)) return [];
-    return history
-        .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
-        .slice(-MAX_HISTORY_MESSAGES)
-        .map(m => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) }));
+    const turns = [];
+    for (let i = 0; i + 1 < history.length; i++) {
+        const q = history[i];
+        const a = history[i + 1];
+        if (q?.role !== "user" || a?.role !== "assistant") continue;
+        if (typeof q.content !== "string" || typeof a.content !== "string") continue;
+        if (!isValidSignature(q.content, a.content, a.sig, secret)) continue;
+        turns.push(
+            { role: "user", content: q.content.slice(0, MAX_MESSAGE_LENGTH) },
+            { role: "assistant", content: a.content.slice(0, MAX_MESSAGE_LENGTH) },
+        );
+        i++;
+    }
+    return turns.slice(-MAX_HISTORY_MESSAGES);
 }
 
 export default async function handler(req, res) {
@@ -188,8 +218,9 @@ ${getProfileText()}
             max_tokens: 300,   // Prevents excessively long paragraphs
         });
 
-        const reply = completion.choices[0]?.message?.content || "Sorry, I couldn't generate a response.";
-        return res.status(200).json({ reply });
+        const reply = completion.choices[0]?.message?.content;
+        if (!reply) return res.status(502).json({ reply: "Sorry, I couldn't generate a response." });
+        return res.status(200).json({ reply, sig: signTurn(message, reply) });
     } catch (err) {
         console.error("OpenRouter API Error:", err);
         return res.status(502).json({ reply: `An error occurred while connecting to the assistant. Please try again later.` });

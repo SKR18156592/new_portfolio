@@ -1059,7 +1059,7 @@
                     </a>
                 </div>
 
-                <!-- Direct Backend Email Form (Web3Forms) -->
+                <!-- Direct Backend Email Form (Web3Forms). The access key is public by design: it only lets this form deliver to Suman's inbox. -->
                 <form id="contact-form" class="space-y-5">
                     <input type="hidden" name="access_key" value="8f9683c9-ede3-4df9-bb3e-0e1b879f5725" />
                     
@@ -1748,9 +1748,10 @@
                 const data = await res.json();
                 setChatBusy(false);
                 appendMessage('ai', data.reply || "Sorry, I couldn't process that.");
-                // Only successful exchanges become context for follow-up questions.
-                if (res.ok && data.reply) {
-                    chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply });
+                // Only successful exchanges become context for follow-up questions. The server
+                // signs each reply and ignores history turns without a valid signature.
+                if (res.ok && data.reply && data.sig) {
+                    chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply, sig: data.sig });
                 }
             } catch (err) {
                 setChatBusy(false);
