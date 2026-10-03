@@ -1,16 +1,45 @@
 import OpenAI from "openai";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const MAX_MESSAGE_LENGTH = 1000;
+const MAX_HISTORY_MESSAGES = 8;
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 10;
+
+// Shared rate limiter backed by Upstash Redis, so the limit holds across all
+// serverless instances. Accepts both Upstash's own env var names and the ones
+// set by Vercel's Upstash integration. Without them, falls back to in-memory.
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+const sharedLimiter = redisUrl && redisToken
+    ? new Ratelimit({
+        redis: new Redis({ url: redisUrl, token: redisToken }),
+        limiter: Ratelimit.slidingWindow(RATE_LIMIT_MAX_REQUESTS, `${RATE_LIMIT_WINDOW_MS / 1000} s`),
+        prefix: "portfolio-chat",
+    })
+    : null;
+
+async function isRateLimited(ip) {
+    if (sharedLimiter) {
+        try {
+            const { success } = await sharedLimiter.limit(ip);
+            return !success;
+        } catch (err) {
+            // Don't take the chat down if Redis is unreachable; use the local limiter instead.
+            console.error("Upstash rate limit error, falling back to in-memory:", err);
+        }
+    }
+    return isRateLimitedInMemory(ip);
+}
 
 // Best-effort, per-instance limiter: serverless instances don't share memory,
 // but this still stops a single client from hammering a warm instance.
 const requestLog = new Map();
 
-function isRateLimited(ip) {
+function isRateLimitedInMemory(ip) {
     const now = Date.now();
     const recent = (requestLog.get(ip) || []).filter(t => now - t < RATE_LIMIT_WINDOW_MS);
     recent.push(now);
@@ -78,6 +107,16 @@ function getProfileText() {
     return cachedProfile;
 }
 
+// Earlier turns sent by the browser. Only user/assistant roles are kept (a client
+// can't inject system messages), and the count and length are capped.
+function sanitizeHistory(history) {
+    if (!Array.isArray(history)) return [];
+    return history
+        .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+        .slice(-MAX_HISTORY_MESSAGES)
+        .map(m => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) }));
+}
+
 export default async function handler(req, res) {
     const origin = req.headers.origin;
     const allowed = isAllowedOrigin(origin, req.headers.host);
@@ -94,7 +133,7 @@ export default async function handler(req, res) {
     if (!allowed) return res.status(403).json({ reply: "Requests from this origin are not allowed." });
 
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
-    if (isRateLimited(ip)) {
+    if (await isRateLimited(ip)) {
         return res.status(429).json({ reply: "You're sending messages too quickly. Please wait a minute and try again." });
     }
 
@@ -113,7 +152,7 @@ export default async function handler(req, res) {
         const apiKey = process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY;
         if (!apiKey) {
             console.error("OPENROUTER_API_KEY is not set in the Vercel environment variables.");
-            return res.status(200).json({ reply: "The assistant isn't configured yet. Please try again later." });
+            return res.status(503).json({ reply: "The assistant isn't configured yet. Please try again later." });
         }
 
         const openai = new OpenAI({
@@ -142,6 +181,7 @@ ${getProfileText()}
             model: "openai/gpt-4o-mini",
             messages: [
                 { role: "system", content: systemInstruction },
+                ...sanitizeHistory(body.history),
                 { role: "user", content: message }
             ],
             temperature: 0.3, // Lowered temperature to minimize hallucinations & system drift
@@ -152,6 +192,6 @@ ${getProfileText()}
         return res.status(200).json({ reply });
     } catch (err) {
         console.error("OpenRouter API Error:", err);
-        return res.status(200).json({ reply: `An error occurred while connecting to the assistant. Please try again later.` });
+        return res.status(502).json({ reply: `An error occurred while connecting to the assistant. Please try again later.` });
     }
 }
