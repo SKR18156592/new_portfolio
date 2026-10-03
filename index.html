@@ -9,12 +9,14 @@
     <!-- Open Graph / Social Preview Meta Tags -->
     <meta property="og:title" content="Suman Kumar Raj | GenAI &amp; Machine Learning Engineer" />
     <meta property="og:description" content="Dual Degree graduate from IIT Kharagpur building production-grade GenAI and machine learning systems." />
-    <meta property="og:image" content="20NA30027.jpeg" />
-    <meta property="og:url" content="https://github.com/SKR18156592" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Preload Critical Assets -->
-    <link rel="preload" as="image" href="20NA30027.jpeg" fetchpriority="high" />
+    <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/suman-kumar-raj.jpg" />
+    <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/" />
+    <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Suman Kumar Raj" />
+    <meta name="twitter:card" content="summary" />
 
     <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -24,7 +26,8 @@
       "name": "Suman Kumar Raj",
       "jobTitle": "GenAI & Machine Learning Engineer",
       "alumniOf": "Indian Institute of Technology, Kharagpur",
-      "url": "https://github.com/SKR18156592",
+      "url": "https://sumankumarraj-portfolio.vercel.app/",
+      "image": "https://sumankumarraj-portfolio.vercel.app/suman-kumar-raj.jpg",
       "sameAs": [
         "https://github.com/SKR18156592",
         "https://www.linkedin.com/in/sumanraj11",
@@ -367,7 +370,7 @@
 
                     <div class="lg:col-span-4 flex justify-center">
                         <div class="relative w-56 h-56 sm:w-[240px] sm:h-[240px] rounded-2xl overflow-hidden border-[2px] border-studio-ink shadow-2xl aspect-square group transition-all duration-300 hover:scale-[1.02] bg-banana-50">
-                            <img src="20NA30027.jpeg" alt="Suman Kumar Raj" width="240" height="240" fetchpriority="high" class="w-full h-full object-cover object-center filter contrast-[1.08] saturate-[1.05] group-hover:scale-105 transition-transform duration-700" />
+                            <img src="suman-kumar-raj.webp" alt="Suman Kumar Raj" width="240" height="240" loading="lazy" decoding="async" class="w-full h-full object-cover object-center filter contrast-[1.08] saturate-[1.05] group-hover:scale-105 transition-transform duration-700" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#191A17]/30 via-transparent to-transparent opacity-60 pointer-events-none"></div>
                         </div>
                     </div>
@@ -1208,7 +1211,7 @@
         </div>
 
         <!-- Chat Messages Container -->
-        <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 font-body text-xs sm:text-sm bg-gradient-to-b from-banana-50/90 to-banana-100/60">
+        <div id="ai-chat-messages" role="log" aria-live="polite" class="flex-1 p-4 overflow-y-auto space-y-4 font-body text-xs sm:text-sm bg-gradient-to-b from-banana-50/90 to-banana-100/60">
             <!-- Initial Greeting Message -->
             <div class="flex items-start gap-3">
                 <div class="w-8 h-8 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-black shadow-[2px_2px_0_#191A17]">
@@ -1234,7 +1237,7 @@
         <!-- Chat Input Form -->
         <form id="ai-chat-form" class="p-3.5 bg-banana-200 border-t-[2px] border-studio-ink flex gap-2.5 items-center">
             <input type="text" id="ai-chat-input" placeholder="Ask about projects, skills, experience..." autocomplete="off" class="flex-1 px-4 py-3 rounded-xl bg-white border-[2px] border-studio-ink text-studio-ink text-xs sm:text-sm focus:outline-none focus:bg-banana-50 transition-colors shadow-[3px_3px_0_#191A17]" />
-            <button type="submit" aria-label="Send Message" class="p-3 rounded-xl bg-banana-400 border-[2px] border-studio-ink text-studio-ink font-bold shadow-[3px_3px_0_#191A17] hover:bg-banana-500 hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#191A17] active:scale-95 transition-all cursor-pointer flex items-center justify-center shrink-0">
+            <button type="submit" id="ai-chat-send" aria-label="Send Message" class="p-3 rounded-xl bg-banana-400 border-[2px] border-studio-ink text-studio-ink font-bold shadow-[3px_3px_0_#191A17] hover:bg-banana-500 hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#191A17] active:scale-95 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shrink-0">
                 <i data-lucide="send" class="w-4 h-4 stroke-[2.5]"></i>
             </button>
         </form>
@@ -1649,7 +1652,7 @@
                 let repos = await response.json();
                 repos = repos.filter(repo => {
                     const name = repo.name.toLowerCase();
-                    return name !== 'portfolio' && name !== 'skr18156592';
+                    return !['portfolio', 'new_portfolio', 'suman-portfolio-backend', 'skr18156592'].includes(name);
                 });
 
                 localStorage.setItem(cacheKey, JSON.stringify(repos));
@@ -1681,6 +1684,8 @@
         const chatForm = document.getElementById('ai-chat-form');
         const chatInput = document.getElementById('ai-chat-input');
         const chatMessages = document.getElementById('ai-chat-messages');
+        const chatSend = document.getElementById('ai-chat-send');
+        let isSending = false;
 
         function toggleChat() {
             const isHidden = chatModal.classList.contains('hidden');
@@ -1733,7 +1738,38 @@
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'ai-typing-indicator';
+            typingDiv.className = 'flex items-start gap-2.5 animate-scale-in';
+            typingDiv.innerHTML = `
+                <div class="w-7 h-7 rounded-lg bg-studio-ink text-banana-400 border-[1.5px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-bold shadow-[2px_2px_0_#191A17]">
+                    AI
+                </div>
+                <div class="px-4 py-3.5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] flex items-center gap-1.5" aria-label="AI is typing">
+                    <span class="w-2 h-2 rounded-full bg-studio-ink animate-bounce"></span>
+                    <span class="w-2 h-2 rounded-full bg-studio-ink animate-bounce [animation-delay:150ms]"></span>
+                    <span class="w-2 h-2 rounded-full bg-studio-ink animate-bounce [animation-delay:300ms]"></span>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function setChatBusy(busy) {
+            isSending = busy;
+            chatInput.disabled = busy;
+            chatSend.disabled = busy;
+            if (busy) {
+                showTypingIndicator();
+            } else {
+                document.getElementById('ai-typing-indicator')?.remove();
+                chatInput.focus();
+            }
+        }
+
         function sendPresetQuery(query) {
+            if (isSending) return;
             chatInput.value = query;
             chatForm.dispatchEvent(new Event('submit'));
         }
@@ -1741,10 +1777,11 @@
         chatForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const text = chatInput.value.trim();
-            if (!text) return;
+            if (!text || isSending) return;
 
             appendMessage('user', text);
             chatInput.value = '';
+            setChatBusy(true);
 
             try {
                 const res = await fetch('/api/chat', {
@@ -1754,8 +1791,10 @@
                 });
                 
                 const data = await res.json();
+                setChatBusy(false);
                 appendMessage('ai', data.reply || "Sorry, I couldn't process that.");
             } catch (err) {
+                setChatBusy(false);
                 appendMessage('ai', "Network error connecting to Suman's AI twin.");
             }
         });
