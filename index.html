@@ -37,63 +37,12 @@
     }
     </script>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@1.51.0"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['"Bricolage Grotesque"', 'sans-serif'],
-                        body: ['"Instrument Sans"', 'sans-serif'],
-                        mono: ['"Space Mono"', 'monospace'],
-                    },
-                    colors: {
-                        banana: {
-                            50: '#FFFDF5',
-                            100: '#FFF9DC',
-                            200: '#FFF6D6',
-                            300: '#FFF176',
-                            400: '#FDD835',
-                            500: '#FBC02D',
-                        },
-                        vine: {
-                            100: '#E2F0EC',
-                            200: '#B8D8D0',
-                            600: '#2C7466',
-                        },
-                        studio: {
-                            ink: '#191A17',
-                            ripe: '#E2542A',
-                            peach: '#FFEDE1',
-                        }
-                    },
-                    animation: {
-                        'spin-slow': 'spin 12s linear infinite',
-                        'scale-in': 'scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'float': 'float 4s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        scaleIn: {
-                            '0%': { opacity: '0', transform: 'scale(0.96)' },
-                            '100%': { opacity: '1', transform: 'scale(1)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-6px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {
@@ -234,6 +183,9 @@
             }
         }
     </style>
+
+    <!-- Tailwind CSS (built by `npm run build` from src/tailwind.css). Loaded after the custom styles above so utility classes override them, as the CDN did. -->
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="selection:bg-banana-400 selection:text-studio-ink text-[15px] relative overflow-x-hidden">
 
@@ -1686,6 +1638,9 @@
         const chatMessages = document.getElementById('ai-chat-messages');
         const chatSend = document.getElementById('ai-chat-send');
         let isSending = false;
+        // Recent turns sent with each message so the assistant can follow up (kept in memory only).
+        const chatHistory = [];
+        const MAX_HISTORY_MESSAGES = 8;
 
         function toggleChat() {
             const isHidden = chatModal.classList.contains('hidden');
@@ -1787,12 +1742,16 @@
                 const res = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text })
+                    body: JSON.stringify({ message: text, history: chatHistory.slice(-MAX_HISTORY_MESSAGES) })
                 });
-                
+
                 const data = await res.json();
                 setChatBusy(false);
                 appendMessage('ai', data.reply || "Sorry, I couldn't process that.");
+                // Only successful exchanges become context for follow-up questions.
+                if (res.ok && data.reply) {
+                    chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply });
+                }
             } catch (err) {
                 setChatBusy(false);
                 appendMessage('ai', "Network error connecting to Suman's AI twin.");
