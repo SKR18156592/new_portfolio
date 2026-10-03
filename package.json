@@ -4,8 +4,8 @@
   "type": "module",
   "description": "",
   "scripts": {
-    "build": "tailwindcss -i ./src/tailwind.css -o ./styles.css --minify",
-    "watch": "tailwindcss -i ./src/tailwind.css -o ./styles.css --watch"
+    "build:css": "tailwindcss -i ./src/tailwind.css -o ./styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/tailwind.css -o ./styles.css --watch"
   },
   "keywords": [],
   "author": "",
