@@ -26,6 +26,7 @@ export default {
                     ink: '#191A17',
                     ripe: '#E2542A',
                     peach: '#FFEDE1',
+                    apricot: '#FBD5C1', // Developer Tools project category
                 }
             },
             animation: {
