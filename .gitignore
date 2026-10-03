@@ -1,2 +1,4 @@
-echo "node_modules/" >> .gitignore
-echo ".DS_Store" >> .gitignore
+node_modules/
+.DS_Store
+.env*
+.vercel
