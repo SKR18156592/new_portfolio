@@ -565,16 +565,14 @@ function toggleChat() {
 chatToggle.addEventListener('click', toggleChat);
 chatClose.addEventListener('click', toggleChat);
 
-// The floating chat button would sit on top of the contact form's send button and, below
-// 1280px, on top of the hero (its buttons on phones, the photo on smaller laptops), so it
-// steps aside while either is on screen.
+// The floating chat button would sit on top of the contact form's send button, and on
+// phones on top of the hero's buttons, so it steps aside while either is on screen.
 const heroActions = document.getElementById('hero-actions');
 const contactSection = document.getElementById('contact');
-const heroCrowdedQuery = window.matchMedia('(max-width: 1279px)');
 const onScreen = new Map();
 
 function updateChatToggleVisibility() {
-    const covering = onScreen.get(contactSection) || (heroCrowdedQuery.matches && onScreen.get(heroActions));
+    const covering = onScreen.get(contactSection) || (phoneQuery.matches && onScreen.get(heroActions));
     chatToggle.classList.toggle('opacity-0', covering);
     chatToggle.classList.toggle('invisible', covering);
 }
@@ -584,7 +582,7 @@ const chatToggleObserver = new IntersectionObserver(entries => {
     updateChatToggleVisibility();
 }, { rootMargin: '0px 0px -120px 0px' });
 [heroActions, contactSection].forEach(section => chatToggleObserver.observe(section));
-heroCrowdedQuery.addEventListener('change', updateChatToggleVisibility);
+phoneQuery.addEventListener('change', updateChatToggleVisibility);
 
 function formatMarkdown(text) {
     if (!text) return '';
