@@ -899,8 +899,8 @@
                             </div>
                             <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc list-inside leading-relaxed">
                                 <li>Built an end-to-end mood-based music recommendation RAG system, processing structured metadata, acoustic features, and textual profiles across audio catalogs.</li>
-                                <li>Engineered a hybrid search pipeline combining BM25 keyword matching and dense vector embeddings (&alpha; = 0.4), boosting retrieval Recall@10 from 0.61 to 0.79 compared to lexical search alone.</li>
-                                <li>Implemented a cross-encoder re-ranking stage to filter top 100 retrieved candidates down to top 10–20 tracks before LLM generation, ensuring personalized and context-aware recommendations.</li>
+                                <li>Engineered a hybrid search pipeline combining BM25 keyword search and semantic search (&alpha; = 0.4), boosting retrieval Recall@10 from 0.61 to 0.79 compared to lexical search alone.</li>
+                                <li>Implemented a cross-encoder re-ranking stage to filter top 30 retrieved candidates down to top 5–10 tracks before LLM generation, ensuring personalized and context-aware recommendations.</li>
                             </ul>
                         </div>
                     </div>
