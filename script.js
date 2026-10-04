@@ -405,20 +405,22 @@ function renderRepos(repos, container) {
         return;
     }
 
-    container.innerHTML = repos.map((repo) => {
+    // Cycle the project-card colors so the repo grid matches the cards above it.
+    const repoColors = ['bg-banana-300', 'bg-vine-200', 'bg-studio-apricot'];
+    container.innerHTML = repos.map((repo, i) => {
         const safeUrl = (repo.html_url && repo.html_url.startsWith('https://github.com/')) 
             ? repo.html_url 
             : `https://github.com/SKR18156592/${encodeURIComponent(repo.name)}`;
 
         return `
-            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" aria-label="View repository ${escapeHTML(repo.name)} on GitHub" class="group hard-card p-7 flex flex-col justify-between shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[7px_7px_0_#191A17] duration-300 reveal-child bg-banana-50">
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" aria-label="View repository ${escapeHTML(repo.name)} on GitHub" class="group hard-card p-7 flex flex-col justify-between shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[7px_7px_0_#191A17] duration-300 reveal-child ${repoColors[i % repoColors.length]}">
                 <div>
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2.5 text-studio-ink font-mono text-sm">
                             <span class="w-4 h-4 flex items-center justify-center shrink-0 text-vine-600">
                                 <i data-lucide="folder-git-2" class="w-4 h-4"></i>
                             </span>
-                            <span class="font-bold text-studio-ink truncate max-w-[180px] group-hover:text-vine-600 transition-colors">${escapeHTML(repo.name)}</span>
+                            <span class="font-bold text-studio-ink truncate max-w-[180px] group-hover:underline">${escapeHTML(repo.name)}</span>
                         </div>
                         <span class="w-4 h-4 flex items-center justify-center shrink-0">
                             <i data-lucide="arrow-up-right" class="w-4 h-4 text-studio-ink/50 group-hover:text-studio-ink transition-colors"></i>
