@@ -38,7 +38,7 @@
     </script>
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@1.51.0"></script>
+    <script defer src="https://unpkg.com/lucide@1.51.0"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1374,16 +1374,16 @@
                         <input type="hidden" name="access_key" value="8f9683c9-ede3-4df9-bb3e-0e1b879f5725" />
                     
                         <div>
-                            <label class="block text-xs font-mono uppercase tracking-wider text-studio-ink mb-2 font-bold">Name</label>
-                            <input type="text" name="name" required placeholder="Your Name" class="w-full px-5 py-3.5 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-studio-ink focus:outline-none focus:bg-white text-base transition-colors shadow-[3px_3px_0_#191A17]" />
+                            <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-studio-ink mb-2 font-bold">Name</label>
+                            <input id="contact-name" type="text" name="name" required placeholder="Your Name" class="w-full px-5 py-3.5 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-studio-ink focus:outline-none focus:bg-white text-base transition-colors shadow-[3px_3px_0_#191A17]" />
                         </div>
                         <div>
-                            <label class="block text-xs font-mono uppercase tracking-wider text-studio-ink mb-2 font-bold">Email</label>
-                            <input type="email" name="email" required placeholder="you@example.com" class="w-full px-5 py-3.5 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-studio-ink focus:outline-none focus:bg-white text-base transition-colors shadow-[3px_3px_0_#191A17]" />
+                            <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-studio-ink mb-2 font-bold">Email</label>
+                            <input id="contact-email" type="email" name="email" required placeholder="you@example.com" class="w-full px-5 py-3.5 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-studio-ink focus:outline-none focus:bg-white text-base transition-colors shadow-[3px_3px_0_#191A17]" />
                         </div>
                         <div>
-                            <label class="block text-xs font-mono uppercase tracking-wider text-studio-ink mb-2 font-bold">Message</label>
-                            <textarea name="message" rows="4" required placeholder="Let's build something great..." class="w-full px-5 py-3.5 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-studio-ink focus:outline-none focus:bg-white text-base transition-colors shadow-[3px_3px_0_#191A17]"></textarea>
+                            <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-studio-ink mb-2 font-bold">Message</label>
+                            <textarea id="contact-message" name="message" rows="4" required placeholder="Let's build something great..." class="w-full px-5 py-3.5 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-studio-ink focus:outline-none focus:bg-white text-base transition-colors shadow-[3px_3px_0_#191A17]"></textarea>
                         </div>
                     
                         <button id="form-submit-btn" type="submit" class="btn-primary w-full flex items-center justify-center gap-2.5 text-base sm:text-lg py-4">
@@ -1419,7 +1419,7 @@
                 </div>
             </div>
             <div class="flex-1 bg-white p-2">
-                <iframe src="suman_resume.pdf" class="w-full h-full rounded-md border border-slate-300" title="Resume PDF Viewer"></iframe>
+                <iframe id="resume-frame" data-src="suman_resume.pdf" class="w-full h-full rounded-md border border-slate-300" title="Resume PDF Viewer"></iframe>
             </div>
         </div>
     </div>
@@ -1451,7 +1451,7 @@
     </button>
 
     <!-- Chat Drawer Modal -->
-    <div id="ai-chat-modal" class="fixed bottom-24 right-4 sm:right-6 w-[92vw] sm:w-[440px] h-[580px] max-h-[85vh] hard-card bg-banana-50 z-50 hidden flex flex-col shadow-[12px_12px_0_#191A17] animate-scale-in overflow-hidden border-[2px] border-studio-ink">
+    <div id="ai-chat-modal" role="dialog" aria-label="Suman's AI Twin chat" class="fixed bottom-24 right-4 sm:right-6 w-[92vw] sm:w-[440px] h-[580px] max-h-[85vh] hard-card bg-banana-50 z-50 hidden flex flex-col shadow-[12px_12px_0_#191A17] animate-scale-in overflow-hidden border-[2px] border-studio-ink">
         
         <!-- Chat Header -->
         <div class="px-5 py-4 bg-banana-200 border-b-[2px] border-studio-ink flex items-center justify-between shadow-sm">
@@ -1502,7 +1502,7 @@
 
         <!-- Chat Input Form -->
         <form id="ai-chat-form" class="p-3.5 bg-banana-200 border-t-[2px] border-studio-ink flex gap-2.5 items-center">
-            <input type="text" id="ai-chat-input" placeholder="Ask about projects, skills, experience..." autocomplete="off" class="flex-1 px-4 py-3 rounded-xl bg-white border-[2px] border-studio-ink text-studio-ink text-xs sm:text-sm focus:outline-none focus:bg-banana-50 transition-colors shadow-[3px_3px_0_#191A17]" />
+            <input type="text" id="ai-chat-input" aria-label="Message Suman's AI twin" maxlength="1000" placeholder="Ask about projects, skills, experience..." autocomplete="off" class="flex-1 px-4 py-3 rounded-xl bg-white border-[2px] border-studio-ink text-studio-ink text-xs sm:text-sm focus:outline-none focus:bg-banana-50 transition-colors shadow-[3px_3px_0_#191A17]" />
             <button type="submit" id="ai-chat-send" aria-label="Send Message" class="p-3 rounded-xl bg-banana-400 border-[2px] border-studio-ink text-studio-ink font-bold shadow-[3px_3px_0_#191A17] hover:bg-banana-500 hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#191A17] active:scale-95 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shrink-0">
                 <i data-lucide="send" class="w-4 h-4 stroke-[2.5]"></i>
             </button>
@@ -1517,10 +1517,10 @@
 
     <!-- Footer -->
     <footer class="border-t-[2px] border-studio-ink/20 py-10 text-center text-sm font-mono text-studio-ink/75 bg-banana-50/50">
-        <p>&copy; 2026 Suman Kumar Raj. IIT Kharagpur.</p>
+        <p>&copy; <span id="footer-year">2026</span> Suman Kumar Raj. IIT Kharagpur.</p>
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js"></script>
+    <script defer src="script.js"></script>
 </body>
 </html>

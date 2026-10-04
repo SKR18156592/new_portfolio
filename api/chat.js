@@ -73,12 +73,15 @@ let cachedProfile = null;
 
 function decodeEntities(text) {
     return text
+        .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+        .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
         .replace(/&nbsp;/g, " ")
+        .replace(/&alpha;/g, "α")
+        .replace(/&copy;/g, "©")
         .replace(/&bull;/g, "•")
         .replace(/&mdash;/g, "—")
         .replace(/&ndash;/g, "–")
         .replace(/&quot;/g, '"')
-        .replace(/&#39;/g, "'")
         .replace(/&lt;/g, "<")
         .replace(/&gt;/g, ">")
         .replace(/&amp;/g, "&");
@@ -95,7 +98,8 @@ export function extractProfileText(html) {
 
     return decodeEntities(text)
         .split("\n")
-        .map(line => line.replace(/\s+/g, " ").trim())
+        // Closing inline tags like </strong> leave a space before punctuation ("systems .").
+        .map(line => line.replace(/\s+/g, " ").replace(/ ([.,;:!?])(?=\s|$)/g, "$1").trim())
         .filter(Boolean)
         .join("\n");
 }
