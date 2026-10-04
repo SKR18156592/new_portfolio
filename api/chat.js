@@ -194,7 +194,13 @@ export default async function handler(req, res) {
             baseURL: "https://openrouter.ai/api/v1",
         });
 
+        // The model's training data predates some of the profile's dates, so without
+        // today's date it treats past years (e.g. a 2025 graduation) as the future.
+        const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
         const systemInstruction = `You are Suman Kumar Raj's exclusive professional AI twin on his portfolio website.
+
+        Today's date is ${today}. Interpret every date in the knowledge base relative to today: anything that ended before today is in the past (e.g. a degree whose end year has passed is completed, so Suman has graduated, not "is expected to graduate").
 
         CRITICAL RESTRICTION:
         - You ONLY answer questions related to Suman Kumar Raj, his background, education, technical skills, projects, experience, accolades, and contact information.
