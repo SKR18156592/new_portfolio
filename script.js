@@ -160,6 +160,32 @@ document.querySelectorAll('.project-card-item .project-visual').forEach(visual =
         if (phoneQuery.matches) openDiagram(visual);
     });
 });
+
+// ==========================================
+// PROJECT POINTS (PHONES)
+// ==========================================
+// On phones each project shows only its first point (CSS hides the rest) until this
+// button is tapped, which keeps the six cards from filling several screens.
+document.querySelectorAll('.project-points').forEach(list => {
+    const extra = list.children.length - 1;
+    if (extra < 1) return;
+
+    const card = list.closest('.project-card-item');
+    const label = `Show ${extra} more point${extra > 1 ? 's' : ''}`;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'sm:hidden mb-6 inline-flex items-center gap-1.5 text-xs font-mono font-bold text-studio-ink underline underline-offset-4';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = `<span>${label}</span><i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>`;
+    list.after(toggle);
+
+    toggle.addEventListener('click', () => {
+        const open = card.classList.toggle('points-open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.querySelector('span').textContent = open ? 'Show less' : label;
+        toggle.querySelector('svg')?.classList.toggle('rotate-180', open);
+    });
+});
 lucide.createIcons();
 
 document.getElementById('diagram-modal-close').addEventListener('click', closeDiagram);
@@ -533,6 +559,25 @@ function toggleChat() {
 
 chatToggle.addEventListener('click', toggleChat);
 chatClose.addEventListener('click', toggleChat);
+
+// The floating chat button would sit on top of the contact form's send button, and on
+// phones on top of the hero's buttons, so it steps aside while either is on screen.
+const heroActions = document.getElementById('hero-actions');
+const contactSection = document.getElementById('contact');
+const onScreen = new Map();
+
+function updateChatToggleVisibility() {
+    const covering = onScreen.get(contactSection) || (phoneQuery.matches && onScreen.get(heroActions));
+    chatToggle.classList.toggle('opacity-0', covering);
+    chatToggle.classList.toggle('invisible', covering);
+}
+
+const chatToggleObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => onScreen.set(entry.target, entry.isIntersecting));
+    updateChatToggleVisibility();
+}, { rootMargin: '0px 0px -120px 0px' });
+[heroActions, contactSection].forEach(section => chatToggleObserver.observe(section));
+phoneQuery.addEventListener('change', updateChatToggleVisibility);
 
 function formatMarkdown(text) {
     if (!text) return '';
