@@ -88,6 +88,14 @@
         }
 
 
+        /* Supporting sections (skills, education, certificates, activities): flat, so the
+           projects and experience above keep the bold offset-shadow look. */
+        .soft-card {
+            background-color: #FFFDF5;
+            border: 1.5px solid rgba(25, 26, 23, 0.35);
+            border-radius: 12px;
+        }
+
         .btn-primary {
             background-color: #FDD835;
             color: #191A17;
@@ -207,6 +215,16 @@
             }
         }
 
+        /* Phones: each project shows its first point until "Show more" is tapped. */
+        @media (max-width: 639px) {
+            .project-card-item:not(.points-open) .project-points li:nth-child(n+2) {
+                display: none;
+            }
+            .project-card-item:not(.points-open) .project-points {
+                margin-bottom: 0.75rem;
+            }
+        }
+
         /* Fades the right edge of the filter tabs and chat chips while more are off-screen. */
         #filter-scroll.has-more,
         #chat-chips.has-more {
@@ -308,11 +326,11 @@
 
     <main class="max-w-[90%] mx-auto px-3 sm:px-5">
         <!-- Hero Section -->
-        <section class="pt-24 pb-20 md:pt-36 md:pb-28 reveal-on-scroll">
+        <section class="pt-10 pb-16 sm:pt-24 sm:pb-20 md:pt-36 md:pb-28 reveal-on-scroll">
             <div class="w-full space-y-6">
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-[2px] border-studio-ink bg-vine-200 text-studio-ink text-xs font-mono font-bold shadow-[3px_3px_0_#191A17] animate-float">
                     <span class="w-2.5 h-2.5 rounded-full bg-studio-ripe animate-ping"></span>
-                    <span>Available for Full-Time Roles & Collaborations</span>
+                    <span>Available for Full-Time Roles<span class="hidden sm:inline"> & Collaborations</span></span>
                 </div>
 
                 <div class="space-y-4">
@@ -327,9 +345,9 @@
                             Hi, I'm Suman Kumar Raj
                         </h1>
                     </div>
-                    <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-bold min-h-[48px] flex items-center gap-2">
-                        <span class="text-studio-ripe" id="typewriter-text">GenAI & Machine Learning Engineer</span>
-                        <span class="w-2 h-8 bg-studio-ripe inline-block animate-pulse"></span>
+                    <!-- Block, not flex, so the cursor follows the last letter when the phrase wraps on phones. -->
+                    <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-bold min-h-[56px] sm:min-h-[48px]">
+                        <span class="text-studio-ripe" id="typewriter-text">GenAI & Machine Learning Engineer</span><span aria-hidden="true" class="inline-block w-2 h-6 sm:h-8 ml-1.5 align-middle bg-studio-ripe animate-pulse"></span>
                     </div>
                 </div>
 
@@ -338,7 +356,7 @@
                     Experienced in architecting stateful multi-agent workflows with <strong class="text-studio-ink font-semibold">LangGraph</strong> and production <strong class="text-studio-ink font-semibold">RAG pipelines</strong>.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-4 pt-4">
+                <div id="hero-actions" class="flex flex-wrap items-center gap-4 pt-4">
                     <a href="#featured-projects" class="btn-primary flex items-center gap-2.5 text-base">
                         <span>Explore Projects</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -524,7 +542,7 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">Multi-Agent Research Assistant</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Built a multi-agent research system in LangGraph that decomposes complex topics into specialized analyst perspectives with human-in-the-loop refinement.</li>
                             <li>Implemented parallel information retrieval using Tavily and Wikipedia to synthesize context across diverse domains.</li>
                             <li>Designed a map-reduce workflow to parallelize analyst interviews and aggregate insights into structured research reports.</li>
@@ -586,7 +604,7 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">MyTaskManager</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Engineered a stateful task-management AI agent in LangGraph maintaining short-term conversational context and structured long-term memory.</li>
                             <li>Architected distinct Profile, To-Do, and Instruction memories using Pydantic schemas for precise extraction and adaptive execution.</li>
                             <li>Implemented cyclic workflows and dynamic routing to manage memory updates before safely returning control to the primary agent.</li>
@@ -623,7 +641,7 @@
                             </div>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">IronTrack — Fitness & Workout Tracker PWA</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Developed a production-ready, cross-platform Progressive Web App (PWA) workout tracker with seamless offline capabilities and real-time state sync.</li>
                             <li>Integrated Supabase for backend database management, user authentication, and multi-device data persistence.</li>
                             <li>Built framework-free with vanilla JavaScript ES modules and Vite, storing workout history in IndexedDB and caching the app with a Workbox service worker.</li>
@@ -680,7 +698,7 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">Fingerprint Liveness Detection (PAD)</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Engineered an end-to-end Presentation Attack Detection (PAD) system fine-tuning MobileNetV3-Small (490K trainable parameters) with TensorFlow/Keras to classify fingerprint images as LIVE or SPOOF.</li>
                             <li>Calibrated an optimal decision boundary of 0.3300 targeting a BPCER of ~3%, securing an Accuracy of 97.22%, an ROC-AUC of 1.000, an F1-Score of 0.9730, and zero false-negative spoof bypasses (APCER: 0.0000).</li>
                             <li>Designed automated preprocessing and evaluation pipelines using OpenCV and Scikit-Learn, generating diagnostic PAD curves and enabling single-image inference with confidence scores up to 99.84%.</li>
@@ -748,7 +766,7 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">LendingClub Risk Prediction</h3>
-                        <ul class="text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Built an end-to-end credit risk classification system on 396K+ loan records with missing value handling, categorical encoding, and MinMax scaling.</li>
                             <li>Trained a deep neural network with ReLU activations, dropout regularization, and sigmoid output to classify loan default risk.</li>
                             <li>Reached 0.89 test accuracy and a 0.93 F1-score on repaid loans; recall on defaults (0.43) is the main gap, with class weighting or SMOTE as next steps.</li>
@@ -868,7 +886,7 @@
 
             <div class="space-y-6">
                 <!-- 1. MakeMyBrain -->
-                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-banana-200 reveal-child">
+                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-banana-50 reveal-child">
                     <div class="flex items-start gap-5">
                         <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                             <i data-lucide="brain-circuit" class="w-7 h-7"></i>
@@ -893,7 +911,7 @@
                 </div>
 
                 <!-- 2. AlgoZenith -->
-                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-vine-200 reveal-child">
+                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-banana-50 reveal-child">
                     <div class="flex items-start gap-5">
                         <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                             <i data-lucide="users" class="w-7 h-7"></i>
@@ -943,101 +961,115 @@
                 <p class="text-studio-ink/75 text-base mt-2">Core languages, frameworks, and production tools powering my AI & engineering projects.</p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="hard-card p-7 flex flex-col justify-between group bg-banana-300 reveal-child">
-                    <div>
-                        <div class="w-14 h-14 rounded-xl bg-studio-ink text-banana-400 flex items-center justify-center mb-5 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] group-hover:scale-110 transition-transform">
-                            <i data-lucide="bot" class="w-7 h-7"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-studio-ink mb-4 text-xl">Generative AI & LLMs</h3>
-                        <ul class="space-y-2.5 text-sm font-body text-studio-ink/85">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> LangChain</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> LangGraph</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> Agentic AI</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> Memory & Multi-Agent Systems</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> LLM Orchestration, RAG, VectorDB</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> Tool & Function Calling</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> Structured Outputs, Evaluation</li>
-                        </ul>
-                    </div>
+            <div class="soft-card reveal-child">
+                <div class="grid md:grid-cols-[16rem_minmax(0,1fr)] gap-4 md:gap-8 p-6 sm:p-7">
+                    <h3 class="flex items-center gap-3 font-display font-bold text-studio-ink text-lg">
+                        <span class="w-10 h-10 rounded-lg bg-studio-ink text-banana-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                        </span>
+                        <span>Generative AI & LLMs</span>
+                    </h3>
+                    <ul class="flex flex-wrap gap-2 content-start" aria-label="Generative AI & LLMs">
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LangChain</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LangGraph</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Agentic AI</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Memory Systems</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Multi-Agent Systems</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LLM Orchestration</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">RAG</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">VectorDB</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Tool & Function Calling</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Structured Outputs</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LLM Evaluation</li>
+                    </ul>
                 </div>
-
-                <div class="hard-card p-7 flex flex-col justify-between group bg-vine-200 reveal-child">
-                    <div>
-                        <div class="w-14 h-14 rounded-xl bg-studio-ink text-banana-400 flex items-center justify-center mb-5 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] group-hover:scale-110 transition-transform">
-                            <i data-lucide="brain-circuit" class="w-7 h-7"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-studio-ink mb-4 text-xl">Machine & Deep Learning</h3>
-                        <ul class="space-y-2.5 text-sm font-body text-studio-ink/85">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Classification, Regression</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Feature Engineering, EDA</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Linear & Logistic Regression</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Decision Trees, Random Forest</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> SVM, KNN, K-Means, PCA</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Recommender Systems, NLP</li>
-                        </ul>
-                    </div>
+                <div class="grid md:grid-cols-[16rem_minmax(0,1fr)] gap-4 md:gap-8 p-6 sm:p-7 border-t-[1.5px] border-studio-ink/20">
+                    <h3 class="flex items-center gap-3 font-display font-bold text-studio-ink text-lg">
+                        <span class="w-10 h-10 rounded-lg bg-studio-ink text-banana-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                        </span>
+                        <span>Machine & Deep Learning</span>
+                    </h3>
+                    <ul class="flex flex-wrap gap-2 content-start" aria-label="Machine & Deep Learning">
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Classification</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Regression</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Feature Engineering</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">EDA</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Linear & Logistic Regression</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Decision Trees</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Random Forest</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">SVM</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">KNN</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">K-Means</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">PCA</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Recommender Systems</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">NLP</li>
+                    </ul>
                 </div>
-
-                <div class="hard-card p-7 flex flex-col justify-between group bg-banana-200 reveal-child">
-                    <div>
-                        <div class="w-14 h-14 rounded-xl bg-studio-ink text-banana-400 flex items-center justify-center mb-5 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] group-hover:scale-110 transition-transform">
-                            <i data-lucide="code-2" class="w-7 h-7"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-studio-ink mb-4 text-xl">Programming Languages</h3>
-                        <ul class="space-y-2.5 text-sm font-body text-studio-ink/85">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> Python (Expert)</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> SQL (Advanced Queries & EDA)</li>
-                        </ul>
-                    </div>
+                <div class="grid md:grid-cols-[16rem_minmax(0,1fr)] gap-4 md:gap-8 p-6 sm:p-7 border-t-[1.5px] border-studio-ink/20">
+                    <h3 class="flex items-center gap-3 font-display font-bold text-studio-ink text-lg">
+                        <span class="w-10 h-10 rounded-lg bg-studio-ink text-banana-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </span>
+                        <span>Programming Languages</span>
+                    </h3>
+                    <ul class="flex flex-wrap gap-2 content-start" aria-label="Programming Languages">
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python (Expert)</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">SQL (Advanced Queries & EDA)</li>
+                    </ul>
                 </div>
-
-                <div class="hard-card p-7 flex flex-col justify-between group bg-banana-50 reveal-child">
-                    <div>
-                        <div class="w-14 h-14 rounded-xl bg-studio-ink text-banana-400 flex items-center justify-center mb-5 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] group-hover:scale-110 transition-transform">
-                            <i data-lucide="layers" class="w-7 h-7"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-studio-ink mb-4 text-xl">Frameworks & Libraries</h3>
-                        <ul class="space-y-2.5 text-sm font-body text-studio-ink/85">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> PyTorch</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> TensorFlow & Keras</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Scikit-learn</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> NumPy & Pandas</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Matplotlib & Seaborn</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> TensorBoard</li>
-                        </ul>
-                    </div>
+                <div class="grid md:grid-cols-[16rem_minmax(0,1fr)] gap-4 md:gap-8 p-6 sm:p-7 border-t-[1.5px] border-studio-ink/20">
+                    <h3 class="flex items-center gap-3 font-display font-bold text-studio-ink text-lg">
+                        <span class="w-10 h-10 rounded-lg bg-studio-ink text-banana-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </span>
+                        <span>Frameworks & Libraries</span>
+                    </h3>
+                    <ul class="flex flex-wrap gap-2 content-start" aria-label="Frameworks & Libraries">
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">PyTorch</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">TensorFlow</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Keras</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Scikit-learn</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">NumPy</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Pandas</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Matplotlib</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Seaborn</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">TensorBoard</li>
+                    </ul>
                 </div>
-
-                <div class="hard-card p-7 flex flex-col justify-between group bg-banana-300 reveal-child">
-                    <div>
-                        <div class="w-14 h-14 rounded-xl bg-studio-ink text-banana-400 flex items-center justify-center mb-5 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] group-hover:scale-110 transition-transform">
-                            <i data-lucide="terminal" class="w-7 h-7"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-studio-ink mb-4 text-xl">Platforms & Tools</h3>
-                        <ul class="space-y-2.5 text-sm font-body text-studio-ink/85">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> Docker</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> Git & GitHub</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> LangSmith</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> VS Code & Jupyter</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-vine-600 shrink-0 stroke-[3]"></i> Google Colab & Kaggle</li>
-                        </ul>
-                    </div>
+                <div class="grid md:grid-cols-[16rem_minmax(0,1fr)] gap-4 md:gap-8 p-6 sm:p-7 border-t-[1.5px] border-studio-ink/20">
+                    <h3 class="flex items-center gap-3 font-display font-bold text-studio-ink text-lg">
+                        <span class="w-10 h-10 rounded-lg bg-studio-ink text-banana-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                        </span>
+                        <span>Platforms & Tools</span>
+                    </h3>
+                    <ul class="flex flex-wrap gap-2 content-start" aria-label="Platforms & Tools">
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Docker</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Git</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">GitHub</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LangSmith</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">VS Code</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Jupyter</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Google Colab</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Kaggle</li>
+                    </ul>
                 </div>
-
-                <div class="hard-card p-7 flex flex-col justify-between group bg-vine-200 reveal-child">
-                    <div>
-                        <div class="w-14 h-14 rounded-xl bg-studio-ink text-banana-400 flex items-center justify-center mb-5 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] group-hover:scale-110 transition-transform">
-                            <i data-lucide="cpu" class="w-7 h-7"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-studio-ink mb-4 text-xl">Core Engineering & Math</h3>
-                        <ul class="space-y-2.5 text-sm font-body text-studio-ink/85">
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Data Structures & Algorithms</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> DBMS & OOPs Principles</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> Probability, Statistics & Linear Algebra</li>
-                            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-studio-ripe shrink-0 stroke-[3]"></i> MLOps Fundamentals</li>
-                        </ul>
-                    </div>
+                <div class="grid md:grid-cols-[16rem_minmax(0,1fr)] gap-4 md:gap-8 p-6 sm:p-7 border-t-[1.5px] border-studio-ink/20">
+                    <h3 class="flex items-center gap-3 font-display font-bold text-studio-ink text-lg">
+                        <span class="w-10 h-10 rounded-lg bg-studio-ink text-banana-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </span>
+                        <span>Core Engineering & Math</span>
+                    </h3>
+                    <ul class="flex flex-wrap gap-2 content-start" aria-label="Core Engineering & Math">
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Data Structures & Algorithms</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">DBMS</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">OOPs Principles</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Probability and Statistics</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Linear Algebra, Numerical and Complex Analysis</li>
+                        <li class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">MLOps Fundamentals</li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -1049,7 +1081,7 @@
                     <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Academics</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink mb-6">Education</h2>
                     <div class="space-y-5">
-                        <div class="hard-card p-7 bg-banana-300 reveal-child">
+                        <div class="soft-card p-7 reveal-child">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="font-display font-extrabold text-studio-ink text-lg">IIT Kharagpur</h3>
                                 <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">CGPA: 8.12</span>
@@ -1058,7 +1090,7 @@
                             <p class="text-xs font-mono text-studio-ink/70 mt-3">2020 – 2025</p>
                         </div>
 
-                        <div class="hard-card p-7 bg-vine-200 reveal-child">
+                        <div class="soft-card p-7 reveal-child">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="font-display font-extrabold text-studio-ink text-lg">S K P Vidya Vihar, Bhagalpur</h3>
                                 <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">92%</span>
@@ -1067,7 +1099,7 @@
                             <p class="text-xs font-mono text-studio-ink/70 mt-3">2020</p>
                         </div>
 
-                        <div class="hard-card p-7 bg-banana-50 reveal-child">
+                        <div class="soft-card p-7 reveal-child">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="font-display font-extrabold text-studio-ink text-lg">D P S Sabour, Bhagalpur</h3>
                                 <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">10 CGPA</span>
@@ -1082,7 +1114,7 @@
                     <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Recognition</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink mb-6">Awards & Achievements</h2>
                     <div class="space-y-5">
-                        <div class="hard-card p-7 flex items-start gap-5 bg-vine-200 reveal-child">
+                        <div class="soft-card p-7 flex items-start gap-5 reveal-child">
                             <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                                 <i data-lucide="trophy" class="w-6 h-6"></i>
                             </div>
@@ -1092,7 +1124,7 @@
                             </div>
                         </div>
 
-                        <div class="hard-card p-7 flex items-start gap-5 bg-banana-300 reveal-child">
+                        <div class="soft-card p-7 flex items-start gap-5 reveal-child">
                             <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                                 <i data-lucide="star" class="w-6 h-6"></i>
                             </div>
@@ -1102,7 +1134,7 @@
                             </div>
                         </div>
 
-                        <div class="hard-card p-7 flex items-start gap-5 bg-banana-50 reveal-child">
+                        <div class="soft-card p-7 flex items-start gap-5 reveal-child">
                             <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                                 <i data-lucide="medal" class="w-6 h-6"></i>
                             </div>
@@ -1124,144 +1156,84 @@
                 <p class="text-sm sm:text-base text-studio-ink/75 mt-2">Specialized training, advanced coursework, and technical certifications.</p>
             </div>
 
-            <div class="space-y-6">
-                <!-- 1. RAG -->
-                <div class="hard-card p-8 sm:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 bg-banana-300 reveal-child">
-                    <div class="space-y-4">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-mono font-bold bg-studio-ink text-banana-400 border-[1.5px] border-studio-ink rounded-full">
-                                DeepLearning.AI
-                            </span>
-                            <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued August 19, 2026</span>
-                        </div>
-                        
-                        <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-studio-ink">
-                            Retrieval-Augmented Generation (RAG)
-                        </h3>
-                        <p class="text-xs font-mono text-studio-ink/70">Authorized through Coursera</p>
-
-                        <p class="text-sm sm:text-base font-body text-studio-ink/85 leading-relaxed max-w-2xl">
-                            Completed advanced training on building production-grade RAG pipelines, focusing on chunking methodologies, dense/sparse embeddings, and hybrid search mechanics to optimize LLM groundedness and factual accuracy.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Hybrid Search</span>
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Chunking Strategies</span>
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Embeddings</span>
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Vector Databases</span>
-                        </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <article class="soft-card p-6 sm:p-7 flex flex-col reveal-child">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
+                        <span class="px-3 py-0.5 text-[11px] font-mono font-bold bg-studio-ink text-banana-400 rounded-full">DeepLearning.AI</span>
+                        <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued August 19, 2026</span>
                     </div>
-
-                    <div class="w-full md:w-auto shrink-0">
-                        <a href="https://coursera.org/verify/22QSGZ7M96PX" target="_blank" rel="noopener noreferrer" aria-label="Verify Retrieval-Augmented Generation certificate on Coursera" class="btn-primary w-full md:w-auto inline-flex justify-center items-center gap-2 text-base">
-                            <span>Verify Certificate</span>
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
+                    <h3 class="text-xl font-display font-extrabold text-studio-ink leading-snug">Retrieval-Augmented Generation (RAG)</h3>
+                    <p class="text-xs font-mono text-studio-ink/70 mt-1 mb-3">Authorized through Coursera</p>
+                    <p class="text-sm font-body text-studio-ink/85 leading-relaxed mb-4">Completed advanced training on building production-grade RAG pipelines, focusing on chunking methodologies, dense/sparse embeddings, and hybrid search mechanics to optimize LLM groundedness and factual accuracy.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Hybrid Search</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Chunking Strategies</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Embeddings</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Vector Databases</span>
                     </div>
-                </div>
+                    <a href="https://coursera.org/verify/22QSGZ7M96PX" target="_blank" rel="noopener noreferrer" aria-label="Verify Retrieval-Augmented Generation certificate on Coursera" class="mt-auto pt-4 border-t-[1.5px] border-studio-ink/20 inline-flex items-center gap-1.5 text-sm font-mono font-bold text-vine-600 hover:text-studio-ripe transition-colors">
+                        <span>Verify certificate</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </article>
 
-                <!-- 2. LangGraph -->
-                <div class="hard-card p-8 sm:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 bg-vine-200 reveal-child">
-                    <div class="space-y-4">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-mono font-bold bg-studio-ink text-banana-400 border-[1.5px] border-studio-ink rounded-full">
-                                LangChain Academy
-                            </span>
-                            <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued August 4, 2026</span>
-                        </div>
-                        
-                        <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-studio-ink">
-                            Foundation: Introduction to LangGraph - Python
-                        </h3>
-                        <p class="text-xs font-mono text-studio-ink/70">Authorized through LangChain Academy</p>
-
-                        <p class="text-sm sm:text-base font-body text-studio-ink/85 leading-relaxed max-w-2xl">
-                            Completed foundational training on LangGraph, mastering state management, graph compilation, routing, and tool integration to architect resilient, stateful multi-agent AI systems and production-grade workflows in Python.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">LangGraph</span>
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">State Management</span>
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Multi-Agent Systems</span>
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Python</span>
-                        </div>
+                <article class="soft-card p-6 sm:p-7 flex flex-col reveal-child">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
+                        <span class="px-3 py-0.5 text-[11px] font-mono font-bold bg-studio-ink text-banana-400 rounded-full">LangChain Academy</span>
+                        <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued August 4, 2026</span>
                     </div>
-
-                    <div class="w-full md:w-auto shrink-0">
-                        <a href="https://academy.langchain.com/certificates/nfy9ggg3ez" target="_blank" rel="noopener noreferrer" aria-label="Verify LangGraph Foundation certificate on LangChain Academy" class="btn-primary w-full md:w-auto inline-flex justify-center items-center gap-2 text-base">
-                            <span>Verify Certificate</span>
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
+                    <h3 class="text-xl font-display font-extrabold text-studio-ink leading-snug">Foundation: Introduction to LangGraph - Python</h3>
+                    <p class="text-xs font-mono text-studio-ink/70 mt-1 mb-3">Authorized through LangChain Academy</p>
+                    <p class="text-sm font-body text-studio-ink/85 leading-relaxed mb-4">Completed foundational training on LangGraph, mastering state management, graph compilation, routing, and tool integration to architect resilient, stateful multi-agent AI systems and production-grade workflows in Python.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">LangGraph</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">State Management</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Multi-Agent Systems</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Python</span>
                     </div>
-                </div>
+                    <a href="https://academy.langchain.com/certificates/nfy9ggg3ez" target="_blank" rel="noopener noreferrer" aria-label="Verify LangGraph Foundation certificate on LangChain Academy" class="mt-auto pt-4 border-t-[1.5px] border-studio-ink/20 inline-flex items-center gap-1.5 text-sm font-mono font-bold text-vine-600 hover:text-studio-ripe transition-colors">
+                        <span>Verify certificate</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </article>
 
-                <!-- 3. DSA Udemy -->
-                <div class="hard-card p-8 sm:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 bg-banana-200 reveal-child">
-                    <div class="space-y-4">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-mono font-bold bg-studio-ink text-banana-400 border-[1.5px] border-studio-ink rounded-full">
-                                Udemy
-                            </span>
-                            <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued May 20, 2026</span>
-                        </div>
-                        
-                        <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-studio-ink">
-                            Python with Data Structures & Algorithms
-                        </h3>
-                        <p class="text-xs font-mono text-studio-ink/70">Instructors: Krish Naik, Mayank Aggarwal, KRISHAI Technologies</p>
-
-                        <p class="text-sm sm:text-base font-body text-studio-ink/85 leading-relaxed max-w-2xl">
-                            Completed an intensive bootcamp focusing on advanced Python programming and core Data Structures & Algorithms, backed by rigorous LeetCode coding exercises.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Python</span>
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Data Structures & Algorithms</span>
-                            <span class="text-xs font-mono font-bold bg-banana-50 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">LeetCode</span>
-                        </div>
+                <article class="soft-card p-6 sm:p-7 flex flex-col reveal-child">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
+                        <span class="px-3 py-0.5 text-[11px] font-mono font-bold bg-studio-ink text-banana-400 rounded-full">Udemy</span>
+                        <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued May 20, 2026</span>
                     </div>
-
-                    <div class="w-full md:w-auto shrink-0">
-                        <a href="https://www.udemy.com/certificate/UC-c5f7586c-19c1-4972-b47c-030660a70e86/" target="_blank" rel="noopener noreferrer" aria-label="Verify Python and DSA certificate on Udemy" class="btn-primary w-full md:w-auto inline-flex justify-center items-center gap-2 text-base">
-                            <span>Verify Certificate</span>
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
+                    <h3 class="text-xl font-display font-extrabold text-studio-ink leading-snug">Python with Data Structures & Algorithms</h3>
+                    <p class="text-xs font-mono text-studio-ink/70 mt-1 mb-3">Instructors: Krish Naik, Mayank Aggarwal, KRISHAI Technologies</p>
+                    <p class="text-sm font-body text-studio-ink/85 leading-relaxed mb-4">Completed an intensive bootcamp focusing on advanced Python programming and core Data Structures & Algorithms, backed by rigorous LeetCode coding exercises.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Python</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Data Structures & Algorithms</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">LeetCode</span>
                     </div>
-                </div>
+                    <a href="https://www.udemy.com/certificate/UC-c5f7586c-19c1-4972-b47c-030660a70e86/" target="_blank" rel="noopener noreferrer" aria-label="Verify Python and DSA certificate on Udemy" class="mt-auto pt-4 border-t-[1.5px] border-studio-ink/20 inline-flex items-center gap-1.5 text-sm font-mono font-bold text-vine-600 hover:text-studio-ripe transition-colors">
+                        <span>Verify certificate</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </article>
 
-                <!-- 4. Data Science Jose Portilla -->
-                <div class="hard-card p-8 sm:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 bg-banana-50 reveal-child">
-                    <div class="space-y-4">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1 text-xs font-mono font-bold bg-studio-ink text-banana-400 border-[1.5px] border-studio-ink rounded-full">
-                                Udemy
-                            </span>
-                            <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued May 27, 2021</span>
-                        </div>
-                        
-                        <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-studio-ink">
-                            Python for Data Science & Machine Learning
-                        </h3>
-                        <p class="text-xs font-mono text-studio-ink/70">Instructors: Jose Portilla, Pierian Training</p>
-
-                        <p class="text-sm sm:text-base font-body text-studio-ink/85 leading-relaxed max-w-2xl">
-                            Completed foundational training covering data analysis libraries, numerical computing, data visualization, and core machine learning algorithms using Python.
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="text-xs font-mono font-bold bg-banana-200 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Data Science</span>
-                            <span class="text-xs font-mono font-bold bg-banana-200 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Machine Learning</span>
-                            <span class="text-xs font-mono font-bold bg-banana-200 text-studio-ink px-3.5 py-1.5 rounded-lg border-[1.5px] border-studio-ink">Python</span>
-                        </div>
+                <article class="soft-card p-6 sm:p-7 flex flex-col reveal-child">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
+                        <span class="px-3 py-0.5 text-[11px] font-mono font-bold bg-studio-ink text-banana-400 rounded-full">Udemy</span>
+                        <span class="text-xs font-mono text-studio-ink/70 font-semibold">Issued May 27, 2021</span>
                     </div>
-
-                    <div class="w-full md:w-auto shrink-0">
-                        <a href="https://www.udemy.com/certificate/UC-3b8d8e1f-47ed-4c5b-868c-ddcc75480a96/" target="_blank" rel="noopener noreferrer" aria-label="Verify Python for Data Science and Machine Learning certificate on Udemy" class="btn-primary w-full md:w-auto inline-flex justify-center items-center gap-2 text-base">
-                            <span>Verify Certificate</span>
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
+                    <h3 class="text-xl font-display font-extrabold text-studio-ink leading-snug">Python for Data Science & Machine Learning</h3>
+                    <p class="text-xs font-mono text-studio-ink/70 mt-1 mb-3">Instructors: Jose Portilla, Pierian Training</p>
+                    <p class="text-sm font-body text-studio-ink/85 leading-relaxed mb-4">Completed foundational training covering data analysis libraries, numerical computing, data visualization, and core machine learning algorithms using Python.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Data Science</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Machine Learning</span>
+                        <span class="text-[11px] font-mono font-bold bg-banana-50 text-studio-ink px-2.5 py-1 rounded-md border-[1.5px] border-studio-ink">Python</span>
                     </div>
-                </div>
+                    <a href="https://www.udemy.com/certificate/UC-3b8d8e1f-47ed-4c5b-868c-ddcc75480a96/" target="_blank" rel="noopener noreferrer" aria-label="Verify Python for Data Science and Machine Learning certificate on Udemy" class="mt-auto pt-4 border-t-[1.5px] border-studio-ink/20 inline-flex items-center gap-1.5 text-sm font-mono font-bold text-vine-600 hover:text-studio-ripe transition-colors">
+                        <span>Verify certificate</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </article>
             </div>
         </section>
 
@@ -1307,7 +1279,7 @@
             </div>
 
             <div class="space-y-6">
-                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-vine-200 reveal-child">
+                <div class="soft-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 reveal-child">
                     <div class="flex items-start gap-5">
                         <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                             <i data-lucide="heart-handshake" class="w-7 h-7"></i>
@@ -1321,42 +1293,62 @@
                             </ul>
                         </div>
                     </div>
-                    <span class="text-xs font-mono font-bold text-studio-ink self-start md:self-center px-4 py-2 rounded-full bg-banana-300 border-[2px] border-studio-ink shrink-0 shadow-[3px_3px_0_#191A17]">IIT Kharagpur</span>
+                    <span class="text-xs font-mono font-bold text-studio-ink self-start md:self-center px-4 py-2 rounded-full bg-banana-300 border-[2px] border-studio-ink shrink-0">IIT Kharagpur</span>
                 </div>
             </div>
         </section>
 
         <!-- Get in Touch Section -->
         <section id="contact" class="py-24 border-t-[2px] border-studio-ink/20 reveal-on-scroll">
-            <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,42rem)] lg:gap-16 items-start">
+            <div class="grid lg:grid-cols-2 lg:gap-12 xl:gap-16 items-start">
                 <div class="mb-12 lg:mb-0">
                     <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Connect</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">Get in Touch</h2>
                     <p class="text-studio-ink/75 text-base font-body max-w-xl mt-2">
                         Feel free to reach out for collaborations on agentic systems, deep learning pipelines, or software roles.
                     </p>
-                </div>
 
-                <div class="w-full max-w-2xl p-8 sm:p-12 hard-card shadow-[10px_10px_0_#191A17] bg-banana-50">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
-                        <div class="p-5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink flex items-center justify-between sm:col-span-2 shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_#191A17] transition-all">
-                            <a href="mailto:sumanraj4176@gmail.com" class="flex items-center gap-4 min-w-0" aria-label="Send email to sumanraj4176@gmail.com">
-                                <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink">
-                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                    <!-- Direct links sit beside the form rather than inside its card. -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-8">
+                        <div class="p-3.5 sm:p-5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink flex items-center justify-between sm:col-span-2 shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_#191A17] transition-all">
+                            <a href="mailto:sumanraj4176@gmail.com" class="flex items-center gap-2.5 sm:gap-4 min-w-0" aria-label="Send email to sumanraj4176@gmail.com">
+                                <div class="p-2.5 sm:p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink">
+                                    <i data-lucide="mail" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                                 </div>
                                 <div class="text-left truncate">
                                     <span class="block text-xs font-mono text-studio-ink/70 uppercase tracking-wider font-bold">Email</span>
-                                    <span class="text-base font-bold text-studio-ink truncate">sumanraj4176@gmail.com</span>
+                                    <span class="text-[13px] sm:text-base font-bold text-studio-ink truncate">sumanraj4176@gmail.com</span>
                                 </div>
                             </a>
-                            <button onclick="copyToClipboard('sumanraj4176@gmail.com', 'Email copied to clipboard!')" class="p-2.5 rounded-xl bg-studio-ink text-banana-400 hover:text-white ml-3 shrink-0 border-[2px] border-studio-ink transition-colors" title="Copy Email" aria-label="Copy email address to clipboard">
+                            <button onclick="copyToClipboard('sumanraj4176@gmail.com', 'Email copied to clipboard!')" class="p-2 sm:p-2.5 rounded-xl bg-studio-ink text-banana-400 hover:text-white ml-3 shrink-0 border-[2px] border-studio-ink transition-colors" title="Copy Email" aria-label="Copy email address to clipboard">
                                 <i data-lucide="copy" class="w-4 h-4"></i>
                             </button>
                         </div>
 
-                        <a href="https://github.com/SKR18156592" target="_blank" rel="noopener noreferrer" aria-label="Visit Suman Kumar Raj GitHub profile" class="p-5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink flex items-center gap-4 shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_#191A17] transition-all group">
-                            <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink group-hover:scale-110 transition-transform">
-                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <div class="p-3.5 sm:p-5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink flex items-center justify-between sm:col-span-2 shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_#191A17] transition-all">
+                            <a href="tel:+919798196180" class="flex items-center gap-2.5 sm:gap-4 min-w-0" aria-label="Call +91 97981 96180">
+                                <div class="p-2.5 sm:p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink">
+                                    <i data-lucide="phone" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                                </div>
+                                <div class="text-left truncate">
+                                    <span class="block text-xs font-mono text-studio-ink/70 uppercase tracking-wider font-bold">Phone</span>
+                                    <span class="text-sm sm:text-base font-bold text-studio-ink truncate">+91 97981 96180</span>
+                                </div>
+                            </a>
+                            <div class="flex items-center gap-2 ml-3 shrink-0">
+                                <a href="https://wa.me/919798196180" target="_blank" rel="noopener noreferrer" class="p-2 sm:p-2.5 rounded-xl bg-[#25D366] text-studio-ink hover:bg-[#1EBE5A] border-[2px] border-studio-ink transition-colors" title="Chat on WhatsApp" aria-label="Chat on WhatsApp with +91 97981 96180">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                </a>
+                                <!-- Phones hide copy: tapping the number already dials, and the number needs the room. -->
+                                <button onclick="copyToClipboard('+919798196180', 'Phone number copied to clipboard!')" class="hidden sm:block p-2.5 rounded-xl bg-studio-ink text-banana-400 hover:text-white border-[2px] border-studio-ink transition-colors" title="Copy Phone Number" aria-label="Copy phone number to clipboard">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/SKR18156592" target="_blank" rel="noopener noreferrer" aria-label="Visit Suman Kumar Raj GitHub profile" class="p-3.5 sm:p-5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink flex items-center gap-2.5 sm:gap-4 shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_#191A17] transition-all group">
+                            <div class="p-2.5 sm:p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink group-hover:scale-110 transition-transform">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                             </div>
                             <div class="text-left">
                                 <span class="block text-xs font-mono text-studio-ink/70 uppercase tracking-wider font-bold">GitHub</span>
@@ -1364,9 +1356,9 @@
                             </div>
                         </a>
 
-                        <a href="https://www.linkedin.com/in/sumanraj11" target="_blank" rel="noopener noreferrer" aria-label="Visit Suman Kumar Raj LinkedIn profile" class="p-5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink flex items-center gap-4 shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_#191A17] transition-all group">
-                            <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink group-hover:scale-110 transition-transform">
-                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <a href="https://www.linkedin.com/in/sumanraj11" target="_blank" rel="noopener noreferrer" aria-label="Visit Suman Kumar Raj LinkedIn profile" class="p-3.5 sm:p-5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink flex items-center gap-2.5 sm:gap-4 shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_#191A17] transition-all group">
+                            <div class="p-2.5 sm:p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink group-hover:scale-110 transition-transform">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                             </div>
                             <div class="text-left">
                                 <span class="block text-xs font-mono text-studio-ink/70 uppercase tracking-wider font-bold">LinkedIn</span>
@@ -1374,7 +1366,9 @@
                             </div>
                         </a>
                     </div>
+                </div>
 
+                <div class="w-full max-w-2xl p-6 sm:p-12 hard-card shadow-[10px_10px_0_#191A17] bg-banana-50">
                     <!-- Direct Backend Email Form (Web3Forms). The access key is public by design: it only lets this form deliver to Suman's inbox. -->
                     <form id="contact-form" class="space-y-5">
                         <input type="hidden" name="access_key" value="8f9683c9-ede3-4df9-bb3e-0e1b879f5725" />
@@ -1392,7 +1386,7 @@
                             <textarea name="message" rows="4" required placeholder="Let's build something great..." class="w-full px-5 py-3.5 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-studio-ink focus:outline-none focus:bg-white text-base transition-colors shadow-[3px_3px_0_#191A17]"></textarea>
                         </div>
                     
-                        <button id="form-submit-btn" type="submit" class="btn-primary w-full flex items-center justify-center gap-2.5 text-lg py-4">
+                        <button id="form-submit-btn" type="submit" class="btn-primary w-full flex items-center justify-center gap-2.5 text-base sm:text-lg py-4">
                             <span>Send Direct Message</span>
                             <i data-lucide="send" class="w-5 h-5"></i>
                         </button>
