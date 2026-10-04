@@ -29,8 +29,7 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeResumeModal();
         closeDiagram();
-        const chat = document.getElementById('ai-chat-modal');
-        if (!chat.classList.contains('hidden')) toggleChat();
+        if (isChatOpen) toggleChat();
     }
 });
 
@@ -550,22 +549,63 @@ let isSending = false;
 const chatHistory = [];
 const MAX_HISTORY_MESSAGES = 8;
 
+const chatWelcome = document.getElementById('chat-welcome');
+const chatSuggestions = document.getElementById('chat-suggestions');
+const chatChipsBar = document.getElementById('chat-chips-bar');
+const chatChips = document.getElementById('chat-chips');
+const chatCharCount = document.getElementById('chat-char-count');
+let isChatOpen = false;
+let chatCloseTimer;
+
 function toggleChat() {
-    const isHidden = chatModal.classList.contains('hidden');
-    if (isHidden) {
+    isChatOpen = !isChatOpen;
+    chatToggle.setAttribute('aria-expanded', String(isChatOpen));
+    // On phones the chat covers the screen, so the page behind it shouldn't scroll.
+    document.body.classList.toggle('overflow-hidden', isChatOpen && phoneQuery.matches);
+    clearTimeout(chatCloseTimer);
+
+    if (isChatOpen) {
         chatModal.classList.remove('hidden');
         chatModal.classList.add('flex');
+        // Let the browser paint the start state so the open transition runs.
+        requestAnimationFrame(() => requestAnimationFrame(() => chatModal.classList.add('is-open')));
         // The chips can't be measured while the panel is hidden, so check the fade once it shows.
-        updateScrollFade(document.getElementById('chat-chips'));
-        chatInput.focus();
+        updateScrollFade(chatChips);
+        // Focusing on phones would pop the keyboard over the suggestions.
+        if (!phoneQuery.matches) chatInput.focus();
     } else {
-        chatModal.classList.remove('flex');
-        chatModal.classList.add('hidden');
+        chatModal.classList.remove('is-open');
+        // Matches the CSS transition; a timer rather than transitionend, which
+        // never fires when reduced motion turns the transition off.
+        chatCloseTimer = setTimeout(() => {
+            chatModal.classList.remove('flex');
+            chatModal.classList.add('hidden');
+        }, 280);
+        chatToggle.focus({ preventScroll: true });
     }
+}
+
+// Once the chat starts, the suggestion list gives way to a compact row of chips.
+function setChatStarted(started) {
+    chatSuggestions.classList.toggle('hidden', started);
+    chatChipsBar.classList.toggle('hidden', !started);
+    if (started) updateScrollFade(chatChips);
+}
+
+function resetChat() {
+    if (isSending) return;
+    chatHistory.length = 0;
+    while (chatWelcome.nextSibling) chatWelcome.nextSibling.remove();
+    setChatStarted(false);
+    chatInput.value = '';
+    updateChatInput();
+    chatMessages.scrollTop = 0;
+    if (!phoneQuery.matches) chatInput.focus();
 }
 
 chatToggle.addEventListener('click', toggleChat);
 chatClose.addEventListener('click', toggleChat);
+document.getElementById('ai-chat-reset').addEventListener('click', resetChat);
 
 // The floating chat button would sit on top of the contact form's send button, and on
 // phones on top of the hero's buttons, so it steps aside while either is on screen.
@@ -610,37 +650,63 @@ function formatMarkdown(text) {
         .trim();
 }
 
-function appendMessage(sender, text) {
+const AI_AVATAR = '<img src="suman-kumar-raj.webp" alt="" width="28" height="28" class="w-7 h-7 rounded-full object-cover border border-studio-ink/20 shrink-0">';
+
+function formatTime(date = new Date()) {
+    return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+
+// AI replies get a name/time line and a copy button; failed requests get a retry button instead.
+function appendMessage(sender, text, { error = false, retryText = null } = {}) {
     const isUser = sender === 'user';
     const msgDiv = document.createElement('div');
-    msgDiv.className = `flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''} animate-scale-in`;
-    
-    const displayedText = isUser ? escapeHTML(text) : formatMarkdown(text);
+    msgDiv.className = `chat-msg-in flex ${isUser ? 'flex-col items-end' : 'items-start gap-2.5'}`;
 
-    msgDiv.innerHTML = `
-        <div class="w-7 h-7 rounded-lg ${isUser ? 'bg-banana-400 text-studio-ink' : 'bg-studio-ink text-banana-400'} border-[1.5px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-bold shadow-[2px_2px_0_#191A17]">
-            ${isUser ? 'YOU' : 'AI'}
-        </div>
-        <div class="p-3.5 rounded-2xl ${isUser ? 'bg-banana-300 text-studio-ink' : 'bg-banana-200 text-studio-ink'} border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] max-w-[82%] leading-relaxed text-xs sm:text-sm font-body">
-            ${displayedText}
-        </div>
-    `;
+    if (isUser) {
+        msgDiv.innerHTML = `
+            <div class="px-3.5 py-2.5 rounded-2xl rounded-br-md bg-studio-ink text-banana-50 max-w-[85%] leading-relaxed whitespace-pre-wrap break-words">${escapeHTML(text)}</div>
+            <span class="mt-1 mr-1 text-[11px] text-studio-ink/40">${formatTime()}</span>`;
+    } else {
+        const bubbleTone = error
+            ? 'bg-studio-peach border-studio-ripe/40'
+            : 'bg-white border-studio-ink/15';
+        const action = error && retryText
+            ? `<button type="button" class="chat-retry inline-flex items-center gap-1 font-semibold text-studio-ripe hover:text-studio-ink transition-colors"><i data-lucide="rotate-cw" class="w-3 h-3"></i>Try again</button>`
+            : error ? '' : `<button type="button" class="chat-copy inline-flex items-center gap-1 hover:text-studio-ink transition-colors" aria-label="Copy reply"><i data-lucide="copy" class="w-3 h-3"></i>Copy</button>`;
+        msgDiv.innerHTML = `
+            ${AI_AVATAR}
+            <div class="min-w-0 max-w-[85%]">
+                <div class="mb-1 text-[11px] font-semibold text-studio-ink/55">Suman's AI Twin <span class="font-normal text-studio-ink/40">&middot; ${formatTime()}</span></div>
+                <div class="px-3.5 py-2.5 rounded-2xl rounded-tl-md border ${bubbleTone} text-studio-ink leading-relaxed break-words shadow-[0_1px_2px_rgba(25,26,23,0.06)]">${formatMarkdown(text)}</div>
+                ${action ? `<div class="mt-1.5 ml-1 flex gap-3 text-[11px] text-studio-ink/45">${action}</div>` : ''}
+            </div>`;
+        msgDiv.querySelector('.chat-copy')?.addEventListener('click', () => {
+            navigator.clipboard?.writeText(text).then(() => showToast('Reply copied'), () => {});
+        });
+        msgDiv.querySelector('.chat-retry')?.addEventListener('click', () => {
+            if (isSending) return;
+            msgDiv.remove();
+            sendChatMessage(retryText, { retry: true });
+        });
+    }
     chatMessages.appendChild(msgDiv);
+    if (!isUser) lucide.createIcons({ root: msgDiv });
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
 function showTypingIndicator() {
     const typingDiv = document.createElement('div');
     typingDiv.id = 'ai-typing-indicator';
-    typingDiv.className = 'flex items-start gap-2.5 animate-scale-in';
+    typingDiv.className = 'chat-msg-in flex items-start gap-2.5';
     typingDiv.innerHTML = `
-        <div class="w-7 h-7 rounded-lg bg-studio-ink text-banana-400 border-[1.5px] border-studio-ink flex items-center justify-center shrink-0 font-mono text-xs font-bold shadow-[2px_2px_0_#191A17]">
-            AI
-        </div>
-        <div class="px-4 py-3.5 rounded-2xl bg-banana-200 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] flex items-center gap-1.5" aria-label="AI is typing">
-            <span class="w-2 h-2 rounded-full bg-studio-ink animate-bounce"></span>
-            <span class="w-2 h-2 rounded-full bg-studio-ink animate-bounce [animation-delay:150ms]"></span>
-            <span class="w-2 h-2 rounded-full bg-studio-ink animate-bounce [animation-delay:300ms]"></span>
+        ${AI_AVATAR}
+        <div>
+            <div class="mb-1 text-[11px] font-semibold text-studio-ink/55">Suman's AI Twin</div>
+            <div class="px-4 py-3 rounded-2xl rounded-tl-md bg-white border border-studio-ink/15 flex items-center gap-1" role="status" aria-label="AI is typing">
+                <span class="w-1.5 h-1.5 rounded-full bg-studio-ink/50 animate-bounce"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-studio-ink/50 animate-bounce [animation-delay:150ms]"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-studio-ink/50 animate-bounce [animation-delay:300ms]"></span>
+            </div>
         </div>
     `;
     chatMessages.appendChild(typingDiv);
@@ -650,27 +716,45 @@ function showTypingIndicator() {
 function setChatBusy(busy) {
     isSending = busy;
     chatInput.disabled = busy;
-    chatSend.disabled = busy;
+    updateChatInput();
     if (busy) {
         showTypingIndicator();
     } else {
         document.getElementById('ai-typing-indicator')?.remove();
-        chatInput.focus();
+        if (!phoneQuery.matches) chatInput.focus();
     }
 }
 
-function sendPresetQuery(query) {
-    if (isSending) return;
-    chatInput.value = query;
-    chatForm.dispatchEvent(new Event('submit'));
+// The input grows with its text (up to its max height), the send button only
+// enables when there's something to send, and a counter appears near the limit.
+function updateChatInput() {
+    chatInput.style.height = 'auto';
+    chatInput.style.height = `${chatInput.scrollHeight}px`;
+    chatSend.disabled = isSending || !chatInput.value.trim();
+    const length = chatInput.value.length;
+    chatCharCount.classList.toggle('hidden', length < 800);
+    chatCharCount.textContent = `${length}/1000`;
 }
 
-chatForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const text = chatInput.value.trim();
+chatInput.addEventListener('input', updateChatInput);
+chatInput.addEventListener('keydown', (e) => {
+    // Enter sends; Shift+Enter adds a line. Skip while an IME is composing text.
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        chatForm.requestSubmit();
+    }
+});
+
+function sendPresetQuery(query) {
+    if (isSending) return;
+    sendChatMessage(query);
+}
+
+async function sendChatMessage(text, { retry = false } = {}) {
     if (!text || isSending) return;
 
-    appendMessage('user', text);
+    setChatStarted(true);
+    if (!retry) appendMessage('user', text);
     chatInput.value = '';
     setChatBusy(true);
 
@@ -681,16 +765,23 @@ chatForm.addEventListener('submit', async (e) => {
             body: JSON.stringify({ message: text, history: chatHistory.slice(-MAX_HISTORY_MESSAGES) })
         });
 
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         setChatBusy(false);
-        appendMessage('ai', data.reply || "Sorry, I couldn't process that.");
-        // Only successful exchanges become context for follow-up questions. The server
-        // signs each reply and ignores history turns without a valid signature.
-        if (res.ok && data.reply && data.sig) {
-            chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply, sig: data.sig });
+        if (res.ok && data.reply) {
+            appendMessage('ai', data.reply);
+            // Only successful exchanges become context for follow-up questions. The server
+            // signs each reply and ignores history turns without a valid signature.
+            if (data.sig) chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply, sig: data.sig });
+        } else {
+            appendMessage('ai', data.reply || "Sorry, I couldn't process that.", { error: true, retryText: res.status >= 500 || res.status === 429 ? text : null });
         }
     } catch (err) {
         setChatBusy(false);
-        appendMessage('ai', "Network error connecting to Suman's AI twin.");
+        appendMessage('ai', "I couldn't reach the server. Check your connection and try again.", { error: true, retryText: text });
     }
+}
+
+chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendChatMessage(chatInput.value.trim());
 });
