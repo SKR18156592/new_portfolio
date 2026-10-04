@@ -343,19 +343,84 @@ mobileLinks.forEach(link => {
 const form = document.getElementById('contact-form');
 const statusDiv = document.getElementById('form-status');
 const submitBtn = document.getElementById('form-submit-btn');
-const formInputs = form.querySelectorAll('input:not([type="hidden"]), textarea');
+const formInputs = form.querySelectorAll('input:not([type="hidden"]):not([name="botcheck"]), textarea');
+const formPanel = document.getElementById('contact-form-panel');
+const successPanel = document.getElementById('contact-success');
+const SUBMIT_LABEL = '<span>Send message</span><i data-lucide="arrow-right" class="w-[18px] h-[18px]"></i>';
+const FIELD_ERROR_CLASSES = ['!border-studio-ripe', 'focus:!ring-studio-ripe/20'];
+
+function showFormStatus(html) {
+    statusDiv.className = 'flex items-start gap-2.5 p-3.5 rounded-xl bg-studio-peach border-[1.5px] border-studio-ripe/40 text-sm text-studio-ink animate-scale-in';
+    statusDiv.innerHTML = `<i data-lucide="alert-circle" class="w-[18px] h-[18px] text-studio-ripe shrink-0 mt-px"></i><span>${html}</span>`;
+    lucide.createIcons({ root: statusDiv });
+}
+
+function hideFormStatus() {
+    statusDiv.className = 'hidden';
+    statusDiv.innerHTML = '';
+}
+
+// The form uses novalidate so errors show in the page's style rather than the
+// browser's bubbles; each invalid field gets a red border and a line under it.
+function setFieldError(field, message) {
+    field.classList.toggle(FIELD_ERROR_CLASSES[0], !!message);
+    field.classList.toggle(FIELD_ERROR_CLASSES[1], !!message);
+    field.setAttribute('aria-invalid', String(!!message));
+    let note = document.getElementById(`${field.id}-error`);
+    if (!message) return note?.remove();
+    if (!note) {
+        note = document.createElement('p');
+        note.id = `${field.id}-error`;
+        note.className = 'mt-1.5 text-xs font-medium text-studio-ripe';
+        field.setAttribute('aria-describedby', note.id);
+        field.insertAdjacentElement('afterend', note);
+    }
+    note.textContent = message;
+}
+
+function fieldMessage(field) {
+    if (field.validity.valueMissing) return `Please enter your ${field.name}.`;
+    if (field.validity.typeMismatch) return 'Please enter a valid email address.';
+    return '';
+}
+
+function validateContactForm() {
+    let firstInvalid = null;
+    form.querySelectorAll('[required]').forEach(field => {
+        const message = fieldMessage(field);
+        setFieldError(field, message);
+        if (message && !firstInvalid) firstInvalid = field;
+    });
+    firstInvalid?.focus();
+    return !firstInvalid;
+}
+
+// Once a field has been flagged, re-check it as the visitor fixes it.
+form.querySelectorAll('[required]').forEach(field => {
+    field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') setFieldError(field, fieldMessage(field));
+    });
+});
+
+function setFormSending(sending) {
+    submitBtn.disabled = sending;
+    formInputs.forEach(input => input.disabled = sending);
+    submitBtn.innerHTML = sending
+        ? '<svg class="w-[18px] h-[18px] animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Sending…</span>'
+        : SUBMIT_LABEL;
+    if (!sending) lucide.createIcons({ root: submitBtn });
+}
 
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    hideFormStatus();
+    if (!validateContactForm()) return;
 
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData);
+    const payload = Object.fromEntries(new FormData(form));
+    payload.subject = `Portfolio: ${payload.topic || 'New message'} from ${payload.name}`;
+    payload.from_name = 'Portfolio contact form';
 
-    submitBtn.disabled = true;
-    formInputs.forEach(input => input.disabled = true);
-    submitBtn.innerHTML = '<span>Sending...</span>';
-    statusDiv.classList.add('hidden');
-
+    setFormSending(true);
     try {
         const response = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
@@ -369,23 +434,29 @@ form.addEventListener('submit', async (e) => {
         const result = await response.json();
 
         if (response.status === 200 && result.success) {
-            statusDiv.className = 'p-4 rounded-xl text-center text-sm font-mono bg-vine-200 border-[2px] border-studio-ink text-studio-ink font-bold animate-scale-in shadow-[3px_3px_0_#191A17]';
-            statusDiv.innerHTML = 'Message sent successfully! Thank you for reaching out.';
-            statusDiv.classList.remove('hidden');
+            const firstName = payload.name.trim().split(/\s+/)[0];
+            document.getElementById('contact-success-text').textContent =
+                `Thanks, ${firstName}. Suman will reply to ${payload.email} soon.`;
+            formPanel.classList.add('hidden');
+            successPanel.classList.remove('hidden');
+            successPanel.classList.add('flex', 'animate-scale-in');
+            successPanel.focus();
             form.reset();
         } else {
             throw new Error(result.message || 'Submission failed');
         }
     } catch (error) {
-        statusDiv.className = 'p-4 rounded-xl text-center text-sm font-mono bg-amber-200 border-[2px] border-studio-ink text-studio-ink font-bold animate-scale-in shadow-[3px_3px_0_#191A17]';
-        statusDiv.innerHTML = 'Error sending message. Please try emailing directly.';
-        statusDiv.classList.remove('hidden');
+        showFormStatus(`Your message couldn't be sent. Please try again, or email <a href="mailto:sumanraj4176@gmail.com" class="font-semibold underline underline-offset-2 hover:text-studio-ripe">sumanraj4176@gmail.com</a> directly.`);
     } finally {
-        submitBtn.disabled = false;
-        formInputs.forEach(input => input.disabled = false);
-        submitBtn.innerHTML = '<span>Send Direct Message</span> <i data-lucide="send" class="w-5 h-5"></i>';
-        lucide.createIcons();
+        setFormSending(false);
     }
+});
+
+document.getElementById('contact-send-another').addEventListener('click', () => {
+    successPanel.classList.add('hidden');
+    successPanel.classList.remove('flex', 'animate-scale-in');
+    formPanel.classList.remove('hidden');
+    document.getElementById('contact-name').focus();
 });
 
 function escapeHTML(str) {
