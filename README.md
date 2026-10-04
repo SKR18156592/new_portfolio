@@ -7,7 +7,7 @@ A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed 
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site's content and inline styles. |
+| `index.html` | The whole site's content, plus the few custom styles (cards, buttons) that sit outside Tailwind. |
 | `script.js` | All client-side JavaScript, loaded as a classic script so the page's `onclick` handlers can call its functions. |
 | `api/chat.js` | Vercel serverless function behind the chat widget. Calls `openai/gpt-4o-mini` through OpenRouter. |
 | `styles.css` | Tailwind output built from `src/tailwind.css` and `tailwind.config.js`. **Committed**, so Vercel serves it as-is. |
@@ -24,7 +24,9 @@ minutes) and Vercel Web Analytics.
 
 ### Chat API safeguards
 
-- **Origin check:** only the site's own host and origins listed in `ALLOWED_ORIGINS` may call it.
+- **Origin check:** only the site's own host and origins listed in `ALLOWED_ORIGINS` may call it. This only stops
+  other websites calling it from a browser; scripts can send any `Origin`, so the rate limit (and a
+  spending limit on the OpenRouter key) is what actually protects the bill.
 - **Rate limit:** 10 requests per minute per IP, shared across instances via Upstash Redis, with an
   in-memory fallback.
 - **Signed history:** each reply comes back with an HMAC signature. The browser sends earlier turns
