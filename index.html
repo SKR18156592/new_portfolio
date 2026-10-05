@@ -299,22 +299,23 @@
             </a>
 
             <!-- Desktop Navigation Links -->
-            <div class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-mono font-bold tracking-wider text-studio-ink/85" id="desktop-nav">
-                <a href="#about" class="nav-link whitespace-nowrap hover:bg-banana-400 px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">About</a>
-                <a href="#featured-projects" class="nav-link whitespace-nowrap hover:bg-banana-400 px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Projects</a>
-                <a href="#experience" class="nav-link whitespace-nowrap hover:bg-banana-400 px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Experience</a>
-                <a href="#skills" class="nav-link whitespace-nowrap hover:bg-banana-400 px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Skills</a>
-                <a href="#education" class="nav-link whitespace-nowrap hover:bg-banana-400 px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Education</a>
-                <a href="#certificates" class="nav-link whitespace-nowrap hover:bg-banana-400 px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Certificates</a>
-                <a href="#github-repos" class="nav-link whitespace-nowrap hover:bg-banana-400 px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Repos</a>
-                <a href="#extracurricular" class="nav-link whitespace-nowrap hover:bg-banana-400 px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Activities</a>
+            <div class="hidden lg:flex items-center 2xl:gap-2 text-xs font-mono font-bold tracking-normal 2xl:tracking-wider text-studio-ink/85" id="desktop-nav">
+                <a href="#about" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">About</a>
+                <a href="#featured-projects" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Projects</a>
+                <a href="#experience" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Experience</a>
+                <a href="#skills" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Skills</a>
+                <a href="#education" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Education</a>
+                <a href="#certificates" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Certificates</a>
+                <a href="#github-repos" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Repos</a>
+                <a href="#extracurricular" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Activities</a>
             </div>
 
             <!-- Right Actions & Mobile Hamburger Toggle -->
             <div class="flex items-center gap-3 shrink-0">
-                <a href="#contact" class="hidden sm:flex px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-xl bg-banana-400 border-[2px] border-studio-ink text-studio-ink shadow-[3px_3px_0_#191A17] hover:bg-banana-500 hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#191A17] transition-all items-center gap-2 active:scale-95 whitespace-nowrap">
+                <!-- Icon-only from 1024-1279px, where the nav links need the room. -->
+                <a href="#contact" title="Get in Touch" class="hidden sm:flex px-4 lg:max-xl:px-2.5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-xl bg-banana-400 border-[2px] border-studio-ink text-studio-ink shadow-[3px_3px_0_#191A17] hover:bg-banana-500 hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#191A17] transition-all items-center gap-2 active:scale-95 whitespace-nowrap">
                     <i data-lucide="sparkles" class="w-4 h-4 animate-spin-slow"></i>
-                    <span>Get in Touch</span>
+                    <span class="lg:max-xl:sr-only">Get in Touch</span>
                 </a>
 
                 <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border-[2px] border-studio-ink bg-banana-200 text-studio-ink hover:bg-banana-300 transition-all active:scale-95 shadow-[3px_3px_0_#191A17]">
