@@ -28,7 +28,8 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Suman Kumar Raj",
-      "jobTitle": "GenAI & Machine Learning Engineer",
+      "jobTitle": "GenAI Engineer",
+      "worksFor": { "@type": "Organization", "name": "Uptime AI" },
       "alumniOf": "Indian Institute of Technology, Kharagpur",
       "url": "https://sumankumarraj-portfolio.vercel.app/",
       "image": "https://sumankumarraj-portfolio.vercel.app/suman-kumar-raj.jpg",
@@ -219,14 +220,12 @@
             }
         }
 
-        /* Phones: each project shows its first point until "Show more" is tapped. */
-        @media (max-width: 639px) {
-            .project-card-item:not(.points-open) .project-points li:nth-child(n+2) {
-                display: none;
-            }
-            .project-card-item:not(.points-open) .project-points {
-                margin-bottom: 0.75rem;
-            }
+        /* Each project shows its one-line summary; the detailed points open with "How I built it". */
+        .project-card-item:not(.points-open) .project-points {
+            display: none;
+        }
+        .project-card-item.points-open .project-tagline {
+            margin-bottom: 1rem;
         }
 
         /* Chat panel: fades and rises in from the launcher, and back out on close. */
@@ -354,11 +353,12 @@
 
     <main class="max-w-[90%] mx-auto px-3 sm:px-5">
         <!-- Hero Section -->
-        <section class="pt-10 pb-16 sm:pt-24 sm:pb-20 md:pt-36 md:pb-28 reveal-on-scroll">
-            <div class="w-full space-y-6">
+        <section class="pt-10 pb-16 sm:pt-24 sm:pb-20 md:pt-36 md:pb-28 lg:pt-12 reveal-on-scroll">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
+            <div class="w-full space-y-6 lg:col-span-7">
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-[2px] border-studio-ink bg-vine-200 text-studio-ink text-xs font-mono font-bold shadow-[3px_3px_0_#191A17] animate-float">
-                    <span class="w-2.5 h-2.5 rounded-full bg-studio-ripe animate-ping"></span>
-                    <span>Available for Full-Time Roles<span class="hidden sm:inline"> & Collaborations</span></span>
+                    <span class="relative flex w-2.5 h-2.5"><span class="absolute inset-0 rounded-full bg-[#3DDC84] animate-ping opacity-70"></span><span class="relative w-2.5 h-2.5 rounded-full bg-[#22B567] border border-studio-ink"></span></span>
+                    <span>Open to New Opportunities<span class="hidden sm:inline"> & Collaborations</span></span>
                 </div>
 
                 <div class="space-y-4">
@@ -370,7 +370,7 @@
                         <!-- Phones only: the About photo is hidden there, so the face shows up front. -->
                         <img src="suman-kumar-raj.webp" alt="Suman Kumar Raj" width="72" height="72" decoding="async" class="sm:hidden w-[72px] h-[72px] shrink-0 rounded-xl object-cover border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]" />
                         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-studio-ink leading-[1.06]">
-                            Hi, I'm Suman Kumar Raj
+                            Hi, I'm<br class="hidden lg:block"> Suman Kumar Raj
                         </h1>
                     </div>
                     <!-- Block, not flex, so the cursor follows the last letter when the phrase wraps on phones. -->
@@ -380,7 +380,7 @@
                 </div>
 
                 <p class="text-base sm:text-lg text-studio-ink/80 leading-relaxed w-full font-normal">
-                    Dual Degree graduate from <strong class="text-studio-ink font-semibold bg-banana-300 px-1.5 py-0.5 rounded border border-studio-ink">IIT Kharagpur</strong> building <strong class="text-studio-ink font-semibold">GenAI and machine learning systems</strong>.<br class="hidden sm:inline">
+                    GenAI Engineer at <strong class="text-studio-ink font-semibold">Uptime AI</strong> and Dual Degree graduate from <strong class="text-studio-ink font-semibold bg-banana-300 px-1.5 py-0.5 rounded border border-studio-ink">IIT Kharagpur</strong>, building <strong class="text-studio-ink font-semibold">GenAI and machine learning systems</strong>.<br class="hidden sm:inline">
                     Experienced in architecting stateful multi-agent workflows with <strong class="text-studio-ink font-semibold">LangGraph</strong> and production <strong class="text-studio-ink font-semibold">RAG pipelines</strong>.
                 </p>
 
@@ -406,6 +406,23 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Large screens only: fills the right half of the hero. Phones show the small photo beside the name, tablets the About photo. -->
+            <div class="hidden lg:flex lg:col-span-5 justify-center">
+                <div class="relative group w-[290px] xl:w-[320px] aspect-square">
+                    <div class="absolute inset-0 rounded-3xl bg-banana-400 border-[3px] border-studio-ink rotate-[4deg] transition-transform duration-500 group-hover:rotate-[2deg]"></div>
+                    <div class="absolute inset-0 rounded-3xl overflow-hidden border-[3px] border-studio-ink bg-banana-50 shadow-[8px_8px_0_#191A17] rotate-[-3deg] transition-transform duration-500 group-hover:rotate-0">
+                        <img src="suman-kumar-raj.webp" srcset="suman-kumar-raj.webp 480w, suman-kumar-raj.jpg 800w" sizes="320px" alt="Suman Kumar Raj" width="320" height="320" decoding="async" class="w-full h-full object-cover object-center filter contrast-[1.08] saturate-[1.05]" />
+                    </div>
+                    <span class="absolute -top-5 -left-8 rotate-[-8deg] flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-vine-200 border-[2px] border-studio-ink font-mono text-xs font-bold text-studio-ink shadow-[3px_3px_0_#191A17] animate-float">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i> IIT KGP · Class of '25
+                    </span>
+                    <span class="absolute -bottom-5 -right-8 rotate-[4deg] flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-banana-300 border-[2px] border-studio-ink font-mono text-xs font-bold text-studio-ink shadow-[3px_3px_0_#191A17]">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-studio-ripe"></i> GenAI Engineer @ Uptime AI
+                    </span>
+                </div>
+            </div>
+            </div>
         </section>
 
         <!-- About Section -->
@@ -414,7 +431,7 @@
                 <div class="absolute top-0 right-0 w-48 h-48 bg-banana-300 rounded-bl-full border-b-[2px] border-l-[2px] border-studio-ink opacity-30 pointer-events-none"></div>
                 
                 <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
-                    <div class="lg:col-span-8 space-y-6">
+                    <div class="lg:col-span-12 space-y-6">
                         <div>
                             <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Background</span>
                             <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">About Me</h2>
@@ -427,7 +444,8 @@
                         </p>
                     </div>
 
-                    <div class="lg:col-span-4 hidden sm:flex justify-center">
+                    <!-- Hidden on large screens, where the hero shows the photo. -->
+                    <div class="lg:col-span-4 hidden sm:flex lg:hidden justify-center">
                         <div class="relative w-56 h-56 sm:w-[240px] sm:h-[240px] rounded-2xl overflow-hidden border-[2px] border-studio-ink shadow-2xl aspect-square group transition-all duration-300 hover:scale-[1.02] bg-banana-50">
                             <img src="suman-kumar-raj.webp" alt="Suman Kumar Raj" width="240" height="240" loading="lazy" decoding="async" class="w-full h-full object-cover object-center filter contrast-[1.08] saturate-[1.05] group-hover:scale-105 transition-transform duration-700" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#191A17]/30 via-transparent to-transparent opacity-60 pointer-events-none"></div>
@@ -552,7 +570,8 @@
                                 <span>Try it live</span>
                             </button>
                         </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">AI Twin — Portfolio Chat Assistant</h3>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">AI Twin — Portfolio Chat Assistant</h3>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">The chat assistant on this site: it answers from this page, streams its replies, and guards its public API with rate limits and signed history.</p>
                         <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Built and deployed the AI assistant on this site: a Vercel serverless function that answers visitors' questions about my background with GPT-4o mini through OpenRouter, scoped to decline off-topic requests.</li>
                             <li>Made the page itself the knowledge base: the function extracts the visible text of index.html into the system prompt, so the assistant stays in sync with every edit and there's no separate data to maintain.</li>
@@ -668,7 +687,8 @@
                                 <span>GitHub</span>
                             </a>
                         </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">Multi-Agent Research Assistant</h3>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">Multi-Agent Research Assistant</h3>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">LangGraph agents that split a topic into analyst perspectives, research them in parallel, and merge the findings into one report.</p>
                         <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Built a multi-agent research system in LangGraph that decomposes complex topics into specialized analyst perspectives with human-in-the-loop refinement.</li>
                             <li>Implemented parallel information retrieval using Tavily and Wikipedia to synthesize context across diverse domains.</li>
@@ -731,7 +751,8 @@
                                 <span>GitHub</span>
                             </a>
                         </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">MyTaskManager</h3>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">MyTaskManager</h3>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">A LangGraph task agent that remembers your profile, to-dos and preferences across conversations.</p>
                         <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Engineered a stateful task-management AI agent in LangGraph maintaining short-term conversational context and structured long-term memory.</li>
                             <li>Architected distinct Profile, To-Do, and Instruction memories using Pydantic schemas for precise extraction and adaptive execution.</li>
@@ -769,7 +790,8 @@
                                 </a>
                             </div>
                         </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">IronTrack — Fitness & Workout Tracker PWA</h3>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">IronTrack — Fitness & Workout Tracker PWA</h3>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">An installable workout tracker that works offline and syncs across devices.</p>
                         <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Developed a production-ready, cross-platform Progressive Web App (PWA) workout tracker with seamless offline capabilities and real-time state sync.</li>
                             <li>Integrated Supabase for backend database management, user authentication, and multi-device data persistence.</li>
@@ -826,7 +848,8 @@
                                 <span>GitHub</span>
                             </a>
                         </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">Fingerprint Liveness Detection (PAD)</h3>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">Fingerprint Liveness Detection (PAD)</h3>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">Tells real fingerprints from fakes with 97.2% accuracy and no missed spoofs, using a fine-tuned MobileNetV3-Small.</p>
                         <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Engineered an end-to-end Presentation Attack Detection (PAD) system fine-tuning MobileNetV3-Small (490K trainable parameters) with TensorFlow/Keras to classify fingerprint images as LIVE or SPOOF.</li>
                             <li>Calibrated an optimal decision boundary of 0.3300 targeting a BPCER of ~3%, securing an Accuracy of 97.22%, an ROC-AUC of 1.000, an F1-Score of 0.9730, and zero false-negative spoof bypasses (APCER: 0.0000).</li>
@@ -895,7 +918,8 @@
                                 <span>GitHub</span>
                             </a>
                         </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-4">LendingClub Risk Prediction</h3>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">LendingClub Risk Prediction</h3>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">A neural network that predicts loan default risk, trained on 396K+ LendingClub loan records.</p>
                         <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
                             <li>Built an end-to-end credit risk classification system on 396K+ loan records with missing value handling, categorical encoding, and MinMax scaling.</li>
                             <li>Trained a deep neural network with ReLU activations, dropout regularization, and sigmoid output to classify loan default risk.</li>
@@ -1017,6 +1041,25 @@
             </div>
 
             <div class="space-y-6">
+                <!-- 0. Uptime AI (current role). TODO(Suman): add the start month and 2–3 bullets on what you build there. -->
+                <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-studio-peach reveal-child">
+                    <div class="flex items-start gap-5">
+                        <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
+                            <i data-lucide="sparkles" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-studio-ink text-xl mb-1">GenAI Engineer &bull; Uptime AI</h3>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
+                                <p class="text-sm font-mono text-studio-ink font-bold tracking-wide">Present</p>
+                                <span class="flex items-center gap-1.5 text-[11px] font-mono font-bold text-studio-ink px-2.5 py-0.5 rounded-full bg-vine-200 border-[1.5px] border-studio-ink"><span class="w-1.5 h-1.5 rounded-full bg-vine-600"></span>Current role</span>
+                            </div>
+                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc list-inside leading-relaxed">
+                                <li>Building generative AI applications as a GenAI Engineer at Uptime AI.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 1. MakeMyBrain -->
                 <div class="hard-card p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-banana-300 reveal-child">
                     <div class="flex items-start gap-5">
@@ -1446,7 +1489,7 @@
                     <div class="relative">
                         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-banana-50/90">
                             <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-[#3DDC84] animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-[#3DDC84]"></span></span>
-                            Open to full-time roles &amp; collaborations
+                            Open to new opportunities &amp; collaborations
                         </span>
                         <p class="mt-7 text-xs font-semibold uppercase tracking-[0.14em] text-banana-400">Get in Touch</p>
                         <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold tracking-tight leading-[1.1]">Let's build something <span class="text-banana-400">together.</span></h2>

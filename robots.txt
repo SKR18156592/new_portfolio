@@ -1,0 +1,6 @@
+# Search engines may index the whole site; the chat API is not a page.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://sumankumarraj-portfolio.vercel.app/sitemap.xml

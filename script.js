@@ -218,27 +218,25 @@ document.querySelectorAll('.project-card-item .project-visual').forEach(visual =
 });
 
 // ==========================================
-// PROJECT POINTS (PHONES)
+// PROJECT POINTS
 // ==========================================
-// On phones each project shows only its first point (CSS hides the rest) until this
-// button is tapped, which keeps the project cards from filling several screens.
+// Each project card shows a one-line summary; its detailed points stay hidden (CSS) until
+// the "Read more" link at the end of that summary opens them.
 document.querySelectorAll('.project-points').forEach(list => {
-    const extra = list.children.length - 1;
-    if (extra < 1) return;
-
     const card = list.closest('.project-card-item');
-    const label = `Show ${extra} more point${extra > 1 ? 's' : ''}`;
+    const summary = list.previousElementSibling?.classList.contains('project-tagline') ? list.previousElementSibling : null;
     const toggle = document.createElement('button');
     toggle.type = 'button';
-    toggle.className = 'sm:hidden mb-6 inline-flex items-center gap-1.5 text-xs font-mono font-bold text-studio-ink underline underline-offset-4';
+    toggle.className = 'inline-flex items-center gap-1 ml-1.5 align-baseline text-sm font-semibold text-studio-ripe underline underline-offset-4 decoration-2 hover:text-studio-ink transition-colors';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.innerHTML = `<span>${label}</span><i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>`;
-    list.after(toggle);
+    toggle.innerHTML = '<span>Read more</span><i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>';
+    if (summary) summary.append(toggle);
+    else list.before(toggle);
 
     toggle.addEventListener('click', () => {
         const open = card.classList.toggle('points-open');
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.querySelector('span').textContent = open ? 'Show less' : label;
+        toggle.querySelector('span').textContent = open ? 'Show less' : 'Read more';
         toggle.querySelector('svg')?.classList.toggle('rotate-180', open);
     });
 });
