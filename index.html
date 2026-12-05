@@ -427,9 +427,6 @@
     <link rel="stylesheet" href="styles.css" />
 
     <!-- Vercel Web Analytics (enable under Project → Analytics in the Vercel dashboard) -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- GoatCounter: privacy-friendly visit and click counts (no cookies). Dashboard: https://sumanraj.goatcounter.com -->
     <script data-goatcounter="https://sumanraj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -538,7 +535,7 @@
                         <span>Explore Projects</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
-                    <button onclick="openResumeModal()" class="btn-secondary flex items-center gap-2.5 text-base cursor-pointer">
+                    <button data-action="open-resume" class="btn-secondary flex items-center gap-2.5 text-base cursor-pointer">
                         <i data-lucide="eye" class="w-4 h-4 text-studio-ink"></i>
                         <span>View Resume</span>
                     </button>
@@ -720,7 +717,7 @@
 
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                             <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Live on this site &bull; LLM App</span>
-                            <button type="button" data-track="project-try-ai-twin" onclick="openAiTwin()" aria-label="Try the AI twin: opens the chat" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
+                            <button type="button" data-track="project-try-ai-twin" data-action="open-ai-twin" aria-label="Try the AI twin: opens the chat" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
                                 <i data-lucide="message-circle" class="w-4 h-4 text-vine-600"></i>
                                 <span>Try it live</span>
                             </button>
@@ -1170,7 +1167,7 @@
                             <div class="inline-flex items-center justify-between gap-4 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 font-mono text-sm border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                                 <span class="text-banana-400 font-bold">$</span>
                                 <span id="pip-command">pip install codebeat</span>
-                                <button onclick="copyToClipboard('pip install codebeat', 'Command copied to clipboard!')" class="text-banana-400 hover:text-white p-1.5 rounded-lg hover:bg-white/15 transition-colors" title="Copy Command" aria-label="Copy pip install command to clipboard">
+                                <button data-copy="pip install codebeat" data-copy-message="Command copied to clipboard!" class="text-banana-400 hover:text-white p-1.5 rounded-lg hover:bg-white/15 transition-colors" title="Copy Command" aria-label="Copy pip install command to clipboard">
                                     <i data-lucide="copy" class="w-4 h-4"></i>
                                 </button>
                             </div>
@@ -1659,7 +1656,7 @@
                                 <span class="w-10 h-10 rounded-xl bg-white/10 text-banana-400 flex items-center justify-center shrink-0 group-hover:bg-banana-400 group-hover:text-studio-ink transition-colors"><i data-lucide="mail" class="w-[18px] h-[18px]"></i></span>
                                 <span class="min-w-0"><span class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-banana-50/50">Email</span><span class="block text-sm sm:text-[15px] font-semibold text-banana-50 truncate group-hover:text-banana-400 transition-colors">sumanraj4176@gmail.com</span></span>
                             </a>
-                            <button type="button" onclick="copyToClipboard('sumanraj4176@gmail.com', 'Email copied to clipboard!')" class="w-9 h-9 rounded-lg text-banana-50/60 hover:text-banana-50 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana-400 transition-colors flex items-center justify-center" title="Copy email" aria-label="Copy email address to clipboard"><i data-lucide="copy" class="w-4 h-4"></i></button>
+                            <button type="button" data-copy="sumanraj4176@gmail.com" data-copy-message="Email copied to clipboard!" class="w-9 h-9 rounded-lg text-banana-50/60 hover:text-banana-50 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana-400 transition-colors flex items-center justify-center" title="Copy email" aria-label="Copy email address to clipboard"><i data-lucide="copy" class="w-4 h-4"></i></button>
                         </li>
                         <li class="flex items-center gap-2 py-3.5">
                             <a href="tel:+919798196180" class="group flex items-center gap-3.5 min-w-0 flex-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana-400" aria-label="Call +91 97981 96180">
@@ -1668,7 +1665,7 @@
                             </a>
                             <a href="https://wa.me/919798196180" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg text-banana-50/60 hover:text-banana-50 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana-400 transition-colors flex items-center justify-center hover:!text-[#3DDC84]" title="Chat on WhatsApp" aria-label="Chat on WhatsApp with +91 97981 96180"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
                             <!-- Phones hide copy: tapping the number already dials. -->
-                            <button type="button" data-track="contact-phone-copy" onclick="copyToClipboard('+919798196180', 'Phone number copied to clipboard!')" class="hidden sm:flex w-9 h-9 rounded-lg text-banana-50/60 hover:text-banana-50 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana-400 transition-colors flex items-center justify-center" title="Copy phone number" aria-label="Copy phone number to clipboard"><i data-lucide="copy" class="w-4 h-4"></i></button>
+                            <button type="button" data-track="contact-phone-copy" data-copy="+919798196180" data-copy-message="Phone number copied to clipboard!" class="hidden sm:flex w-9 h-9 rounded-lg text-banana-50/60 hover:text-banana-50 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana-400 transition-colors flex items-center justify-center" title="Copy phone number" aria-label="Copy phone number to clipboard"><i data-lucide="copy" class="w-4 h-4"></i></button>
                         </li>
                         <li class="flex items-center gap-2 py-3.5">
                             <a href="https://www.linkedin.com/in/sumanraj11" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3.5 min-w-0 flex-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-banana-400" aria-label="Visit Suman Kumar Raj LinkedIn profile">
@@ -1785,7 +1782,7 @@
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
                         <span>Download PDF</span>
                     </a>
-                    <button id="resume-modal-close" onclick="closeResumeModal()" aria-label="Close Resume Preview" class="p-2 rounded-lg bg-studio-ripe text-white border-[1.5px] border-studio-ink hover:bg-red-600 transition-colors shadow-[2px_2px_0_#191A17]">
+                    <button id="resume-modal-close" data-action="close-resume" aria-label="Close Resume Preview" class="p-2 rounded-lg bg-studio-ripe text-white border-[1.5px] border-studio-ink hover:bg-red-600 transition-colors shadow-[2px_2px_0_#191A17]">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -1858,7 +1855,7 @@
                 <div id="chat-suggestions" class="mt-6">
                     <p class="px-1 mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-studio-ink/50">Suggested questions</p>
                     <div class="rounded-xl bg-white border border-studio-ink/15 divide-y divide-studio-ink/10 overflow-hidden">
-                    <button type="button" onclick="sendPresetQuery('Tell me about Suman\'s education and background')" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-banana-50 focus-visible:bg-banana-50 focus-visible:outline-none transition-colors group">
+                    <button type="button" data-preset="Tell me about Suman&#x27;s education and background" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-banana-50 focus-visible:bg-banana-50 focus-visible:outline-none transition-colors group">
                         <span class="w-9 h-9 rounded-lg bg-banana-300 flex items-center justify-center shrink-0"><i data-lucide="graduation-cap" class="w-[18px] h-[18px] text-studio-ink"></i></span>
                         <span class="flex-1 min-w-0">
                             <span class="block text-sm font-semibold text-studio-ink">Education &amp; background</span>
@@ -1866,7 +1863,7 @@
                         </span>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-studio-ink/30 group-hover:text-studio-ink group-hover:translate-x-0.5 transition-all shrink-0"></i>
                     </button>
-                    <button type="button" onclick="sendPresetQuery('What are his top projects?')" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-banana-50 focus-visible:bg-banana-50 focus-visible:outline-none transition-colors group">
+                    <button type="button" data-preset="What are his top projects?" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-banana-50 focus-visible:bg-banana-50 focus-visible:outline-none transition-colors group">
                         <span class="w-9 h-9 rounded-lg bg-vine-100 flex items-center justify-center shrink-0"><i data-lucide="layers" class="w-[18px] h-[18px] text-vine-600"></i></span>
                         <span class="flex-1 min-w-0">
                             <span class="block text-sm font-semibold text-studio-ink">Featured projects</span>
@@ -1874,7 +1871,7 @@
                         </span>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-studio-ink/30 group-hover:text-studio-ink group-hover:translate-x-0.5 transition-all shrink-0"></i>
                     </button>
-                    <button type="button" onclick="sendPresetQuery('What is his work experience?')" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-banana-50 focus-visible:bg-banana-50 focus-visible:outline-none transition-colors group">
+                    <button type="button" data-preset="What is his work experience?" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-banana-50 focus-visible:bg-banana-50 focus-visible:outline-none transition-colors group">
                         <span class="w-9 h-9 rounded-lg bg-studio-peach flex items-center justify-center shrink-0"><i data-lucide="briefcase" class="w-[18px] h-[18px] text-studio-ripe"></i></span>
                         <span class="flex-1 min-w-0">
                             <span class="block text-sm font-semibold text-studio-ink">Work experience</span>
@@ -1882,7 +1879,7 @@
                         </span>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-studio-ink/30 group-hover:text-studio-ink group-hover:translate-x-0.5 transition-all shrink-0"></i>
                     </button>
-                    <button type="button" onclick="sendPresetQuery('How can I contact Suman?')" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-banana-50 focus-visible:bg-banana-50 focus-visible:outline-none transition-colors group">
+                    <button type="button" data-preset="How can I contact Suman?" class="w-full flex items-center gap-3 px-3.5 py-3 text-left hover:bg-banana-50 focus-visible:bg-banana-50 focus-visible:outline-none transition-colors group">
                         <span class="w-9 h-9 rounded-lg bg-studio-apricot flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-[18px] h-[18px] text-studio-ink"></i></span>
                         <span class="flex-1 min-w-0">
                             <span class="block text-sm font-semibold text-studio-ink">Get in touch</span>
@@ -1898,11 +1895,11 @@
         <!-- Quick prompts: shown once the conversation has started, replacing the suggestion list. -->
         <div id="chat-chips-bar" class="hidden bg-banana-50 shrink-0">
             <div id="chat-chips" class="px-4 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
-                <button type="button" onclick="sendPresetQuery('What are his top projects?')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">Projects</button>
-                <button type="button" onclick="sendPresetQuery('What is his work experience?')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">Experience</button>
-                <button type="button" onclick="sendPresetQuery('What are his strongest technical skills?')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">Skills</button>
-                <button type="button" onclick="sendPresetQuery('Tell me about IronTrack')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">IronTrack</button>
-                <button type="button" onclick="sendPresetQuery('How can I contact Suman?')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">Contact</button>
+                <button type="button" data-preset="What are his top projects?" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">Projects</button>
+                <button type="button" data-preset="What is his work experience?" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">Experience</button>
+                <button type="button" data-preset="What are his strongest technical skills?" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">Skills</button>
+                <button type="button" data-preset="Tell me about IronTrack" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">IronTrack</button>
+                <button type="button" data-preset="How can I contact Suman?" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-studio-ink/20 text-xs font-medium text-studio-ink/80 hover:border-studio-ink hover:text-studio-ink transition-colors">Contact</button>
             </div>
         </div>
 

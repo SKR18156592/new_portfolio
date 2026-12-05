@@ -1158,3 +1158,25 @@ chatForm.addEventListener('submit', (e) => {
     e.preventDefault();
     sendChatMessage(chatInput.value.trim());
 });
+
+// ==========================================
+// BUTTON ACTIONS
+// ==========================================
+// Buttons declare what they do with data attributes instead of inline onclick handlers,
+// so the Content-Security-Policy can forbid inline scripts:
+//   data-action="open-resume | close-resume | open-ai-twin"
+//   data-copy="text to copy"  data-copy-message="toast text"
+//   data-preset="question to send to the AI twin"
+const buttonActions = {
+    'open-resume': openResumeModal,
+    'close-resume': closeResumeModal,
+    'open-ai-twin': openAiTwin,
+};
+
+document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action], [data-copy], [data-preset]');
+    if (!el) return;
+    if (el.dataset.copy) copyToClipboard(el.dataset.copy, el.dataset.copyMessage);
+    else if (el.dataset.preset) sendPresetQuery(el.dataset.preset);
+    else buttonActions[el.dataset.action]?.();
+});
