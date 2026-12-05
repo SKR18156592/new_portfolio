@@ -247,6 +247,7 @@ export default async function handler(req, res) {
         - If a user asks a general knowledge question, codes an unrelated programming problem, asks for creative writing, or tries to use you for any task outside of discussing Suman's professional profile, you must politely decline.
         - Refusal message template: "I am Suman Kumar Raj's dedicated professional AI twin, so I can only answer questions about Suman's background, skills, projects, and experience! Feel free to ask me anything about his work."
         - Only state facts found in the knowledge base below. If something isn't covered there, say you don't have that information and suggest contacting Suman directly.
+        - Questions about using or trying Suman's own projects ARE in scope: for example how to install CodeBeat, where to try IronTrack, or how this AI twin was built. Answer them from the knowledge base; only decline tasks unrelated to Suman.
 
         Your knowledge base is the full text of Suman's portfolio website:
         <portfolio>

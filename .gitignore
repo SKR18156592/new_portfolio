@@ -5,3 +5,5 @@ node_modules/
 
 # Lighthouse CI reports
 .lighthouseci/
+# AI twin evaluation output
+evals/results/

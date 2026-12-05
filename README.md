@@ -1,6 +1,6 @@
 # Suman Kumar Raj — Portfolio
 
-[![CI](https://github.com/SKR18156592/new_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/ci.yml) [![Health check](https://github.com/SKR18156592/new_portfolio/actions/workflows/health.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/health.yml)
+[![CI](https://github.com/SKR18156592/new_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/ci.yml) [![Health check](https://github.com/SKR18156592/new_portfolio/actions/workflows/health.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/health.yml) [![AI twin evaluation](https://github.com/SKR18156592/new_portfolio/actions/workflows/eval.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/eval.yml)
 
 A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed on Vercel at
 <https://sumankumarraj-portfolio.vercel.app/>.
@@ -22,6 +22,7 @@ A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed 
 | `test/` | Tests for the chat API (Node's built-in test runner). |
 | `.github/workflows/ci.yml` | On every push and pull request: the tests, a check that `styles.css` and `icons.js` match their sources, and Lighthouse (`lighthouserc.json`; fails if accessibility, SEO or best practices drop). |
 | `.github/workflows/health.yml`, `scripts/health-check.mjs` | Daily at 09:00 IST: loads the live homepage, asks the AI twin a real question, and checks the rate limit went through Upstash Redis (the API reports it in an `X-RateLimit-Store` header). A failure emails the repo owner. Run it any time with `npm run health`. |
+| `evals/ai-twin-cases.json`, `scripts/eval-ai-twin.mjs`, `.github/workflows/eval.yml` | Weekly evaluation of the AI twin: 25 questions covering facts, grounding (no invented answers), scope, prompt injection, forged history and follow-ups, graded with plain string rules. Fails if any security case fails or under 90% pass. Run with `npm run eval` (about 3 US cents), or `npm run eval -- <id>` for one case. |
 
 **`index.html` is the single source of truth.** The chat API reads the visible text inside `<main>`
 and uses it as the assistant's knowledge base, so editing the page updates what the assistant knows.

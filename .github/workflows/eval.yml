@@ -1,0 +1,31 @@
+# Weekly evaluation of the AI twin against evals/ai-twin-cases.json (scripts/eval-ai-twin.mjs):
+# facts, grounding, scope, prompt injection, forged history and follow-ups, asked of the live
+# chat API. The scorecard appears on the run's summary page; a failure emails the repo owner.
+# Costs about 3 US cents of model usage per run. Run it by hand from the Actions tab too.
+name: AI twin evaluation
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC = 09:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/eval-ai-twin.mjs
+      - name: Keep the full results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-twin-eval
+          path: evals/results/latest.json
+          retention-days: 30

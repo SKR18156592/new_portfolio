@@ -9,7 +9,8 @@
     "watch:css": "tailwindcss -i ./src/tailwind.css -o ./styles.css --watch",
     "hooks:install": "git config core.hooksPath .githooks",
     "build:icons": "node scripts/build-icons.mjs",
-    "health": "node scripts/health-check.mjs"
+    "health": "node scripts/health-check.mjs",
+    "eval": "node scripts/eval-ai-twin.mjs"
   },
   "keywords": [],
   "author": "",
