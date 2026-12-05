@@ -11,7 +11,8 @@ A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed 
 | `script.js` | All client-side JavaScript, loaded as a classic script so the page's `onclick` handlers can call its functions. |
 | `api/chat.js` | Vercel serverless function behind the chat widget. Calls `openai/gpt-4o-mini` through OpenRouter. |
 | `styles.css` | Tailwind output built from `src/tailwind.css` and `tailwind.config.js`. **Committed**, so Vercel serves it as-is. |
-| `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html`, `script.js` or the Tailwind config is committed. |
+| `icons.js` | The [Lucide](https://lucide.dev) icons the page uses (about 4 KB gzipped instead of the full ~104 KB library), built by `scripts/build-icons.mjs` from every `data-lucide="..."` in `index.html` and `script.js`. **Committed**, like `styles.css`. |
+| `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html`, `script.js` or the Tailwind config is committed, and `icons.js` whenever `index.html` or `script.js` is. A commit fails if an icon name isn't in Lucide. |
 | `test/` | Tests for the chat API (Node's built-in test runner). |
 
 **`index.html` is the single source of truth.** The chat API reads the visible text inside `<main>`
@@ -50,7 +51,8 @@ in `script.js`.
 
 ```sh
 npm install
-npm run hooks:install   # once per clone: enables the pre-commit CSS rebuild
+npm run hooks:install   # once per clone: enables the pre-commit CSS and icon rebuilds
+npm run build:icons     # after adding a new data-lucide icon, if you want to preview it before committing
 npm run watch:css       # rebuild styles.css while editing index.html or script.js
 npm test
 ```

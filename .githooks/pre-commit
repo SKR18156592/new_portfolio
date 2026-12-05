@@ -2,7 +2,7 @@
 # Rebuilds styles.css whenever a commit touches anything Tailwind reads,
 # so the committed CSS always matches the classes in index.html.
 
-if ! git diff --cached --name-only | grep -qE '^(index\.html|script\.js|tailwind\.config\.js|src/tailwind\.css)$'; then
+if ! git diff --cached --name-only | grep -qE '^(index\.html|script\.js|tailwind\.config\.js|src/tailwind\.css|scripts/build-icons\.mjs)$'; then
     exit 0
 fi
 
@@ -21,3 +21,13 @@ if ! npm run --silent build:css >/dev/null 2>&1; then
 fi
 
 git add styles.css
+
+# icons.js holds only the Lucide icons the page uses, so rebuild it when they might change.
+if git diff --cached --name-only | grep -qE '^(index\.html|script\.js|scripts/build-icons\.mjs)$'; then
+    echo "pre-commit: rebuilding icons.js"
+    if ! npm run --silent build:icons; then
+        echo "pre-commit: 'npm run build:icons' failed (see above)." >&2
+        exit 1
+    fi
+    git add icons.js
+fi
