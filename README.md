@@ -14,6 +14,9 @@ A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed 
 | `icons.js` | The [Lucide](https://lucide.dev) icons the page uses (about 4 KB gzipped instead of the full ~104 KB library), built by `scripts/build-icons.mjs` from every `data-lucide="..."` in `index.html` and `script.js`. **Committed**, like `styles.css`. |
 | `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html`, `script.js` or the Tailwind config is committed, and `icons.js` whenever `index.html` or `script.js` is. A commit fails if an icon name isn't in Lucide. |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to index. Update `<lastmod>` in the sitemap after a big content change. |
+| `404.html` | Page Vercel shows for any missing path. Self-contained (own styles, absolute URLs). |
+| `favicon.ico`, `apple-touch-icon.png`, `images/icons/` | The yellow "SK" badge as tab, search-result and home-screen icons. |
+| `vercel.json` | Bundles `index.html` into the chat function, and sets security headers. **The Content-Security-Policy lists every outside service the page uses** (Google Fonts, GoatCounter, the GitHub API, Web3Forms): add a new one there or the browser will block it. |
 | `test/` | Tests for the chat API (Node's built-in test runner). |
 
 **`index.html` is the single source of truth.** The chat API reads the visible text inside `<main>`

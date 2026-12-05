@@ -12,6 +12,12 @@
     <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og-card.jpg" />
     <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/" />
     <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/" />
+    <!-- Icons: the yellow "SK" badge from the header. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FFFBF0" />
     <meta property="og:type" content="profile" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -289,6 +295,8 @@
     <script data-goatcounter="https://sumanraj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="selection:bg-banana-400 selection:text-studio-ink text-[15px] relative overflow-x-hidden">
+    <!-- Hidden until focused: lets keyboard and screen-reader users jump past the navigation. -->
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-banana-400 focus:text-studio-ink focus:font-display focus:font-extrabold focus:border-[2px] focus:border-studio-ink focus:shadow-[3px_3px_0_#191A17] focus:outline-none">Skip to content</a>
 
     <!-- Top Scroll Progress Bar -->
     <div id="scroll-progress" class="fixed top-0 left-0 h-1.5 bg-gradient-to-r from-studio-ripe via-banana-400 to-vine-600 z-[70] w-0 transition-all duration-75"></div>
@@ -351,7 +359,7 @@
         </div>
     </header>
 
-    <main class="max-w-[90%] mx-auto px-3 sm:px-5">
+    <main id="main" tabindex="-1" class="max-w-[90%] mx-auto px-3 sm:px-5 focus:outline-none">
         <!-- Hero Section -->
         <section class="pt-10 pb-14 sm:pt-24 sm:pb-16 md:pt-36 md:pb-20 lg:pt-12 lg:pb-16 reveal-on-scroll">
             <div class="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
