@@ -177,7 +177,7 @@ document.querySelectorAll('.project-card-item .project-visual').forEach(visual =
 // PROJECT POINTS (PHONES)
 // ==========================================
 // On phones each project shows only its first point (CSS hides the rest) until this
-// button is tapped, which keeps the six cards from filling several screens.
+// button is tapped, which keeps the project cards from filling several screens.
 document.querySelectorAll('.project-points').forEach(list => {
     const extra = list.children.length - 1;
     if (extra < 1) return;
@@ -844,6 +844,11 @@ chatToggle.addEventListener('pointercancel', endToggleDrag);
 window.addEventListener('resize', () => { if (togglePos) applyTogglePosition(); });
 phoneQuery.addEventListener('change', positionChatPanel);
 if (togglePos) applyTogglePosition();
+
+// "Try it live" on the AI Twin project card.
+function openAiTwin() {
+    if (!isChatOpen) toggleChat();
+}
 
 chatToggle.addEventListener('click', () => {
     if (performance.now() < suppressToggleClickUntil) return;
