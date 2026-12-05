@@ -15,19 +15,25 @@ const RATE_LIMIT_MAX_REQUESTS = 10;
 // set by Vercel's Upstash integration. Without them, falls back to in-memory.
 const redisUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+// The check runs before every reply, so it must fail fast: the Redis client's default of
+// five retries with exponential backoff adds about 4.5 s when Redis is unreachable.
+const RATE_LIMIT_TIMEOUT_MS = 1000;
 const sharedLimiter = redisUrl && redisToken
     ? new Ratelimit({
-        redis: new Redis({ url: redisUrl, token: redisToken }),
+        redis: new Redis({ url: redisUrl, token: redisToken, retry: { retries: 1, backoff: () => 50 } }),
         limiter: Ratelimit.slidingWindow(RATE_LIMIT_MAX_REQUESTS, `${RATE_LIMIT_WINDOW_MS / 1000} s`),
         prefix: "portfolio-chat",
+        timeout: RATE_LIMIT_TIMEOUT_MS,
     })
     : null;
 
 async function isRateLimited(ip) {
     if (sharedLimiter) {
         try {
-            const { success } = await sharedLimiter.limit(ip);
-            return !success;
+            const { success, reason } = await sharedLimiter.limit(ip);
+            // On timeout the library allows the request; use the local limiter instead.
+            if (reason !== "timeout") return !success;
+            console.error(`Upstash rate limit timed out after ${RATE_LIMIT_TIMEOUT_MS} ms, falling back to in-memory.`);
         } catch (err) {
             // Don't take the chat down if Redis is unreachable; use the local limiter instead.
             console.error("Upstash rate limit error, falling back to in-memory:", err);
