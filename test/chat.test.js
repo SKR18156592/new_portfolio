@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { extractProfileText, sanitizeHistory, signTurn, isAllowedOrigin } from "../api/chat.js";
+import { extractProfileText, sanitizeHistory, signTurn, isAllowedOrigin, writeReplyStream } from "../api/chat.js";
 
 const SECRET = "test-secret";
 
@@ -85,4 +85,61 @@ test("isAllowedOrigin accepts same host and ALLOWED_ORIGINS only", () => {
     } finally {
         delete process.env.ALLOWED_ORIGINS;
     }
+});
+
+// Minimal stand-ins for the model's chunk stream and the HTTP response.
+async function* fakeChunks(pieces, { failAfter = Infinity } = {}) {
+    let i = 0;
+    for (const piece of pieces) {
+        if (i++ >= failAfter) throw new Error("upstream failed");
+        yield { choices: [{ delta: { content: piece } }] };
+    }
+}
+
+function fakeResponse() {
+    const res = { body: "", ended: false };
+    res.write = (text) => { res.body += text; };
+    res.end = () => { res.ended = true; };
+    res.lines = () => res.body.trim().split("\n").map((line) => JSON.parse(line));
+    return res;
+}
+
+test("writeReplyStream sends each piece, then a signature over the whole reply", async () => {
+    const res = fakeResponse();
+    const reply = await writeReplyStream(fakeChunks(["Suman ", "studied at ", "IIT Kharagpur."]), res, "Where?", { secret: SECRET });
+
+    assert.equal(reply, "Suman studied at IIT Kharagpur.");
+    const lines = res.lines();
+    assert.deepEqual(lines.slice(0, 3).map((l) => l.delta), ["Suman ", "studied at ", "IIT Kharagpur."]);
+    assert.deepEqual(lines[3], { done: true, sig: signTurn("Where?", reply, SECRET) });
+    assert.equal(res.ended, true);
+    // The signed reply is accepted as history on the next turn.
+    assert.equal(sanitizeHistory([{ role: "user", content: "Where?" }, { role: "assistant", content: reply, sig: lines[3].sig }], SECRET).length, 2);
+});
+
+test("writeReplyStream reports an empty reply and a failure part way as errors, without a signature", async () => {
+    const empty = fakeResponse();
+    await writeReplyStream(fakeChunks([]), empty, "Q", { secret: SECRET });
+    assert.deepEqual(empty.lines(), [{ error: "Sorry, I couldn't generate a response." }]);
+
+    const originalError = console.error;
+    console.error = () => {};
+    try {
+        const broken = fakeResponse();
+        await writeReplyStream(fakeChunks(["Half ", "a reply"], { failAfter: 1 }), broken, "Q", { secret: SECRET });
+        const lines = broken.lines();
+        assert.deepEqual(lines[0], { delta: "Half " });
+        assert.ok(lines.at(-1).error);
+        assert.ok(lines.every((l) => !l.sig));
+        assert.equal(broken.ended, true);
+    } finally {
+        console.error = originalError;
+    }
+});
+
+test("writeReplyStream stays quiet when the visitor has left", async () => {
+    const res = fakeResponse();
+    await writeReplyStream(fakeChunks(["Hi"], { failAfter: 0 }), res, "Q", { secret: SECRET, isAborted: () => true });
+    assert.equal(res.body, "");
+    assert.equal(res.ended, true);
 });

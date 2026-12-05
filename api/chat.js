@@ -151,6 +151,35 @@ export function sanitizeHistory(history, secret = historySecret()) {
     return turns.slice(-MAX_HISTORY_MESSAGES);
 }
 
+// Streams a reply as newline-delimited JSON so the chat can show it as it's written:
+//   {"delta":"text"}  for each piece, then
+//   {"done":true,"sig":"..."}  with the signature over the whole reply, or
+//   {"error":"message"}  if the model fails part way (the client discards the partial reply).
+// `chunks` is the model's stream (an async iterable of chat completion chunks).
+const NO_REPLY = "Sorry, I couldn't generate a response.";
+const STREAM_FAILED = "The reply was cut off. Please try again.";
+
+export async function writeReplyStream(chunks, res, message, { secret = historySecret(), isAborted = () => false } = {}) {
+    let reply = "";
+    try {
+        for await (const chunk of chunks) {
+            const delta = chunk.choices?.[0]?.delta?.content;
+            if (!delta) continue;
+            reply += delta;
+            res.write(JSON.stringify({ delta }) + "\n");
+        }
+        res.write(JSON.stringify(reply ? { done: true, sig: signTurn(message, reply, secret) } : { error: NO_REPLY }) + "\n");
+    } catch (err) {
+        // A visitor closing the chat aborts the request; nothing is listening then.
+        if (isAborted()) return reply;
+        console.error("OpenRouter stream error:", err);
+        res.write(JSON.stringify({ error: STREAM_FAILED }) + "\n");
+    } finally {
+        res.end();
+    }
+    return reply;
+}
+
 export default async function handler(req, res) {
     const origin = req.headers.origin;
     const allowed = isAllowedOrigin(origin, req.headers.host);
@@ -217,7 +246,7 @@ ${getProfileText()}
         - Keep answers short, precise, and punchy (under 3-4 short sentences or quick bullet points unless asked for deep detail).
         - Use bold text for key metrics or titles. Maintain a professional tone speaking as Suman's AI assistant.`;
 
-        const completion = await openai.chat.completions.create({
+        const params = {
             model: "openai/gpt-4o-mini",
             messages: [
                 { role: "system", content: systemInstruction },
@@ -226,13 +255,33 @@ ${getProfileText()}
             ],
             temperature: 0.3, // Lowered temperature to minimize hallucinations & system drift
             max_tokens: 300,   // Prevents excessively long paragraphs
-        });
+        };
 
+        // The chat widget asks for a stream so replies appear as they're written; other
+        // callers still get the whole reply as one JSON response.
+        if (body.stream === true) {
+            // Stop generating (and paying for) a reply nobody is waiting for.
+            const controller = new AbortController();
+            res.on("close", () => {
+                if (!res.writableFinished) controller.abort();
+            });
+            const chunks = await openai.chat.completions.create({ ...params, stream: true }, { signal: controller.signal });
+            res.writeHead(200, {
+                "Content-Type": "application/x-ndjson; charset=utf-8",
+                "Cache-Control": "no-cache, no-transform",
+                "X-Accel-Buffering": "no",
+            });
+            await writeReplyStream(chunks, res, message, { isAborted: () => controller.signal.aborted });
+            return;
+        }
+
+        const completion = await openai.chat.completions.create(params);
         const reply = completion.choices[0]?.message?.content;
-        if (!reply) return res.status(502).json({ reply: "Sorry, I couldn't generate a response." });
+        if (!reply) return res.status(502).json({ reply: NO_REPLY });
         return res.status(200).json({ reply, sig: signTurn(message, reply) });
     } catch (err) {
         console.error("OpenRouter API Error:", err);
+        if (res.headersSent) return res.end();
         return res.status(502).json({ reply: `An error occurred while connecting to the assistant. Please try again later.` });
     }
 }

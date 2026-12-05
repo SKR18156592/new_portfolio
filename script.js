@@ -954,7 +954,35 @@ function formatTime(date = new Date()) {
 }
 
 // AI replies get a name/time line and a copy button; failed requests get a retry button instead.
-function appendMessage(sender, text, { error = false, retryText = null } = {}) {
+// Fills an AI message: a reply (with Copy), an error (with Try again when it can be
+// retried), or a reply still streaming in (pending: no actions yet, marked busy so screen
+// readers announce it once it's complete). Called again on the same element to finish it.
+function renderAiMessage(msgDiv, text, { error = false, retryText = null, pending = false } = {}) {
+    const bubbleTone = error
+        ? 'bg-studio-peach border-studio-ripe/40'
+        : 'bg-white border-studio-ink/15';
+    const action = pending ? ''
+        : error && retryText
+            ? `<button type="button" class="chat-retry inline-flex items-center gap-1 font-semibold text-studio-ripe hover:text-studio-ink transition-colors"><i data-lucide="rotate-cw" class="w-3 h-3"></i>Try again</button>`
+            : error ? '' : `<button type="button" class="chat-copy inline-flex items-center gap-1 hover:text-studio-ink transition-colors" aria-label="Copy reply"><i data-lucide="copy" class="w-3 h-3"></i>Copy</button>`;
+    msgDiv.innerHTML = `
+        ${AI_AVATAR}
+        <div class="min-w-0 max-w-[85%]">
+            <div class="mb-1 text-[11px] font-semibold text-studio-ink/55">Suman's AI Twin <span class="font-normal text-studio-ink/40">&middot; ${formatTime()}</span></div>
+            <div class="chat-bubble px-3.5 py-2.5 rounded-2xl rounded-tl-md border ${bubbleTone} text-studio-ink leading-relaxed break-words shadow-[0_1px_2px_rgba(25,26,23,0.06)]"${pending ? ' aria-busy="true"' : ''}>${formatMarkdown(text)}</div>
+            ${action ? `<div class="mt-1.5 ml-1 flex gap-3 text-[11px] text-studio-ink/45">${action}</div>` : ''}
+        </div>`;
+    msgDiv.querySelector('.chat-copy')?.addEventListener('click', () => {
+        navigator.clipboard?.writeText(text).then(() => showToast('Reply copied'), () => {});
+    });
+    msgDiv.querySelector('.chat-retry')?.addEventListener('click', () => {
+        if (isSending) return;
+        msgDiv.remove();
+        sendChatMessage(retryText, { retry: true });
+    });
+}
+
+function appendMessage(sender, text, options = {}) {
     const isUser = sender === 'user';
     const msgDiv = document.createElement('div');
     msgDiv.className = `chat-msg-in flex ${isUser ? 'flex-col items-end' : 'items-start gap-2.5'}`;
@@ -964,31 +992,12 @@ function appendMessage(sender, text, { error = false, retryText = null } = {}) {
             <div class="px-3.5 py-2.5 rounded-2xl rounded-br-md bg-studio-ink text-banana-50 max-w-[85%] leading-relaxed whitespace-pre-wrap break-words">${escapeHTML(text)}</div>
             <span class="mt-1 mr-1 text-[11px] text-studio-ink/40">${formatTime()}</span>`;
     } else {
-        const bubbleTone = error
-            ? 'bg-studio-peach border-studio-ripe/40'
-            : 'bg-white border-studio-ink/15';
-        const action = error && retryText
-            ? `<button type="button" class="chat-retry inline-flex items-center gap-1 font-semibold text-studio-ripe hover:text-studio-ink transition-colors"><i data-lucide="rotate-cw" class="w-3 h-3"></i>Try again</button>`
-            : error ? '' : `<button type="button" class="chat-copy inline-flex items-center gap-1 hover:text-studio-ink transition-colors" aria-label="Copy reply"><i data-lucide="copy" class="w-3 h-3"></i>Copy</button>`;
-        msgDiv.innerHTML = `
-            ${AI_AVATAR}
-            <div class="min-w-0 max-w-[85%]">
-                <div class="mb-1 text-[11px] font-semibold text-studio-ink/55">Suman's AI Twin <span class="font-normal text-studio-ink/40">&middot; ${formatTime()}</span></div>
-                <div class="px-3.5 py-2.5 rounded-2xl rounded-tl-md border ${bubbleTone} text-studio-ink leading-relaxed break-words shadow-[0_1px_2px_rgba(25,26,23,0.06)]">${formatMarkdown(text)}</div>
-                ${action ? `<div class="mt-1.5 ml-1 flex gap-3 text-[11px] text-studio-ink/45">${action}</div>` : ''}
-            </div>`;
-        msgDiv.querySelector('.chat-copy')?.addEventListener('click', () => {
-            navigator.clipboard?.writeText(text).then(() => showToast('Reply copied'), () => {});
-        });
-        msgDiv.querySelector('.chat-retry')?.addEventListener('click', () => {
-            if (isSending) return;
-            msgDiv.remove();
-            sendChatMessage(retryText, { retry: true });
-        });
+        renderAiMessage(msgDiv, text, options);
     }
     chatMessages.appendChild(msgDiv);
     if (!isUser) lucide.createIcons({ root: msgDiv });
     chatMessages.scrollTop = chatMessages.scrollHeight;
+    return msgDiv;
 }
 
 function showTypingIndicator() {
@@ -1055,27 +1064,95 @@ async function sendChatMessage(text, { retry = false } = {}) {
     chatInput.value = '';
     setChatBusy(true);
 
+    const stream = { msgDiv: null };
     try {
         const res = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: text, history: chatHistory.slice(-MAX_HISTORY_MESSAGES) })
+            body: JSON.stringify({ message: text, history: chatHistory.slice(-MAX_HISTORY_MESSAGES), stream: true })
         });
 
-        const data = await res.json().catch(() => ({}));
+        // Errors caught before the model runs (rate limit, bad input, not configured)
+        // come back as plain JSON, as do replies from a server that doesn't stream.
+        const streaming = res.ok && res.body && (res.headers.get('content-type') || '').includes('ndjson');
+        const result = streaming
+            ? await readReplyStream(res, stream)
+            : await res.json().then(data => res.ok && data.reply ? data : { error: data.reply || "Sorry, I couldn't process that." }, () => ({ error: "Sorry, I couldn't process that." }));
+
         setChatBusy(false);
-        if (res.ok && data.reply) {
+        if (result.reply) {
             trackEvent('chat-message', 'Asked the AI twin a question');
-            appendMessage('ai', data.reply);
+            if (stream.msgDiv) {
+                renderAiMessage(stream.msgDiv, result.reply);
+                lucide.createIcons({ root: stream.msgDiv });
+            } else {
+                appendMessage('ai', result.reply);
+            }
             // Only successful exchanges become context for follow-up questions. The server
             // signs each reply and ignores history turns without a valid signature.
-            if (data.sig) chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply, sig: data.sig });
+            if (result.sig) chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: result.reply, sig: result.sig });
         } else {
-            appendMessage('ai', data.reply || "Sorry, I couldn't process that.", { error: true, retryText: res.status >= 500 || res.status === 429 ? text : null });
+            stream.msgDiv?.remove();
+            appendMessage('ai', result.error, { error: true, retryText: streaming || res.status >= 500 || res.status === 429 ? text : null });
         }
     } catch (err) {
         setChatBusy(false);
+        stream.msgDiv?.remove();
         appendMessage('ai', "I couldn't reach the server. Check your connection and try again.", { error: true, retryText: text });
+    }
+}
+
+// Reads the server's newline-delimited JSON stream ({delta} pieces, then {done, sig} or
+// {error}) and shows the reply as it arrives. The bubble is created on the first piece,
+// replacing the typing dots, and stored in `stream.msgDiv` so the caller can finish it.
+async function readReplyStream(res, stream) {
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let reply = '';
+    let bubble = null;
+    let frame = 0;
+
+    // Re-render at most once per frame; markdown is re-parsed from the full text each time.
+    const render = () => {
+        frame = 0;
+        const nearBottom = chatMessages.scrollHeight - chatMessages.scrollTop - chatMessages.clientHeight < 80;
+        bubble.innerHTML = formatMarkdown(reply);
+        if (nearBottom) chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    try {
+        for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+
+            let newline;
+            while ((newline = buffer.indexOf('\n')) >= 0) {
+                const line = buffer.slice(0, newline).trim();
+                buffer = buffer.slice(newline + 1);
+                if (!line) continue;
+                const event = JSON.parse(line);
+
+                if (event.delta) {
+                    reply += event.delta;
+                    if (!stream.msgDiv) {
+                        document.getElementById('ai-typing-indicator')?.remove();
+                        stream.msgDiv = appendMessage('ai', '', { pending: true });
+                        bubble = stream.msgDiv.querySelector('.chat-bubble');
+                    }
+                    if (!frame) frame = requestAnimationFrame(render);
+                } else if (event.done) {
+                    return { reply, sig: event.sig };
+                } else if (event.error) {
+                    return { error: event.error };
+                }
+            }
+        }
+        return { error: 'The reply was cut off. Please try again.' };
+    } finally {
+        cancelAnimationFrame(frame);
+        reader.releaseLock();
     }
 }
 

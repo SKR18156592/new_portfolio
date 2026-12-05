@@ -37,6 +37,9 @@ in `script.js`.
   back for context, and turns without a valid signature are dropped, so a visitor can't forge what
   the assistant "said".
 - **Caps:** messages are limited to 1,000 characters and history to the last 8 messages.
+- **Streaming:** the widget sends `stream: true` and gets the reply as newline-delimited JSON
+  (`{"delta"}` pieces, then `{"done", "sig"}` or `{"error"}`), so it appears as it's written. If the
+  visitor leaves, the model request is aborted. Requests without `stream` get one JSON reply as before.
 
 ## Environment variables (Vercel)
 
