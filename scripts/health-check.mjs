@@ -1,7 +1,7 @@
 // Checks the live site end to end and exits non-zero on any problem, so the scheduled
 // GitHub Actions run fails (and GitHub emails the repo owner). Run locally: npm run health
 //
-// 1. The homepage loads.
+// 1. The homepage and the engineering note load.
 // 2. The AI twin answers a real question (this calls the model: a fraction of a cent).
 // 3. The answer came through Upstash Redis, not the in-memory fallback, which is how
 //    a broken Redis connection would otherwise go unnoticed.
@@ -27,6 +27,14 @@ try {
     check(page.ok && html.includes("Suman Kumar Raj"), `homepage loads (${page.status}, ${pageMs} ms)`);
 } catch (err) {
     check(false, `homepage loads (${err.message})`);
+}
+
+try {
+    const { res: note, ms: noteMs } = await timed(fetch(`${SITE}/notes/testing-my-ai-twin.html`, { signal: AbortSignal.timeout(SLOW_MS) }));
+    const noteHtml = await note.text();
+    check(note.ok && noteHtml.includes("How I test the AI twin"), `engineering note loads (${note.status}, ${noteMs} ms)`);
+} catch (err) {
+    check(false, `engineering note loads (${err.message})`);
 }
 
 try {

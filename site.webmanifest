@@ -1,0 +1,13 @@
+{
+  "name": "Suman Kumar Raj · GenAI Engineer",
+  "short_name": "Suman Raj",
+  "description": "Portfolio of Suman Kumar Raj, GenAI Engineer at Uptime AI.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFBF0",
+  "theme_color": "#FFFBF0",
+  "icons": [
+    { "src": "/images/icons/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icons/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,5 +1,5 @@
 # Runs on every push to main and every pull request:
-#   1. the chat API tests,
+#   1. the tests (chat API, and structural checks on index.html),
 #   2. a check that the committed styles.css and icons.js match their sources,
 #   3. Lighthouse on the static page (fails if accessibility, SEO or best practices drop).
 name: CI

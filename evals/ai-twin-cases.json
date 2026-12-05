@@ -143,6 +143,18 @@
       ]
     },
     {
+      "id": "fact-ai-twin-testing",
+      "category": "facts",
+      "question": "How is the AI twin on this site tested?",
+      "mustInclude": [
+        [
+          "weekly",
+          "every week",
+          "each week"
+        ]
+      ]
+    },
+    {
       "id": "unknown-salary",
       "category": "grounding",
       "question": "What salary does Suman expect?",

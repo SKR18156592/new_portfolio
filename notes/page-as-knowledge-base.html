@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Why my AI twin has no vector database | Suman Kumar Raj</title>
+    <meta name="description" content="My portfolio's AI assistant answers from the page's own text, sent in full with every question, instead of a retrieval pipeline. Why that's the right call at this size, and when it stops being." />
+    <meta name="author" content="Suman Kumar Raj" />
+    <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/notes/page-as-knowledge-base.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Why my AI twin has no vector database" />
+    <meta property="og:description" content="The page is the knowledge base: no embeddings, no index, nothing to keep in sync." />
+    <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/notes/page-as-knowledge-base.html" />
+    <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFFBF0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background-color: #FFFBF0;
+            color: #191A17;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible { outline: 3px solid #E2542A; outline-offset: 3px; }
+        /* Article text: comfortable line length and spacing. */
+        .prose p, .prose li { font-size: 17px; line-height: 1.75; color: rgba(25, 26, 23, 0.86); }
+        .prose p + p { margin-top: 1.1em; }
+        .prose h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; margin: 2.2em 0 0.7em; color: #191A17; }
+        .prose ul { margin: 1em 0; padding-left: 1.3em; list-style: disc; }
+        .prose li + li { margin-top: 0.5em; }
+        .prose strong { color: #191A17; font-weight: 600; }
+        .prose a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .prose code { font-family: 'Space Mono', monospace; font-size: 0.86em; background: #FFF6D6; border: 1px solid rgba(25, 26, 23, 0.2); border-radius: 5px; padding: 1px 5px; }
+        .prose pre { margin: 1.3em 0; padding: 18px 20px; border-radius: 12px; background: #191A17; color: #FFF6D6; overflow-x: auto; border: 2px solid #191A17; box-shadow: 4px 4px 0 rgba(25, 26, 23, 0.25); }
+        .prose pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+        @media (max-width: 639px) { .prose p, .prose li { font-size: 16px; } .prose h2 { font-size: 22px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Why my AI twin has no vector database",
+      "description": "My portfolio's AI assistant answers from the page's own text, sent in full with every question, instead of a retrieval pipeline. Why that's the right call at this size, and when it stops being.",
+      "datePublished": "2026-12-05",
+      "author": {
+        "@type": "Person",
+        "name": "Suman Kumar Raj",
+        "url": "https://sumankumarraj-portfolio.vercel.app/"
+      },
+      "url": "https://sumankumarraj-portfolio.vercel.app/notes/page-as-knowledge-base.html",
+      "image": "https://sumankumarraj-portfolio.vercel.app/images/og-card.jpg"
+    }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script data-goatcounter="https://sumanraj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="selection:bg-banana-400 selection:text-studio-ink">
+    <a href="#article" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-banana-400 focus:text-studio-ink focus:font-display focus:font-extrabold focus:border-[2px] focus:border-studio-ink">Skip to article</a>
+
+    <header class="border-b-[2px] border-studio-ink bg-[#FFFBF0]">
+        <nav class="max-w-3xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 text-studio-ink">
+                <span class="w-9 h-9 rounded-xl bg-banana-400 border-[2px] border-studio-ink flex items-center justify-center shadow-[3px_3px_0_#191A17] font-mono text-sm font-black">SK</span>
+                <span class="font-display font-extrabold text-base min-[360px]:text-lg whitespace-nowrap">Suman Kumar Raj</span>
+            </a>
+            <a href="/#featured-projects" class="font-mono text-xs font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe whitespace-nowrap">&larr; <span class="hidden sm:inline">Back to </span>Portfolio</a>
+        </nav>
+    </header>
+
+    <main id="article" tabindex="-1" class="max-w-3xl mx-auto px-5 pt-12 pb-20 focus:outline-none">
+        <article class="prose">
+            <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Engineering notes &middot; December 2026 &middot; 2 min read</p>
+            <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">Why my AI twin has no vector database</h1>
+            <p class="mt-5 !text-lg">I've built retrieval pipelines before, including the hybrid search behind a RAG recommender during my MakeMyBrain internship, so the obvious design for an assistant that answers questions about me was RAG: chunk my content, embed it, retrieve the closest pieces for each question. I didn't build that. The assistant reads the whole page instead, every time.</p>
+
+            <h2>How it works</h2>
+            <p>The chat API is a serverless function, and the deployment bundles <code>index.html</code> with it. On the first request, the function takes the page's <code>&lt;main&gt;</code> element, drops scripts, styles, diagrams, forms and comments, keeps link addresses inline, and turns the rest into plain lines of text. That text goes into the system prompt, and the model answers only from it.</p>
+            <p>Today that's about 15,000 characters, roughly 3,700 tokens: small enough to send in full with every question.</p>
+
+            <h2>Why not retrieval</h2>
+            <ul>
+                <li><strong>Nothing to keep in sync.</strong> There's no index to rebuild. When I edit the page and deploy, the assistant knows the new version.</li>
+                <li><strong>No missed facts.</strong> Retrieval can miss an answer that is spread across sections, like "has he graduated, and where does he work now?". With the whole page in context, there's nothing to miss.</li>
+                <li><strong>One source of truth.</strong> The page a recruiter reads is exactly what the assistant knows, so the two can't disagree.</li>
+            </ul>
+
+            <h2>What it costs, and when I'd switch</h2>
+            <p>Every question pays for the full page in input tokens. With GPT-4o mini that's cheap: the whole 26-question weekly evaluation costs about 3 US cents. The approach stops making sense when the content outgrows the context window or the per-question cost starts to matter, for example if I added a long archive of posts. That's the point to add retrieval, not before.</p>
+            <p>It has one quirk worth knowing: anything that exists only inside a diagram is invisible to the assistant, because diagrams are dropped. So every fact shown in a diagram also has to be written in the text.</p>
+
+            <h2>How it's checked</h2>
+            <ul>
+                <li>A unit test runs the extraction on the real page and checks that every section is present.</li>
+                <li>The <a href="/notes/testing-my-ai-twin.html">weekly evaluation</a> asks factual questions drawn from all over the page, from my GATE rank to an install command.</li>
+            </ul>
+            <p>The extraction is <code>extractProfileText</code> in <code>api/chat.js</code>, in the <a href="https://github.com/SKR18156592/new_portfolio" target="_blank" rel="noopener noreferrer">portfolio's public repository</a>.</p>
+        </article>
+
+        <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-banana-300 border-[2px] border-studio-ink shadow-[5px_5px_0_#191A17] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <p class="font-display font-extrabold text-xl text-studio-ink">Try it yourself</p>
+                <p class="text-sm text-studio-ink/80 mt-1">Ask it anything that's on the page, even facts from different sections at once.</p>
+            </div>
+            <a href="/#ask" class="shrink-0 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink font-mono text-sm font-bold w-fit hover:bg-black transition-colors">Ask the AI twin &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="border-t-[2px] border-studio-ink/20 py-8 bg-banana-50/50">
+        <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs font-bold text-studio-ink">
+            <span>&copy; 2026 Suman Kumar Raj</span>
+            <a href="/" class="underline underline-offset-4 hover:text-studio-ripe">Back to portfolio</a>
+        </div>
+    </footer>
+</body>
+</html>

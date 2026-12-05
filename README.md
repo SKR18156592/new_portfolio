@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/SKR18156592/new_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/ci.yml) [![Health check](https://github.com/SKR18156592/new_portfolio/actions/workflows/health.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/health.yml) [![AI twin evaluation](https://github.com/SKR18156592/new_portfolio/actions/workflows/eval.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/eval.yml)
 
-A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed on Vercel at
+A one-page portfolio (plus short engineering notes in `notes/`) with an AI chat assistant ("Suman's AI Twin"), deployed on Vercel at
 <https://sumankumarraj-portfolio.vercel.app/>.
 
 ## How it works
@@ -14,15 +14,16 @@ A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed 
 | `api/chat.js` | Vercel serverless function behind the chat widget. Calls `openai/gpt-4o-mini` through OpenRouter. |
 | `styles.css` | Tailwind output built from `src/tailwind.css` and `tailwind.config.js`. **Committed**, so Vercel serves it as-is. |
 | `icons.js` | The [Lucide](https://lucide.dev) icons the page uses (about 4 KB gzipped instead of the full ~104 KB library), built by `scripts/build-icons.mjs` from every `data-lucide="..."` in `index.html` and `script.js`. **Committed**, like `styles.css`. |
-| `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html`, `script.js` or the Tailwind config is committed, and `icons.js` whenever `index.html` or `script.js` is. A commit fails if an icon name isn't in Lucide. |
+| `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html`, `script.js`, a page in `notes/` or the Tailwind config is committed, and `icons.js` whenever `index.html` or `script.js` is. A commit fails if an icon name isn't in Lucide. |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to index. Update `<lastmod>` in the sitemap after a big content change. |
 | `404.html` | Page Vercel shows for any missing path. Self-contained (own styles, absolute URLs). |
-| `favicon.ico`, `apple-touch-icon.png`, `images/icons/` | The yellow "SK" badge as tab, search-result and home-screen icons. |
-| `vercel.json` | Bundles `index.html` into the chat function, and sets security headers. **The Content-Security-Policy lists every outside service the page uses** (GoatCounter, the GitHub API, Web3Forms; fonts are self-hosted in `fonts/`): add a new one there or the browser will block it. |
-| `test/` | Tests for the chat API (Node's built-in test runner). |
-| `.github/workflows/ci.yml` | On every push and pull request: the tests, a check that `styles.css` and `icons.js` match their sources, and Lighthouse (`lighthouserc.json`; fails if accessibility, SEO or best practices drop). |
-| `.github/workflows/health.yml`, `scripts/health-check.mjs` | Daily at 09:00 IST: loads the live homepage, asks the AI twin a real question, and checks the rate limit went through Upstash Redis (the API reports it in an `X-RateLimit-Store` header). A failure emails the repo owner. Run it any time with `npm run health`. |
-| `evals/ai-twin-cases.json`, `scripts/eval-ai-twin.mjs`, `.github/workflows/eval.yml` | Weekly evaluation of the AI twin: 25 questions covering facts, grounding (no invented answers), scope, prompt injection, forged history and follow-ups, graded with plain string rules. Fails if any security case fails or under 90% pass. Run with `npm run eval` (about 3 US cents), or `npm run eval -- <id>` for one case. |
+| `notes/` | Short engineering write-ups: `index.html` lists them, `testing-my-ai-twin.html`, `signed-chat-history.html`, `page-as-knowledge-base.html`. They use `styles.css`, so `tailwind.config.js` scans `notes/*.html`; add new ones to `sitemap.xml`. Not part of the AI twin's knowledge base (only `index.html`'s `<main>` is). |
+| `favicon.ico`, `apple-touch-icon.png`, `images/icons/`, `site.webmanifest` | The yellow "SK" badge as tab, search-result and home-screen icons; the manifest gives Android's "Add to Home Screen" the name and the 192/512px icons. |
+| `vercel.json` | Bundles `index.html` into the chat function, sets security headers, and caches fonts for a year and images for a day (file names aren't versioned, so replaced images show up by the next day). **The Content-Security-Policy lists every outside service the page uses** (GoatCounter, the GitHub API, Web3Forms; fonts are self-hosted in `fonts/`): add a new one there or the browser will block it. |
+| `test/` | Tests (Node's built-in test runner): the chat API in `chat.test.js`, and structural checks in `page.test.js` (unique ids; in-page, aria and local-page links resolve; no inline scripts or handlers; images have alt text and sizes; new-tab links use `rel=noopener`; the quoted number of evaluation questions matches `evals/`). |
+| `.github/workflows/ci.yml` | On every push to main and every pull request: the tests, a check that `styles.css` and `icons.js` match their sources, and Lighthouse on the homepage and the first note (`lighthouserc.json`; fails if accessibility, SEO or best practices drop). |
+| `.github/workflows/health.yml`, `scripts/health-check.mjs` | Daily at 09:00 IST: loads the live homepage and engineering note, asks the AI twin a real question, and checks the rate limit went through Upstash Redis (the API reports it in an `X-RateLimit-Store` header). A failure emails the repo owner. Run it any time with `npm run health`. |
+| `evals/ai-twin-cases.json`, `scripts/eval-ai-twin.mjs`, `.github/workflows/eval.yml` | Weekly evaluation of the AI twin: 26 questions covering facts, grounding (no invented answers), scope, prompt injection, forged history and follow-ups, graded with plain string rules. Fails if any security case fails or under 90% pass. Run with `npm run eval` (about 3 US cents), or `npm run eval -- <id>` for one case. |
 
 **`index.html` is the single source of truth.** The chat API reads the visible text inside `<main>`
 and uses it as the assistant's knowledge base, so editing the page updates what the assistant knows.

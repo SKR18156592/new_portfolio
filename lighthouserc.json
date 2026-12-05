@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": ".",
-      "url": ["http://localhost/index.html"],
+      "url": ["http://localhost/index.html", "http://localhost/notes/testing-my-ai-twin.html"],
       "numberOfRuns": 3
     },
     "assert": {

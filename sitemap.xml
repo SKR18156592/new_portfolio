@@ -2,6 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sumankumarraj-portfolio.vercel.app/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://sumankumarraj-portfolio.vercel.app/notes/testing-my-ai-twin.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://sumankumarraj-portfolio.vercel.app/notes/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://sumankumarraj-portfolio.vercel.app/notes/signed-chat-history.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://sumankumarraj-portfolio.vercel.app/notes/page-as-knowledge-base.html</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

@@ -1,8 +1,8 @@
 #!/bin/sh
 # Rebuilds styles.css whenever a commit touches anything Tailwind reads,
-# so the committed CSS always matches the classes in index.html.
+# so the committed CSS always matches the classes in index.html and notes/.
 
-if ! git diff --cached --name-only | grep -qE '^(index\.html|script\.js|tailwind\.config\.js|src/tailwind\.css|scripts/build-icons\.mjs)$'; then
+if ! git diff --cached --name-only | grep -qE '^(index\.html|script\.js|notes/.*\.html|tailwind\.config\.js|src/tailwind\.css|scripts/build-icons\.mjs)$'; then
     exit 0
 fi
 

@@ -137,9 +137,11 @@ filterButtons.forEach(btn => {
         filterButtons.forEach(b => {
             b.classList.remove('active-filter');
             b.setAttribute('aria-selected', 'false');
+            b.tabIndex = -1;
         });
         btn.classList.add('active-filter');
         btn.setAttribute('aria-selected', 'true');
+        btn.tabIndex = 0;
 
         projectCards.forEach(card => {
             // Cancel a pending hide from an earlier click so quick filter changes can't leave the card hidden.
@@ -158,6 +160,20 @@ filterButtons.forEach(btn => {
             }
         });
     });
+});
+
+// Tabs keyboard pattern: Tab reaches the selected filter; arrow keys, Home and End move
+// between filters and select them.
+document.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
+    const tabs = [...filterButtons];
+    const current = tabs.indexOf(document.activeElement);
+    if (current === -1) return;
+    const next = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const target = tabs[(next + tabs.length) % tabs.length];
+    target.focus();
+    target.click();
 });
 
 // Rows that scroll sideways (filter tabs on phones, chat chips): fade the right edge while more is hidden.
@@ -180,6 +196,7 @@ window.addEventListener('resize', () => fadeRows.forEach(updateScrollFade));
 // opens a copy at a readable size in an overlay that scrolls sideways.
 const diagramModal = document.getElementById('diagram-modal');
 const diagramBody = document.getElementById('diagram-modal-body');
+let diagramOpener = null;
 const phoneQuery = window.matchMedia('(max-width: 639px)');
 
 function openDiagram(visual) {
@@ -190,6 +207,9 @@ function openDiagram(visual) {
     diagramModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
     diagramBody.scrollLeft = 0;
+    // Move focus into the dialog, and remember where to return it on close.
+    diagramOpener = document.activeElement;
+    document.getElementById('diagram-modal-close').focus();
 }
 
 function closeDiagram() {
@@ -198,6 +218,8 @@ function closeDiagram() {
     diagramModal.classList.add('hidden');
     diagramBody.replaceChildren();
     document.body.style.overflow = 'auto';
+    diagramOpener?.focus?.({ preventScroll: true });
+    diagramOpener = null;
 }
 
 document.querySelectorAll('.project-card-item .project-visual').forEach(visual => {
@@ -227,10 +249,13 @@ document.querySelectorAll('.project-points').forEach(list => {
     const summary = list.previousElementSibling?.classList.contains('project-tagline') ? list.previousElementSibling : null;
     const toggle = document.createElement('button');
     toggle.type = 'button';
-    toggle.className = 'inline-flex items-center gap-1 ml-1.5 align-baseline text-sm font-semibold text-studio-ripe underline underline-offset-4 decoration-2 hover:text-studio-ink transition-colors';
+    toggle.className = 'inline-flex items-center gap-1 align-baseline text-sm font-semibold text-studio-ripe underline underline-offset-4 decoration-2 hover:text-studio-ink transition-colors';
     toggle.setAttribute('aria-expanded', 'false');
+    if (!list.id) list.id = `project-points-${document.querySelectorAll('.project-points[id]').length + 1}`;
+    toggle.setAttribute('aria-controls', list.id);
     toggle.innerHTML = '<span>Read more</span><i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>';
-    if (summary) summary.append(toggle);
+    // A plain space, not a margin, so the link starts flush left when it wraps to a new line.
+    if (summary) summary.append(' ', toggle);
     else list.before(toggle);
 
     toggle.addEventListener('click', () => {
@@ -249,6 +274,7 @@ diagramModal.addEventListener('click', (e) => {
 
 const phrases = [
     "GenAI & Machine Learning Engineer",
+    "Building Practical AI Systems",
     "IIT Kharagpur Alumnus"
 ];
 let phraseIndex = 0;
@@ -352,10 +378,11 @@ window.addEventListener('scroll', () => {
             });
 
             navLinks.forEach(link => {
-                link.classList.remove('bg-banana-400');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('bg-banana-400');
-                }
+                const active = link.getAttribute('href') === `#${current}`;
+                link.classList.toggle('bg-banana-400', active);
+                // Screen readers hear which section the visitor is in, not just sighted users.
+                if (active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
             });
 
             ticking = false;
@@ -519,6 +546,8 @@ function escapeHTML(str) {
     ) : '';
 }
 
+const REPOS_ON_PHONES = 4;
+
 function renderRepos(repos, container) {
     if (!repos || repos.length === 0) {
         container.innerHTML = `
@@ -537,7 +566,7 @@ function renderRepos(repos, container) {
             : `https://github.com/SKR18156592/${encodeURIComponent(repo.name)}`;
 
         return `
-            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" aria-label="View repository ${escapeHTML(repo.name)} on GitHub" class="group hard-card p-7 flex flex-col justify-between shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[7px_7px_0_#191A17] duration-300 reveal-child ${repoColors[i % repoColors.length]}">
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" aria-label="View repository ${escapeHTML(repo.name)} on GitHub" class="group hard-card p-7 flex flex-col justify-between shadow-[4px_4px_0_#191A17] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[7px_7px_0_#191A17] duration-300 reveal-child ${repoColors[i % repoColors.length]}${i >= REPOS_ON_PHONES ? ' repo-extra' : ''}">
                 <div>
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2.5 text-studio-ink font-mono text-sm">
@@ -555,10 +584,10 @@ function renderRepos(repos, container) {
                     </p>
                 </div>
 
-                <div class="flex items-center justify-between text-xs font-mono text-studio-ink/75 pt-4 border-t-[1.5px] border-studio-ink/20">
+                <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs font-mono text-studio-ink/75 pt-4 border-t-[1.5px] border-studio-ink/20">
                     <div class="flex items-center gap-3">
                         ${repo.language ? `
-                            <span class="flex items-center gap-1.5 text-studio-ink font-bold">
+                            <span class="flex items-center gap-1.5 text-studio-ink font-bold whitespace-nowrap">
                                 <span class="w-2.5 h-2.5 rounded-full bg-studio-ripe"></span>
                                 ${escapeHTML(repo.language)}
                             </span>
@@ -576,11 +605,32 @@ function renderRepos(repos, container) {
                             ${repo.forks_count}
                         </span>
                     </div>
-                    <span>${new Date(repo.updated_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span>
+                    <span class="whitespace-nowrap shrink-0">${new Date(repo.updated_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span>
                 </div>
             </a>
         `;
     }).join('');
+
+    // Phones show the first few repositories; the rest wait behind a "Show all" button
+    // (CSS hides .repo-extra below 640px while the grid has .repos-collapsed).
+    document.getElementById('repos-show-all')?.remove();
+    if (repos.length > REPOS_ON_PHONES) {
+        container.classList.add('repos-collapsed');
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.id = 'repos-show-all';
+        more.dataset.track = 'repos-show-all';
+        more.className = 'sm:hidden mt-6 w-full py-3 rounded-xl bg-banana-200 border-[2px] border-studio-ink text-studio-ink text-sm font-mono font-bold shadow-[3px_3px_0_#191A17] active:scale-95 transition-transform';
+        more.textContent = `Show all ${repos.length} repositories`;
+        more.setAttribute('aria-controls', container.id);
+        more.addEventListener('click', () => {
+            container.classList.remove('repos-collapsed');
+            more.remove();
+            // The button is gone, so keep keyboard focus on the first newly shown repository.
+            container.querySelector('.repo-extra')?.focus();
+        });
+        container.after(more);
+    }
 
     lucide.createIcons();
 
@@ -894,6 +944,12 @@ function openAiTwin() {
     if (!isChatOpen) toggleChat();
 }
 
+// A link to /#ask (used by the engineering notes) opens the chat straight away.
+if (location.hash === '#ask') {
+    history.replaceState(null, '', location.pathname + location.search);
+    openAiTwin();
+}
+
 chatToggle.addEventListener('click', () => {
     if (performance.now() < suppressToggleClickUntil) return;
     toggleChat();
@@ -945,7 +1001,7 @@ function formatMarkdown(text) {
         .trim();
 }
 
-const AI_AVATAR = '<img src="suman-kumar-raj.webp" alt="" width="28" height="28" class="w-7 h-7 rounded-full object-cover border border-studio-ink/20 shrink-0">';
+const AI_AVATAR = '<img src="suman-kumar-raj-224.webp" alt="" width="28" height="28" class="w-7 h-7 rounded-full object-cover border border-studio-ink/20 shrink-0">';
 
 function formatTime(date = new Date()) {
     return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
