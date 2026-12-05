@@ -76,4 +76,4 @@ for example in `.env.local`, which git ignores.
 ## License
 
 The code is under the [MIT License](LICENSE). The photos, résumé and written content about me
-are not: they stay all rights reserved. The fonts keep their own SIL Open Font Licenses.
+are not: they stay all rights reserved (see [NOTICE](NOTICE)). The fonts keep their own SIL Open Font Licenses.
