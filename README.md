@@ -72,3 +72,8 @@ npm test
 
 To run the site and chat API locally, use `vercel dev` with the environment variables above,
 for example in `.env.local`, which git ignores.
+
+## License
+
+The code is under the [MIT License](LICENSE). The photos, résumé and written content about me
+are not: they stay all rights reserved. The fonts keep their own SIL Open Font Licenses.
