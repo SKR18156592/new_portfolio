@@ -1,0 +1,23 @@
+# Once a day, checks that the live site and the AI twin work (scripts/health-check.mjs).
+# A failed scheduled run makes GitHub email the repo owner. Run it by hand from the
+# Actions tab ("Run workflow") or locally with `npm run health`.
+name: Health check
+
+on:
+  schedule:
+    - cron: "30 3 * * *" # 03:30 UTC = 09:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/health-check.mjs

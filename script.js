@@ -1054,11 +1054,41 @@ function sendPresetQuery(query) {
     sendChatMessage(query);
 }
 
+// What visitors ask the AI twin, counted by topic only: the browser sends GoatCounter a
+// topic name like "chat-topic/projects", never the question text. The first matching rule
+// wins, so specific projects come before the general "projects" topic.
+const CHAT_TOPICS = [
+    ['project-irontrack', /irontrack|workout|fitness/],
+    ['project-fingerprint', /fingerprint|liveness|spoof|\bpad\b/],
+    ['project-lendingclub', /lending ?club|loan|credit risk/],
+    ['project-codebeat', /codebeat|profil(er|ing)|pypi/],
+    ['project-research-assistant', /research assistant|multi-?agent research/],
+    ['project-mytaskmanager', /task ?manager/],
+    ['project-ai-twin', /ai twin|this (chat|bot|assistant)|how (were|was|are) you (built|made)/],
+    ['current-role', /uptime|current(ly)? (role|job|company|work)|where does he work|working (now|at)/],
+    ['contact', /contact|e-?mail|phone|reach|hire|linkedin|whatsapp|\bcall\b|get in touch/],
+    ['availability', /availab|notice period|relocat|remote|salary|ctc|open to|start date|join/],
+    ['education', /educat|degree|\biit\b|kharagpur|gate|college|cgpa|stud(y|ied)|graduat/],
+    ['experience', /experience|intern|\bjob|\bwork|compan|makemybrain|mentor|teaching|algozenith/],
+    ['skills', /skill|stack|tech|language|python|langgraph|langchain|\brag\b|pytorch|tensorflow|framework|tools?\b/],
+    ['projects', /project|built|build|github|portfolio/],
+    ['about', /who is|about (him|suman)|hobb|background|himself/],
+];
+
+function chatTopic(text) {
+    const q = text.toLowerCase();
+    return CHAT_TOPICS.find(([, pattern]) => pattern.test(q))?.[0] ?? 'other';
+}
+
 async function sendChatMessage(text, { retry = false } = {}) {
     if (!text || isSending) return;
 
     setChatStarted(true);
-    if (!retry) appendMessage('user', text);
+    if (!retry) {
+        appendMessage('user', text);
+        const topic = chatTopic(text);
+        trackEvent(`chat-topic/${topic}`, `AI twin question about: ${topic.replace(/-/g, ' ')}`);
+    }
     chatInput.value = '';
     setChatBusy(true);
 

@@ -8,7 +8,8 @@
     "build:css": "tailwindcss -i ./src/tailwind.css -o ./styles.css --minify",
     "watch:css": "tailwindcss -i ./src/tailwind.css -o ./styles.css --watch",
     "hooks:install": "git config core.hooksPath .githooks",
-    "build:icons": "node scripts/build-icons.mjs"
+    "build:icons": "node scripts/build-icons.mjs",
+    "health": "node scripts/health-check.mjs"
   },
   "keywords": [],
   "author": "",

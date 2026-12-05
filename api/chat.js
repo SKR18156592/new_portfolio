@@ -27,19 +27,22 @@ const sharedLimiter = redisUrl && redisToken
     })
     : null;
 
-async function isRateLimited(ip) {
+// Returns whether the request is over the limit and which store decided it: "redis", or
+// "memory" when Redis isn't configured or failed. The store is sent back as the
+// X-RateLimit-Store header so the daily health check notices a silent fallback.
+async function checkRateLimit(ip) {
     if (sharedLimiter) {
         try {
             const { success, reason } = await sharedLimiter.limit(ip);
             // On timeout the library allows the request; use the local limiter instead.
-            if (reason !== "timeout") return !success;
+            if (reason !== "timeout") return { limited: !success, store: "redis" };
             console.error(`Upstash rate limit timed out after ${RATE_LIMIT_TIMEOUT_MS} ms, falling back to in-memory.`);
         } catch (err) {
             // Don't take the chat down if Redis is unreachable; use the local limiter instead.
             console.error("Upstash rate limit error, falling back to in-memory:", err);
         }
     }
-    return isRateLimitedInMemory(ip);
+    return { limited: isRateLimitedInMemory(ip), store: "memory" };
 }
 
 // Best-effort, per-instance limiter: serverless instances don't share memory,
@@ -202,7 +205,9 @@ export default async function handler(req, res) {
     if (!allowed) return res.status(403).json({ reply: "Requests from this origin are not allowed." });
 
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
-    if (await isRateLimited(ip)) {
+    const rateLimit = await checkRateLimit(ip);
+    res.setHeader('X-RateLimit-Store', rateLimit.store);
+    if (rateLimit.limited) {
         return res.status(429).json({ reply: "You're sending messages too quickly. Please wait a minute and try again." });
     }
 

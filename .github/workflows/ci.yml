@@ -1,0 +1,59 @@
+# Runs on every push to main and every pull request:
+#   1. the chat API tests,
+#   2. a check that the committed styles.css and icons.js match their sources,
+#   3. Lighthouse on the static page (fails if accessibility, SEO or best practices drop).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests and built files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: styles.css and icons.js are up to date
+        run: |
+          npm run build:css
+          npm run build:icons
+          if ! git diff --quiet -- styles.css icons.js; then
+            git diff --stat -- styles.css icons.js
+            echo "::error::styles.css or icons.js is out of date. Run 'npm run build:css && npm run build:icons' and commit (the pre-commit hook does this: 'npm run hooks:install')."
+            exit 1
+          fi
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run Lighthouse CI (settings in lighthouserc.json)
+        run: npx --yes @lhci/cli@0.15.1 autorun
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14

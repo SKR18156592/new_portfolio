@@ -1,5 +1,7 @@
 # Suman Kumar Raj — Portfolio
 
+[![CI](https://github.com/SKR18156592/new_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/ci.yml) [![Health check](https://github.com/SKR18156592/new_portfolio/actions/workflows/health.yml/badge.svg)](https://github.com/SKR18156592/new_portfolio/actions/workflows/health.yml)
+
 A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed on Vercel at
 <https://sumankumarraj-portfolio.vercel.app/>.
 
@@ -18,6 +20,8 @@ A single-page portfolio with an AI chat assistant ("Suman's AI Twin"), deployed 
 | `favicon.ico`, `apple-touch-icon.png`, `images/icons/` | The yellow "SK" badge as tab, search-result and home-screen icons. |
 | `vercel.json` | Bundles `index.html` into the chat function, and sets security headers. **The Content-Security-Policy lists every outside service the page uses** (GoatCounter, the GitHub API, Web3Forms; fonts are self-hosted in `fonts/`): add a new one there or the browser will block it. |
 | `test/` | Tests for the chat API (Node's built-in test runner). |
+| `.github/workflows/ci.yml` | On every push and pull request: the tests, a check that `styles.css` and `icons.js` match their sources, and Lighthouse (`lighthouserc.json`; fails if accessibility, SEO or best practices drop). |
+| `.github/workflows/health.yml`, `scripts/health-check.mjs` | Daily at 09:00 IST: loads the live homepage, asks the AI twin a real question, and checks the rate limit went through Upstash Redis (the API reports it in an `X-RateLimit-Store` header). A failure emails the repo owner. Run it any time with `npm run health`. |
 
 **`index.html` is the single source of truth.** The chat API reads the visible text inside `<main>`
 and uses it as the assistant's knowledge base, so editing the page updates what the assistant knows.
@@ -28,7 +32,8 @@ key is public by design), the GitHub API for the repository list (cached in `loc
 minutes), Vercel Web Analytics for page views, and [GoatCounter](https://www.goatcounter.com) for
 click events (résumé opens and downloads, contact clicks, project links, chat use). GoatCounter uses
 no cookies and skips localhost; the event names are set in `eventForClick` and the `trackEvent` calls
-in `script.js`.
+in `script.js`. Questions to the AI twin are counted by topic only (`chat-topic/projects`, `chat-topic/contact`,
+…; rules in `CHAT_TOPICS`), never their text.
 
 ### Chat API safeguards
 
