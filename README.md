@@ -20,7 +20,10 @@ and uses it as the assistant's knowledge base, so editing the page updates what 
 
 Other services used by the page: [Web3Forms](https://web3forms.com) for the contact form (its access
 key is public by design), the GitHub API for the repository list (cached in `localStorage` for 30
-minutes) and Vercel Web Analytics.
+minutes), Vercel Web Analytics for page views, and [GoatCounter](https://www.goatcounter.com) for
+click events (résumé opens and downloads, contact clicks, project links, chat use). GoatCounter uses
+no cookies and skips localhost; the event names are set in `eventForClick` and the `trackEvent` calls
+in `script.js`.
 
 ### Chat API safeguards
 

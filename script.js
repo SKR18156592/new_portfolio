@@ -2,6 +2,49 @@ lucide.createIcons();
 
 document.getElementById('footer-year').textContent = new Date().getFullYear();
 
+// ==========================================
+// CLICK TRACKING (GoatCounter)
+// ==========================================
+// Counts what visitors do (resume opens, contact clicks, project links, chat use),
+// without cookies or personal data. Results appear under the dashboard's events.
+// GoatCounter loads async and skips localhost, so a missing counter is simply ignored.
+function trackEvent(name, title = name) {
+    try {
+        window.goatcounter?.count?.({ path: name, title, event: true });
+    } catch {
+        // Tracking must never break the page.
+    }
+}
+
+const CERTIFICATE_HOSTS = ['coursera.org', 'academy.langchain.com', 'udemy.com'];
+
+function eventForClick(el) {
+    if (el.dataset.track) return el.dataset.track;
+    const href = el.getAttribute('href') || '';
+    if (!href) return null;
+    if (href.startsWith('mailto:')) return 'contact-email';
+    if (href.startsWith('tel:')) return 'contact-phone-call';
+    if (href.includes('wa.me/')) return 'contact-whatsapp';
+    if (href === '#contact') return 'get-in-touch';
+    if (href.endsWith('suman_resume.pdf')) return el.hasAttribute('download') ? 'resume-download' : 'resume-open-pdf';
+    if (href.includes('linkedin.com/in/')) return 'profile-linkedin';
+    if (href.includes('leetcode.com/')) return 'profile-leetcode';
+    if (/^https:\/\/github\.com\/SKR18156592\/?(\?.*)?$/.test(href)) return 'profile-github';
+
+    const repo = href.match(/^https:\/\/github\.com\/SKR18156592\/([^/?#]+)/)?.[1];
+    if (repo) return `${el.closest('#github-repos') ? 'repo' : 'project-github'}-${repo.toLowerCase()}`;
+    if (href.includes('track-sr-8532.vercel.app')) return 'project-demo-irontrack';
+    if (href.includes('pypi.org/project/codebeat')) return 'project-pypi-codebeat';
+    if (CERTIFICATE_HOSTS.some(host => href.includes(host))) return 'certificate-verify';
+    return null;
+}
+
+document.addEventListener('click', (e) => {
+    const el = e.target.closest('a, button');
+    const name = el && eventForClick(el);
+    if (name) trackEvent(name, el.getAttribute('aria-label') || el.textContent.trim().slice(0, 80) || name);
+}, { capture: true, passive: true });
+
 // Focus moves into the preview when it opens and back to the button that opened it on close.
 let resumeOpener = null;
 
@@ -11,6 +54,7 @@ function openResumeModal() {
     const frame = document.getElementById('resume-frame');
     if (!frame.src) frame.src = frame.dataset.src;
     resumeOpener = document.activeElement;
+    trackEvent('resume-preview', 'Opened résumé preview');
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -445,6 +489,7 @@ form.addEventListener('submit', async (e) => {
         const result = await response.json();
 
         if (response.status === 200 && result.success) {
+            trackEvent('contact-form-sent', 'Sent a message through the contact form');
             const firstName = payload.name.trim().split(/\s+/)[0];
             document.getElementById('contact-success-text').textContent =
                 `Thanks, ${firstName}. Suman will reply to ${payload.email} soon.`;
@@ -647,6 +692,7 @@ function toggleChat() {
     clearTimeout(chatCloseTimer);
 
     if (isChatOpen) {
+        trackEvent('chat-open', 'Opened the AI twin chat');
         positionChatPanel();
         chatModal.classList.remove('hidden');
         chatModal.classList.add('flex');
@@ -1019,6 +1065,7 @@ async function sendChatMessage(text, { retry = false } = {}) {
         const data = await res.json().catch(() => ({}));
         setChatBusy(false);
         if (res.ok && data.reply) {
+            trackEvent('chat-message', 'Asked the AI twin a question');
             appendMessage('ai', data.reply);
             // Only successful exchanges become context for follow-up questions. The server
             // signs each reply and ignores history turns without a valid signature.
