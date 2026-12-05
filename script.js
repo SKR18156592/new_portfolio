@@ -2,21 +2,29 @@ lucide.createIcons();
 
 document.getElementById('footer-year').textContent = new Date().getFullYear();
 
+// Focus moves into the preview when it opens and back to the button that opened it on close.
+let resumeOpener = null;
+
 function openResumeModal() {
     const modal = document.getElementById('resume-modal');
     // The PDF is about 550 KB, so it only loads the first time someone opens the preview.
     const frame = document.getElementById('resume-frame');
     if (!frame.src) frame.src = frame.dataset.src;
+    resumeOpener = document.activeElement;
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
+    document.getElementById('resume-modal-close').focus();
 }
 
 function closeResumeModal() {
     const modal = document.getElementById('resume-modal');
+    if (modal.classList.contains('hidden')) return;
     modal.classList.remove('flex');
     modal.classList.add('hidden');
     document.body.style.overflow = 'auto';
+    resumeOpener?.focus({ preventScroll: true });
+    resumeOpener = null;
 }
 
 document.getElementById('resume-modal').addEventListener('click', (e) => {
@@ -232,9 +240,12 @@ function typeEffect() {
 
     typewriterTimer = setTimeout(typeEffect, delay);
 }
-typewriterTimer = setTimeout(typeEffect, 1800);
+// Visitors who ask for reduced motion keep the first phrase, without the typing animation.
+const typewriterEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (typewriterEnabled) typewriterTimer = setTimeout(typeEffect, 1800);
 
 document.addEventListener('visibilitychange', () => {
+    if (!typewriterEnabled) return;
     if (document.hidden) {
         if (typewriterTimer) clearTimeout(typewriterTimer);
     } else {
@@ -636,6 +647,7 @@ function toggleChat() {
     clearTimeout(chatCloseTimer);
 
     if (isChatOpen) {
+        positionChatPanel();
         chatModal.classList.remove('hidden');
         chatModal.classList.add('flex');
         // Let the browser paint the start state so the open transition runs.
@@ -674,7 +686,169 @@ function resetChat() {
     if (!phoneQuery.matches) chatInput.focus();
 }
 
-chatToggle.addEventListener('click', toggleChat);
+// ==========================================
+// DRAGGABLE CHAT BUTTON
+// ==========================================
+// Visitors can drag the AI twin button out of their way. On release it snaps to the
+// nearer side of the screen, and the chat panel opens beside it (desktop; on phones
+// the panel fills the screen). The spot is kept until the tab is closed.
+const TOGGLE_EDGE = 24;      // same inset as the back-to-top button (bottom-6 / right-6)
+const TOGGLE_TOP_LIMIT = 88; // keeps the button below the sticky header
+const DRAG_THRESHOLD = 6;    // px of movement before a press counts as a drag, so taps still open the chat
+const TOGGLE_POS_KEY = 'chat_toggle_pos';
+let togglePos = null;        // { side: 'left' | 'right', bottom: px }; null means the default corner
+let toggleDrag = null;
+let suppressToggleClickUntil = 0;
+
+try {
+    const saved = JSON.parse(sessionStorage.getItem(TOGGLE_POS_KEY));
+    if (saved && ['left', 'right'].includes(saved.side) && Number.isFinite(saved.bottom)) togglePos = saved;
+} catch {
+    togglePos = null;
+}
+
+function clampToggleBottom(bottom) {
+    const max = window.innerHeight - chatToggle.offsetHeight - TOGGLE_TOP_LIMIT;
+    return Math.max(TOGGLE_EDGE, Math.min(bottom, max));
+}
+
+// Desktop only: opens the panel above the button, or below it when there's more room there.
+// When the button sits mid-screen and neither has room, the panel opens beside it instead.
+const CHAT_PANEL_MAX_HEIGHT = 640;
+const CHAT_PANEL_MIN_HEIGHT = 440;
+
+function positionChatPanel() {
+    const s = chatModal.style;
+    if (phoneQuery.matches || !togglePos) {
+        s.left = s.right = s.top = s.bottom = s.height = s.transformOrigin = '';
+        return;
+    }
+    const gap = 12;
+    const vh = window.innerHeight;
+    const side = togglePos.side;
+    const bottom = clampToggleBottom(togglePos.bottom);
+    const height = chatToggle.offsetHeight;
+    const spaceAbove = vh - (bottom + height + gap) - TOGGLE_EDGE;
+    const spaceBelow = bottom - gap - TOGGLE_EDGE;
+    const openUp = spaceAbove >= spaceBelow;
+    const space = Math.max(spaceAbove, spaceBelow);
+
+    if (space >= Math.min(CHAT_PANEL_MIN_HEIGHT, vh - 2 * TOGGLE_EDGE - height - gap)) {
+        s.left = side === 'left' ? `${TOGGLE_EDGE}px` : 'auto';
+        s.right = side === 'right' ? `${TOGGLE_EDGE}px` : 'auto';
+        s.top = openUp ? 'auto' : `${vh - bottom + gap}px`;
+        s.bottom = openUp ? `${bottom + height + gap}px` : 'auto';
+        s.height = `${Math.min(CHAT_PANEL_MAX_HEIGHT, space)}px`;
+        s.transformOrigin = `${openUp ? 'bottom' : 'top'} ${side}`;
+        return;
+    }
+
+    const panelHeight = Math.min(CHAT_PANEL_MAX_HEIGHT, vh - 2 * TOGGLE_EDGE);
+    const buttonCenter = vh - bottom - height / 2;
+    const top = Math.max(TOGGLE_EDGE, Math.min(buttonCenter - panelHeight / 2, vh - TOGGLE_EDGE - panelHeight));
+    const inset = `${TOGGLE_EDGE + chatToggle.offsetWidth + gap}px`;
+    s.left = side === 'left' ? inset : 'auto';
+    s.right = side === 'right' ? inset : 'auto';
+    s.top = `${top}px`;
+    s.bottom = 'auto';
+    s.height = `${panelHeight}px`;
+    s.transformOrigin = `center ${side}`;
+}
+
+function applyTogglePosition() {
+    const s = chatToggle.style;
+    if (!togglePos) {
+        s.left = s.right = s.top = s.bottom = '';
+        backToTopBtn.style.bottom = '';
+    } else {
+        const bottom = clampToggleBottom(togglePos.bottom);
+        s.top = 'auto';
+        s.bottom = `${bottom}px`;
+        s.left = togglePos.side === 'left' ? `${TOGGLE_EDGE}px` : 'auto';
+        s.right = togglePos.side === 'right' ? `${TOGGLE_EDGE}px` : 'auto';
+        // On the right edge near the bottom, the back-to-top button moves up above it
+        // (but not while the chat button is hidden over the hero or contact form).
+        const backToTopHeight = backToTopBtn.offsetHeight || 52;
+        const hidden = chatToggle.classList.contains('invisible');
+        const overlaps = !hidden && togglePos.side === 'right' && bottom < TOGGLE_EDGE + backToTopHeight + 12;
+        backToTopBtn.style.bottom = overlaps ? `${bottom + chatToggle.offsetHeight + 12}px` : '';
+    }
+    positionChatPanel();
+}
+
+chatToggle.classList.add('touch-none', 'select-none');
+chatToggle.title = 'Ask my AI twin (drag to move)';
+
+chatToggle.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    const rect = chatToggle.getBoundingClientRect();
+    toggleDrag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, dx: e.clientX - rect.left, dy: e.clientY - rect.top, moving: false };
+    // Capture from the start so a quick flick that leaves the button on its first move is still tracked.
+    try {
+        chatToggle.setPointerCapture(e.pointerId);
+    } catch {
+        // Not an active pointer (e.g. a synthetic event); the drag still works while over the button.
+    }
+});
+
+chatToggle.addEventListener('pointermove', (e) => {
+    if (!toggleDrag || e.pointerId !== toggleDrag.id) return;
+    if (!toggleDrag.moving) {
+        if (Math.hypot(e.clientX - toggleDrag.startX, e.clientY - toggleDrag.startY) < DRAG_THRESHOLD) return;
+        toggleDrag.moving = true;
+        chatToggle.style.transition = 'none';
+        chatToggle.style.cursor = 'grabbing';
+    }
+    const x = Math.max(0, Math.min(e.clientX - toggleDrag.dx, window.innerWidth - chatToggle.offsetWidth));
+    const y = Math.max(0, Math.min(e.clientY - toggleDrag.dy, window.innerHeight - chatToggle.offsetHeight));
+    Object.assign(chatToggle.style, { left: `${x}px`, top: `${y}px`, right: 'auto', bottom: 'auto' });
+});
+
+function endToggleDrag(e) {
+    if (!toggleDrag || e.pointerId !== toggleDrag.id) return;
+    const wasDragging = toggleDrag.moving;
+    toggleDrag = null;
+    if (!wasDragging) return;
+
+    // The click that follows a drag shouldn't open or close the chat.
+    suppressToggleClickUntil = performance.now() + 400;
+    chatToggle.style.cursor = '';
+
+    const rect = chatToggle.getBoundingClientRect();
+    togglePos = {
+        side: rect.left + rect.width / 2 < window.innerWidth / 2 ? 'left' : 'right',
+        bottom: window.innerHeight - rect.bottom,
+    };
+    togglePos.bottom = clampToggleBottom(togglePos.bottom);
+    try {
+        sessionStorage.setItem(TOGGLE_POS_KEY, JSON.stringify(togglePos));
+    } catch {
+        // Blocked storage only means the spot isn't remembered.
+    }
+
+    // Glide to the edge, then switch to right/bottom offsets so it stays put on resize.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targetLeft = togglePos.side === 'left' ? TOGGLE_EDGE : window.innerWidth - rect.width - TOGGLE_EDGE;
+    const targetTop = window.innerHeight - togglePos.bottom - rect.height;
+    chatToggle.style.transition = reduceMotion ? 'none' : 'left 0.25s cubic-bezier(0.16, 1, 0.3, 1), top 0.25s cubic-bezier(0.16, 1, 0.3, 1)';
+    chatToggle.style.left = `${targetLeft}px`;
+    chatToggle.style.top = `${targetTop}px`;
+    setTimeout(() => {
+        chatToggle.style.transition = '';
+        applyTogglePosition();
+    }, reduceMotion ? 0 : 260);
+}
+
+chatToggle.addEventListener('pointerup', endToggleDrag);
+chatToggle.addEventListener('pointercancel', endToggleDrag);
+window.addEventListener('resize', () => { if (togglePos) applyTogglePosition(); });
+phoneQuery.addEventListener('change', positionChatPanel);
+if (togglePos) applyTogglePosition();
+
+chatToggle.addEventListener('click', () => {
+    if (performance.now() < suppressToggleClickUntil) return;
+    toggleChat();
+});
 chatClose.addEventListener('click', toggleChat);
 document.getElementById('ai-chat-reset').addEventListener('click', resetChat);
 
@@ -688,6 +862,7 @@ function updateChatToggleVisibility() {
     const covering = onScreen.get(contactSection) || (phoneQuery.matches && onScreen.get(heroActions));
     chatToggle.classList.toggle('opacity-0', covering);
     chatToggle.classList.toggle('invisible', covering);
+    if (togglePos) applyTogglePosition();
 }
 
 const chatToggleObserver = new IntersectionObserver(entries => {
