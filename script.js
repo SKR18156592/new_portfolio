@@ -605,7 +605,7 @@ function renderRepos(repos, container) {
                             ${repo.forks_count}
                         </span>
                     </div>
-                    <span class="whitespace-nowrap shrink-0">${new Date(repo.updated_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span>
+                    <span class="whitespace-nowrap shrink-0">${new Date(repo.pushed_at || repo.updated_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span>
                 </div>
             </a>
         `;
@@ -645,7 +645,7 @@ function renderRepos(repos, container) {
 async function fetchGitHubRepos() {
     const username = 'SKR18156592';
     const container = document.getElementById('repos-container');
-    const cacheKey = `gh_repos_${username}`;
+    const cacheKey = `gh_repos_v2_${username}`;
     const cacheExpiryKey = `${cacheKey}_expiry`;
 
     // Storage can throw (blocked site data, some private modes) or hold junk, so
@@ -666,7 +666,7 @@ async function fetchGitHubRepos() {
     }
 
     try {
-        const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=30`);
+        const response = await fetch(`https://api.github.com/users/${username}/repos?sort=pushed&per_page=30`);
         
         if (response.status === 403) {
             throw new Error('GitHub API rate limit exceeded (HTTP 403).');
@@ -680,9 +680,10 @@ async function fetchGitHubRepos() {
                 const name = repo.name.toLowerCase();
                 return !['portfolio', 'new_portfolio', 'suman-portfolio-backend', 'skr18156592'].includes(name);
             })
-            // Keep only what renderRepos uses; the full API payload is large.
-            .map(({ name, html_url, description, language, stargazers_count, forks_count, updated_at }) =>
-                ({ name, html_url, description, language, stargazers_count, forks_count, updated_at }));
+            // Keep only what renderRepos uses; the full API payload is large. Sorted and dated by
+            // the last code push, so editing a repo's description doesn't move it to the top.
+            .map(({ name, html_url, description, language, stargazers_count, forks_count, pushed_at }) =>
+                ({ name, html_url, description, language, stargazers_count, forks_count, pushed_at }));
 
         renderRepos(repos, container);
 
