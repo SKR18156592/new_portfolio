@@ -945,6 +945,15 @@ function openAiTwin() {
     if (!isChatOpen) toggleChat();
 }
 
+// The hero fills the first screen under the sticky header (.hero-fill in index.html),
+// so the header's real height is shared as --header-h; it changes when the menu wraps.
+const siteHeader = document.querySelector('header');
+function updateHeaderHeight() {
+    if (siteHeader) document.documentElement.style.setProperty('--header-h', `${siteHeader.offsetHeight}px`);
+}
+updateHeaderHeight();
+window.addEventListener('resize', updateHeaderHeight, { passive: true });
+
 // A link to /#ask (used by the engineering notes) opens the chat straight away.
 if (location.hash === '#ask') {
     history.replaceState(null, '', location.pathname + location.search);
