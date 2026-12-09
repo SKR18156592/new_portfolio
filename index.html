@@ -359,6 +359,18 @@
             /* Doubled class: styles.css loads after this block, so its lg:pt-12 / lg:pb-8 would win otherwise. */
             .hero-fill.hero-fill { padding-top: 2rem; padding-bottom: 1rem; }
         }
+        /* Shorter laptop windows (640–739px tall, e.g. with a bookmarks bar): keep the strip and tighten the hero so it all still fits. */
+        @media (min-width: 1280px) and (min-height: 640px) and (max-height: 739px) {
+            .hero-strip { display: block; margin-top: 0.75rem; }
+            .hero-fill .hero-main { margin-top: auto; margin-bottom: auto; }
+            .hero-fill.hero-fill { padding-top: 1rem; padding-bottom: 0.5rem; }
+            .hero-main h1 { font-size: 3.5rem; }
+            .hero-main > div:first-child { row-gap: 0; }
+            .hero-main > div:first-child > * + * { margin-top: 1rem; }
+            .hero-main #hero-actions { padding-top: 0.25rem; }
+            .hero-main .aspect-\[4\/5\] { width: 220px; }
+            .hero-strip .pt-4 { padding-top: 0.6rem; }
+        }
         /* Keep the strip's columns clear of the floating "Ask my AI twin" button, which sits over its right end below ~1900px. */
         @media (min-width: 1280px) and (max-width: 1439px) { .hero-strip ul { padding-right: 12rem; } }
         @media (min-width: 1440px) and (max-width: 1899px) { .hero-strip ul { padding-right: 12rem; } }
@@ -575,6 +587,8 @@
 
     <!-- Tailwind CSS (built by `npm run build:css` from src/tailwind.css; commit the output). Loaded after the custom styles above so utility classes override them, as the CDN did. -->
     <link rel="stylesheet" href="styles.css" />
+    <!-- Polish layer: one reading font, green section labels, banded sections, big project numbers. -->
+    <link rel="stylesheet" href="theme.css" />
     <!-- Without JavaScript: show every project's details (normally behind "Read more"), and hide
          controls and placeholders that only work with scripts. -->
     <noscript>
