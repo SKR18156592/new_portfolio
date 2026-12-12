@@ -143,6 +143,9 @@ filterButtons.forEach(btn => {
         btn.setAttribute('aria-selected', 'true');
         btn.tabIndex = 0;
 
+        // The "More projects" heading only makes sense when every project is showing.
+        document.getElementById('more-projects-label')?.classList.toggle('hidden', filter !== 'all');
+
         projectCards.forEach(card => {
             // Cancel a pending hide from an earlier click so quick filter changes can't leave the card hidden.
             clearTimeout(card.hideTimer);

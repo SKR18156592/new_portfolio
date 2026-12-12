@@ -22,6 +22,7 @@ code, pre, code *, pre * { font-family: 'Space Mono', monospace !important; lett
    category colours so they stay the highlight, and the contact card stays dark. */
 main .soft-card.soft-card { border: 2px solid #191A17; box-shadow: 4px 4px 0 #191A17; }
 main #about .hard-card { background-color: #FFFDF5; }
+main #writing .soft-card { background-color: #FFF6D6; }
 main #experience .hard-card { background-color: #FFEDE1; }
 main #skills .soft-card { background-color: #E2F0EC; }
 main #education .soft-card { background-color: #FFF6D6; }
@@ -59,7 +60,7 @@ main #github-repos .hard-card { background-color: #E2F0EC; }
 
 /* Readable orange for small text: "Read more" on the coloured project cards and the years in the
    hero strip (the brighter orange was below the 4.5:1 contrast guideline there). */
-.project-card-item button.text-studio-ripe, .hero-strip .text-studio-ripe { color: #9C3310; }
+.project-card-item button.text-studio-ripe, .hero-strip .text-studio-ripe, #writing .text-studio-ripe { color: #9C3310; }
 .project-card-item button.text-studio-ripe:hover { color: #191A17; }
 
 /* Phones: the two hero buttons sit side by side, so the buttons take two rows instead of three. */

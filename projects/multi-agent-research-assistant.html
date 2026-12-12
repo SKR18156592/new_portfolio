@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Multi-Agent Research Assistant | Suman Kumar Raj</title>
+    <meta name="description" content="Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, including what is not yet evaluated." />
+    <meta name="author" content="Suman Kumar Raj" />
+    <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/projects/multi-agent-research-assistant.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Multi-Agent Research Assistant" />
+    <meta property="og:description" content="Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, including what is not yet evaluated." />
+    <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/projects/multi-agent-research-assistant.html" />
+    <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFFBF0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background-color: #FFFBF0;
+            color: #191A17;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible { outline: 3px solid #E2542A; outline-offset: 3px; }
+        /* Article text: comfortable line length and spacing. */
+        .prose p, .prose li { font-size: 17px; line-height: 1.75; color: rgba(25, 26, 23, 0.86); }
+        .prose p + p { margin-top: 1.1em; }
+        .prose h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; margin: 2.2em 0 0.7em; color: #191A17; }
+        .prose ul { margin: 1em 0; padding-left: 1.3em; list-style: disc; }
+        .prose li + li { margin-top: 0.5em; }
+        .prose strong { color: #191A17; font-weight: 600; }
+        .prose a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .prose code { font-family: 'Space Mono', monospace; font-size: 0.86em; background: #FFF6D6; border: 1px solid rgba(25, 26, 23, 0.2); border-radius: 5px; padding: 1px 5px; }
+        .prose pre { margin: 1.3em 0; padding: 18px 20px; border-radius: 12px; background: #191A17; color: #FFF6D6; overflow-x: auto; border: 2px solid #191A17; box-shadow: 4px 4px 0 rgba(25, 26, 23, 0.25); }
+        .prose pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+        @media (max-width: 639px) { .prose p, .prose li { font-size: 16px; } .prose h2 { font-size: 22px; } }
+
+        /* Case studies: "at a glance" facts, diagrams and the section index. */
+        .facts { margin: 2em 0 0.5em; display: grid; grid-template-columns: max-content 1fr; gap: 0.55em 1.4em; padding: 20px 22px; border: 2px solid #191A17; border-radius: 14px; background: #FFFDF5; box-shadow: 4px 4px 0 #191A17; }
+        .facts dt { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #2C7466; padding-top: 3px; }
+        .facts dd { font-size: 16px; line-height: 1.55; color: rgba(25, 26, 23, 0.86); }
+        .facts a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .diagram { margin: 1.4em 0 0.4em; padding: 14px; border: 2px solid #191A17; border-radius: 14px; overflow-x: auto; }
+        .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .caption { font-size: 14px !important; color: rgba(25, 26, 23, 0.65) !important; margin-top: 0.5em; }
+        .prose h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; margin: 1.6em 0 0.4em; color: #191A17; }
+        .toc { margin-top: 1.6em; display: flex; flex-wrap: wrap; gap: 8px; }
+        .toc a { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1.5px solid #191A17; border-radius: 8px; background: #FFF6D6; color: #191A17; text-decoration: none; }
+        .toc a:hover { background: #FDD835; }
+        @media (max-width: 639px) { .facts { grid-template-columns: 1fr; gap: 0.2em; } .facts dd + dt { margin-top: 0.7em; } }
+    </style>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Multi-Agent Research Assistant",
+      "description": "Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, including what is not yet evaluated.",
+      "datePublished": "2026-12-12",
+      "author": {
+        "@type": "Person",
+        "name": "Suman Kumar Raj",
+        "url": "https://sumankumarraj-portfolio.vercel.app/"
+      },
+      "url": "https://sumankumarraj-portfolio.vercel.app/projects/multi-agent-research-assistant.html",
+      "image": "https://sumankumarraj-portfolio.vercel.app/images/og-card.jpg"
+    }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script data-goatcounter="https://sumanraj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="selection:bg-banana-400 selection:text-studio-ink">
+    <a href="#article" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-banana-400 focus:text-studio-ink focus:font-display focus:font-extrabold focus:border-[2px] focus:border-studio-ink">Skip to article</a>
+
+    <header class="border-b-[2px] border-studio-ink bg-[#FFFBF0]">
+        <nav class="max-w-3xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 text-studio-ink">
+                <span class="w-9 h-9 rounded-xl bg-banana-400 border-[2px] border-studio-ink flex items-center justify-center shadow-[3px_3px_0_#191A17] font-mono text-sm font-black">SK</span>
+                <span class="font-display font-extrabold text-base min-[360px]:text-lg whitespace-nowrap">Suman Kumar Raj</span>
+            </a>
+            <a href="/#featured-projects" class="font-mono text-xs font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe whitespace-nowrap">&larr; <span class="hidden sm:inline">Back to </span>Portfolio</a>
+        </nav>
+    </header>
+
+    <main id="article" tabindex="-1" class="max-w-3xl mx-auto px-5 pt-12 pb-20 focus:outline-none">
+        <article class="prose">
+            <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Personal project, prototype</p>
+            <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">Multi-Agent Research Assistant</h1>
+            <p class="mt-5 !text-lg">A LangGraph pipeline that splits a research topic into analyst perspectives, lets a human steer the team, runs source-grounded interviews in parallel and merges them into one cited report.</p>
+            <dl class="facts"><dt>Type</dt><dd>Personal project; command-line prototype</dd><dt>Stack</dt><dd>Python, LangGraph, LangChain, OpenAI (GPT-4o mini), Pydantic, Tavily, Wikipedia, LangSmith</dd><dt>Evidence</dt><dd>Public code; no evaluation yet (see below)</dd><dt>Links</dt><dd><a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
+
+            <h2 id="problem">Problem</h2>
+            <p>Researching an unfamiliar topic well means looking at it from several angles, such as the technical, the commercial and the ethical, and citing where each claim comes from. Asking a language model in one prompt tends to give a single, general overview with no sources to check.</p>
+            <h2 id="motivation">Motivation</h2>
+            <p>I wanted to build an agent system where the decomposition, the parallel work and the human's control are explicit steps in a graph that can be inspected, rather than hidden inside one long prompt, and to learn where that structure actually helps.</p>
+            <h2 id="solution">Solution</h2>
+            <p>A LangGraph pipeline, run from the terminal, that turns a topic into a cited Markdown report:</p>
+            <ol style="list-style:decimal;padding-left:1.3em">
+                <li>An LLM creates a small team of analyst personas for the topic (three by default), as structured output: name, role, affiliation and focus.</li>
+                <li>The run pauses so a human can review the team, give feedback and have it regenerated, as many times as needed.</li>
+                <li>Each analyst then interviews a simulated expert in its own subgraph. Every question triggers a Tavily web search (top 3 results) and a Wikipedia lookup (2 articles) in parallel, and the expert answers from those sources, for up to two rounds.</li>
+                <li>Each interview is written up as a section with its sources.</li>
+                <li>Three writers draft the introduction, the main body and the conclusion in parallel, the report writer is prompted to merge the sources into one numbered list without repeats, and a final step assembles everything into <code>final_report.md</code>.</li>
+            </ol>
+            <p>It uses GPT-4o mini at temperature 0 by default (configurable), and can send traces to LangSmith through its environment variables.</p>
+            <h2 id="architecture">Architecture</h2>
+            <div class="diagram" style="background-color:#FFFDF5"><svg viewBox="0 0 480 240" class="block" role="img" aria-label="LangGraph workflow: create_analysts, then human_feedback, which can loop back for revisions; Send() starts one conduct_interview subgraph per analyst (ask_question, search_web and search_wikipedia in parallel, answer_question looping back, save_interview, write_section); then write_conclusion, write_introduction and write_report feed finalize_report">
+    <defs>
+        <marker id="pv-a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="pv-a1r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+    
+    <rect x="15" y="33" width="92" height="34" rx="8" fill="#191A17"/>
+    <rect x="12" y="30" width="92" height="34" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="58" y="50" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">create_analysts</text>
+    
+    <rect x="15" y="115" width="92" height="40" rx="8" fill="#191A17"/>
+    <rect x="12" y="112" width="92" height="40" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
+    <text x="58" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">human_feedback</text>
+    <text x="58" y="142" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">interrupt</text>
+    <g fill="none" stroke-width="1.8">
+        <path d="M40 68 V108" stroke="#191A17" marker-end="url(#pv-a1)"/>
+        <path class="pv-flow" d="M76 108 V70" stroke="#E2542A" marker-end="url(#pv-a1r)"/>
+        <path class="pv-flow" style="stroke-dasharray:3 2" d="M108 132 H124" stroke="#E2542A" marker-end="url(#pv-a1r)"/>
+    </g>
+    <text x="94" y="92" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#E2542A" xml:space="preserve">revise</text>
+    <text x="58" y="172" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#E2542A" xml:space="preserve">Send() × N</text>
+
+    <rect x="133" y="15" width="212" height="218" rx="12" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/>
+    <rect x="128" y="10" width="212" height="218" rx="12" fill="#E2F0EC"/>
+    <path d="M128 34 V22 a12 12 0 0 1 12 -12 H328 a12 12 0 0 1 12 12 V34 Z" fill="#2C7466"/>
+    <rect x="128" y="10" width="212" height="218" rx="12" fill="none" stroke="#191A17" stroke-width="2"/>
+    <path d="M128 34 H340" stroke="#191A17" stroke-width="2"/>
+    <text x="140" y="25.5" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FFFDF5" xml:space="preserve">conduct_interview</text>
+    <text x="328" y="25.5" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FDD835" xml:space="preserve">× N</text>
+    
+    <rect x="172" y="50" width="120" height="26" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="232" y="66" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">ask_question</text>
+    
+    <rect x="144" y="98" width="88" height="26" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/>
+    <text x="188" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">search_web</text>
+    
+    <rect x="240" y="98" width="94" height="26" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/>
+    <text x="287" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">search_wikipedia</text>
+    
+    <rect x="172" y="146" width="120" height="26" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="232" y="162" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">answer_question</text>
+    
+    <rect x="142" y="194" width="94" height="24" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="1.5"/>
+    <text x="189" y="209" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">save_interview</text>
+    
+    <rect x="250" y="194" width="84" height="24" rx="8" fill="#FFF176" stroke="#191A17" stroke-width="1.5"/>
+    <text x="292" y="209" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">write_section</text>
+    <g fill="none" stroke="#191A17" stroke-width="1.5" marker-end="url(#pv-a1)">
+        <path d="M212 77 L193 95"/>
+        <path d="M252 77 L280 95"/>
+        <path d="M193 125 L212 143"/>
+        <path d="M280 125 L252 143"/>
+        <path d="M237 206 H247"/>
+    </g>
+    <g fill="none" stroke="#E2542A" stroke-width="1.8">
+        <path class="pv-flow" style="stroke-dasharray:3 2" d="M195 173 L190 191" marker-end="url(#pv-a1r)"/>
+        <path class="pv-flow" d="M170 159 C126 159 126 63 169 63" marker-end="url(#pv-a1r)"/>
+    </g>
+
+    
+    <rect x="360" y="22" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="38" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">write_conclusion</text>
+    
+    <rect x="360" y="62" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="78" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">write_introduction</text>
+    
+    <rect x="360" y="102" width="110" height="26" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.5"/>
+    <text x="415" y="118" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">write_report</text>
+    
+    <rect x="363" y="173" width="110" height="32" rx="8" fill="#191A17"/>
+    <rect x="360" y="170" width="110" height="32" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="415" y="189" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">finalize_report</text>
+    <g fill="none" stroke="#191A17" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M335 206 H350 V35"/>
+        <path d="M350 35 H357" marker-end="url(#pv-a1)"/>
+        <path d="M350 75 H357" marker-end="url(#pv-a1)"/>
+        <path d="M350 115 H357" marker-end="url(#pv-a1)"/>
+        <path d="M470 35 H476 V186"/>
+        <path d="M470 75 H476"/>
+        <path d="M470 115 H476"/>
+        <path d="M476 186 H473" marker-end="url(#pv-a1)"/>
+    </g>
+                            </svg></div>
+            <p class="caption">The graph: create_analysts and human_feedback loop until the team is approved; Send() starts one conduct_interview subgraph per analyst; the introduction, body and conclusion are written in parallel and finalize_report assembles them.</p>
+            <h2 id="implementation">Technical implementation</h2>
+            <h3>Is the multi-agent design justified?</h3>
+            <p>Two parts of the design earn their place. First, each analyst's interview keeps its own message history and retrieved context in a separate subgraph state, so one perspective's searches don't crowd into another's prompt. Second, LangGraph's <code>Send()</code> API starts all interviews at once, so the interview stage takes roughly as long as the slowest interview rather than the sum of them.</p>
+            <p>What I have <strong>not</strong> shown is that this beats one well-prompted agent with the same tools. That comparison is the most important missing experiment (see Future improvements).</p>
+            <h3>Human in the loop</h3>
+            <p>The graph is compiled with <code>interrupt_before=["human_feedback"]</code> and a checkpointer, so execution stops after the personas are generated. The command-line runner reads the feedback, writes it into the saved state with <code>update_state(..., as_node="human_feedback")</code>, and resumes: empty feedback approves the team, anything else regenerates it.</p>
+            <h3>Parallel branches writing to shared state</h3>
+            <p>The web and Wikipedia searches run as parallel branches of the interview graph and both add documents to the same <code>context</code> field, so that field uses an appending reducer (<code>Annotated[list[str], operator.add]</code>) instead of being overwritten by whichever branch finishes last. The completed sections are gathered the same way before the report writers run.</p>
+            <h2 id="challenges">Challenges</h2>
+            <ul>
+                <li><strong>Pausing and resuming correctly.</strong> Human feedback only works if the run can stop at a known point and continue from saved state, which is why the graph needs a checkpointer and an explicit interrupt node.</li>
+                <li><strong>Merging parallel results.</strong> Several branches finishing at different times must add to the state, not replace each other's output.</li>
+                <li><strong>Citations across interviews.</strong> Each interview numbers its own sources, so the report writer has to renumber and merge them into one list without repeats. That merging is done by the model following its prompt, not by code.</li>
+            </ul>
+            <h2 id="evaluation">Evaluation</h2>
+            <p>This project has <strong>no evaluation yet</strong>, and I'd rather say so than imply one. There are no automated tests and no measurements of report quality, cost or latency in the repository. What I would measure first:</p>
+            <ul>
+                <li>Whether each claim in the report is supported by the source it cites.</li>
+                <li>Whether the cited links are real and relevant.</li>
+                <li>Coverage of a topic compared with a single-agent baseline given the same tools and budget.</li>
+                <li>Cost and time per report.</li>
+            </ul>
+            <h2 id="results">Results</h2>
+            <ul>
+                <li>The pipeline runs end to end from the terminal and produces a Markdown report with an introduction, sections from each analyst, a conclusion and a merged source list.</li>
+                <li>The human review step works as a loop: feedback regenerates the analyst team before any searching starts.</li>
+                <li>The code, prompts and graph are public on GitHub. Quality claims beyond that are not yet backed by measurements.</li>
+            </ul>
+            <h2 id="limitations">Limitations</h2>
+            <ul>
+                <li>It runs only in a terminal, as a prototype, not as a deployed service.</li>
+                <li>Checkpoints are kept in memory, so an interrupted run can't be resumed later.</li>
+                <li>A failed or slow Tavily or Wikipedia call isn't retried or timed out.</li>
+                <li>Each interview is fixed at two rounds, whatever the topic needs.</li>
+                <li>Removing duplicate sources is left to the model, so it isn't guaranteed.</li>
+                <li>No tests and no evaluation, as above.</li>
+            </ul>
+            <h2 id="next">Future improvements</h2>
+            <ul>
+                <li>Build a small evaluation set of topics and score citation support, link validity and coverage.</li>
+                <li>Compare against a single agent with the same tools, to show whether the multi-agent structure is worth its extra calls.</li>
+                <li>Switch to a SQLite checkpointer (the package is already in the requirements) so runs can be resumed.</li>
+                <li>Add retries and timeouts around the search tools, unit tests for the routing step, and source de-duplication in code.</li>
+                <li>Record cost and latency per report.</li>
+            </ul>
+            <h2 id="links">Links</h2>
+            <ul>
+                <li><a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer">GitHub repository</a> with setup instructions.</li>
+                <li><a href="/#featured-projects">Back to the projects</a> on the portfolio.</li>
+            </ul>
+        </article>
+
+        <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-banana-300 border-[2px] border-studio-ink shadow-[5px_5px_0_#191A17] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <p class="font-display font-extrabold text-xl text-studio-ink">See the code</p>
+                <p class="text-sm text-studio-ink/80 mt-1">The graph, prompts and setup instructions are on GitHub.</p>
+            </div>
+            <a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink font-mono text-sm font-bold w-fit hover:bg-black transition-colors">View on GitHub &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="border-t-[2px] border-studio-ink/20 py-8 bg-banana-50/50">
+        <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs font-bold text-studio-ink">
+            <span>&copy; 2026 Suman Kumar Raj</span>
+            <a href="/" class="underline underline-offset-4 hover:text-studio-ripe">Back to portfolio</a>
+        </div>
+    </footer>
+</body>
+</html>

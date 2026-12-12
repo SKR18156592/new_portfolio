@@ -495,6 +495,13 @@
         }
 
         /* Each project shows its one-line summary; the detailed points open with "Read more". */
+        /* "More projects": smaller cards below the three featured ones. */
+        @media (min-width: 640px) {
+            .project-more .project-visual { height: 12rem; }
+        }
+        .project-more h3 { font-size: 1.35rem; line-height: 1.25; }
+        .project-more .project-stats .project-stat-value { font-size: 1.35rem; }
+
         .project-card-item:not(.points-open) .project-points {
             display: none;
         }
@@ -588,7 +595,7 @@
     <!-- Tailwind CSS (built by `npm run build:css` from src/tailwind.css; commit the output). Loaded after the custom styles above so utility classes override them, as the CDN did. -->
     <link rel="stylesheet" href="styles.css" />
     <!-- Polish layer: one reading font, green section labels, banded sections, big project numbers. -->
-    <link rel="stylesheet" href="theme.css?v=2" />
+    <link rel="stylesheet" href="theme.css?v=3" />
     <!-- Without JavaScript: show every project's details (normally behind "Read more"), and hide
          controls and placeholders that only work with scripts. -->
     <noscript>
@@ -721,7 +728,7 @@
             <!-- Large screens only: fills the right half of the hero. Phones show the small photo beside the name, tablets the About photo. -->
             <div class="hidden lg:flex lg:col-span-5 justify-center">
                 <div class="relative group w-[260px] aspect-[4/5]">
-                    <div class="absolute inset-0 rounded-3xl bg-banana-400 border-[1.5px] border-studio-ink rotate-[4deg] transition-transform duration-500 group-hover:rotate-[2deg]"></div>
+                    <div class="absolute inset-0 rounded-3xl bg-vine-200 border-[1.5px] border-studio-ink rotate-[4deg] transition-transform duration-500 group-hover:rotate-[2deg]"></div>
                     <div class="absolute inset-0 rounded-3xl overflow-hidden border-[1.5px] border-studio-ink bg-banana-50 shadow-[3px_3px_0_#191A17] rotate-[-3deg] transition-transform duration-500 group-hover:rotate-0">
                         <!-- The <source> only matches large screens, so phones and tablets (which hide this card) get a 1px placeholder instead of the photo. -->
                         <picture class="block w-full h-full">
@@ -928,7 +935,10 @@
                             <li><strong class="font-semibold text-studio-ink">Security:</strong> Protected the public endpoint with an origin allowlist, a per-IP limit of 10 requests a minute shared across serverless instances through Upstash Redis (with an in-memory fallback), and caps on message and history length.</li>
                             <li><strong class="font-semibold text-studio-ink">Memory without a database:</strong> Kept multi-turn context without a database by HMAC-signing every reply; the server drops any history turn whose signature doesn't verify, so visitors can't forge what the assistant said. Covered by tests using Node's built-in test runner. <a href="/notes/signed-chat-history.html" data-track="note-signed-history" class="font-semibold text-vine-600 underline underline-offset-2">How it works &rarr;</a></li>
                             <li><strong class="font-semibold text-studio-ink">Testing:</strong> Evaluated it like a product: 26 test questions on facts, unknowns, off-topic requests, prompt injection and forged history run against the live site every week in GitHub Actions, and a failure emails me. <a href="/notes/testing-my-ai-twin.html" data-track="note-ai-twin-testing" class="font-semibold text-vine-600 underline underline-offset-2">How I test it &rarr;</a></li>
+                            <li><strong class="font-semibold text-studio-ink">Challenges:</strong> The first weekly run caught a real bug: asked &ldquo;How do I install CodeBeat?&rdquo;, it declined, because the scope rule read &ldquo;help me use your project&rdquo; as off-topic. One line in the system prompt fixed it, and the next run passed all 25 cases at a median reply time of about 1.3 seconds.</li>
+                            <li><strong class="font-semibold text-studio-ink">Limitations:</strong> Every question pays for the whole page in input tokens (about 3 US cents for the full weekly run), so retrieval only becomes worth it if the content outgrows the context window. Facts that appear only inside a diagram are invisible to it, and the chat history lives only in the open tab, so reloading starts a fresh chat.</li>
                         </ul>
+                        <p class="-mt-4 mb-8"><a href="/projects/ai-twin.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">JavaScript</span>
@@ -1045,7 +1055,10 @@
                             <li><strong class="font-semibold text-studio-ink">Design:</strong> Built a multi-agent research system in LangGraph that decomposes complex topics into specialized analyst perspectives with human-in-the-loop refinement.</li>
                             <li><strong class="font-semibold text-studio-ink">Retrieval:</strong> Implemented parallel information retrieval using Tavily and Wikipedia to synthesize context across diverse domains.</li>
                             <li><strong class="font-semibold text-studio-ink">Orchestration:</strong> Designed a map-reduce workflow to parallelize analyst interviews and aggregate insights into structured research reports.</li>
+                            <li><strong class="font-semibold text-studio-ink">Challenges:</strong> Running every analyst&rsquo;s interview at once with LangGraph&rsquo;s Send() API while keeping each interview&rsquo;s state in its own subgraph, and pausing the run with interrupt_before and a checkpointer so the analyst team can be reviewed and rewritten before any search starts.</li>
+                            <li><strong class="font-semibold text-studio-ink">Limitations:</strong> It runs in the terminal with in-memory checkpoints, so an interrupted run can&rsquo;t be resumed, and a failed Tavily or Wikipedia call isn&rsquo;t retried. Report quality isn&rsquo;t measured yet: an evaluation set for factual accuracy and source quality is the next step.</li>
                         </ul>
+                        <p class="-mt-4 mb-8"><a href="/projects/multi-agent-research-assistant.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
@@ -1055,240 +1068,6 @@
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Tavily</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Wikipedia</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LangSmith</span>
-                    </div>
-                </article>
-
-                <!-- 2. MyTaskManager (Vine 200) -->
-                <article data-category="genai" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-banana-300 reveal-child">
-                    <div>
-
-                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 p-2 sm:p-4 flex items-center justify-center rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
-                            <svg viewBox="0 0 480 160" class="w-full h-full block" role="img" aria-label="LangGraph workflow: a user message goes to my_task_manager, which reads profile, todo and instruction memories, then either ends the turn or calls update_instructions, update_profile or update_todos, each of which returns to my_task_manager">
-    <defs>
-        <marker id="pv-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
-        <marker id="pv-a2r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
-    </defs>
-    <rect x="115" y="27" width="360" height="38" rx="8" fill="#191A17"/>
-    <rect x="112" y="24" width="360" height="38" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
-    <text x="292" y="42" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">my_task_manager</text>
-    <text x="292" y="55" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">reads profile · todo · instructions</text>
-    <rect x="12" y="32" width="84" height="22" rx="11" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/>
-    <text x="54" y="46" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7.5" fill="#191A17">user message</text>
-    <path d="M98 43 H108" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
-    <path class="pv-flow" d="M112 58 C80 62 52 76 52 102" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
-    <rect x="12" y="108" width="80" height="24" rx="12" fill="#191A17"/>
-    <text x="52" y="123.5" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FDD835">__end__</text>
-    
-    <path class="pv-flow" d="M146 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
-    <path d="M190 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
-    <rect x="112" y="104" width="112" height="40" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.6"/>
-    <text x="168" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_instructions</text>
-    <text x="168" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">LLM rewrite</text>
-    <path class="pv-flow" d="M270 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
-    <path d="M314 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
-    <rect x="236" y="104" width="112" height="40" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.6"/>
-    <text x="292" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_profile</text>
-    <text x="292" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">Trustcall patch</text>
-    <path class="pv-flow" d="M394 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
-    <path d="M438 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
-    <rect x="360" y="104" width="112" height="40" rx="8" fill="#FFF176" stroke="#191A17" stroke-width="1.6"/>
-    <text x="416" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_todos</text>
-    <text x="416" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">Trustcall insert</text>
-                            </svg>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Stateful Memory &bull; Routing</span>
-                            <a href="https://github.com/SKR18156592/MyTaskManager" target="_blank" rel="noopener noreferrer" aria-label="View MyTaskManager on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
-                                <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                <span>GitHub</span>
-                            </a>
-                        </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">MyTaskManager</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">3</span> <span class="project-stat-label">long-term memory types</span></li><li class="project-stat"><span class="project-stat-value">Pydantic</span> <span class="project-stat-label">extraction schemas</span></li></ul>
-                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">A LangGraph task agent that remembers your profile, to-dos and preferences across conversations.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
-                            <li><strong class="font-semibold text-studio-ink">Agent:</strong> Engineered a stateful task-management AI agent in LangGraph maintaining short-term conversational context and structured long-term memory.</li>
-                            <li><strong class="font-semibold text-studio-ink">Memory:</strong> Architected distinct Profile, To-Do, and Instruction memories using Pydantic schemas for precise extraction and adaptive execution.</li>
-                            <li><strong class="font-semibold text-studio-ink">Control flow:</strong> Implemented cyclic workflows and dynamic routing to manage memory updates before safely returning control to the primary agent.</li>
-                        </ul>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LangGraph</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LangChain</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">OpenAI</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Pydantic</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Trustcall</span>
-                    </div>
-                </article>
-
-                <!-- 3. IronTrack PWA Project (Apps & Tools) -->
-                <article data-category="tools" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-studio-apricot reveal-child">
-                    <div>
-
-                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 h-56 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden pt-6 flex items-start justify-center gap-4 sm:gap-6" style="background-color:#E2F0EC">
-                            <img src="images/projects/irontrack-workout.webp" alt="IronTrack workout screen with the weekly split, Day 1 chest focus, session timer and first exercise" width="400" height="615" loading="lazy" decoding="async" class="w-[44%] sm:w-[38%] max-w-[190px] h-auto rounded-t-[22px] border-[3px] border-b-0 border-studio-ink shadow-[5px_5px_0_#191A17] transition-transform duration-500 group-hover:-translate-y-1.5 " />
-                            <img src="images/projects/irontrack-tools.webp" alt="IronTrack tools screen with the calorie calculator showing BMR and maintenance calories" width="400" height="615" loading="lazy" decoding="async" class="w-[44%] sm:w-[38%] max-w-[190px] h-auto rounded-t-[22px] border-[3px] border-b-0 border-studio-ink shadow-[5px_5px_0_#191A17] transition-transform duration-500 group-hover:-translate-y-1.5 mt-6" />
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Vanilla JS &bull; PWA &bull; Supabase</span>
-                            <div class="flex items-center gap-2">
-                                <a href="https://track-sr-8532.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="View IronTrack live demo" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-100 transition-colors leading-none active:scale-95">
-                                    <i data-lucide="external-link" class="w-4 h-4 text-vine-600 shrink-0"></i>
-                                    <span>Demo</span>
-                                </a>
-                                <a href="https://github.com/SKR18156592/IronTrack" target="_blank" rel="noopener noreferrer" aria-label="View IronTrack repository on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-100 transition-colors leading-none active:scale-95">
-                                    <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                    <span>GitHub</span>
-                                </a>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">IronTrack — Fitness & Workout Tracker PWA</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">Live</span> <span class="project-stat-label">installable demo</span></li><li class="project-stat"><span class="project-stat-value">Offline-first</span> <span class="project-stat-label">syncs via Supabase</span></li></ul>
-                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">An installable workout tracker that works offline and syncs across devices.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
-                            <li><strong class="font-semibold text-studio-ink">Product:</strong> Developed a production-ready, cross-platform Progressive Web App (PWA) workout tracker with seamless offline capabilities and real-time state sync.</li>
-                            <li><strong class="font-semibold text-studio-ink">Backend:</strong> Integrated Supabase for backend database management, user authentication, and multi-device data persistence.</li>
-                            <li><strong class="font-semibold text-studio-ink">Stack:</strong> Built framework-free with vanilla JavaScript ES modules and Vite, storing workout history in IndexedDB and caching the app with a Workbox service worker.</li>
-                        </ul>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">JavaScript</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Vite</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">IndexedDB</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Supabase</span>
-                        <span class="text-xs font-mono font-bold px-3.5 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">PWA</span>
-                    </div>
-                </article>
-
-                <!-- 4. Fingerprint Liveness Detection (Banana 50) -->
-                <article data-category="dl-cv" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-vine-200 reveal-child">
-                    <div>
-
-                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 p-2 sm:p-4 flex items-center justify-center rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden" style="background-color:#191A17">
-                            <svg viewBox="0 0 480 200" class="w-full h-full block" role="img" aria-label="Diagram: a fingerprint image is scanned by a fine-tuned MobileNetV3-Small model and classified as live or spoof, with 97.22% accuracy and zero spoof bypasses">
-    <defs>
-        <marker id="pv-a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FDD835"/></marker>
-        <clipPath id="pv-fp-clip"><rect x="40" y="40" width="96" height="112" rx="10"/></clipPath>
-    </defs>
-    <rect x="40" y="40" width="96" height="112" rx="10" fill="#191A17" stroke="#FDD835" stroke-width="2"/>
-    <g clip-path="url(#pv-fp-clip)">
-        <g fill="none" stroke="#FFF176" stroke-width="2.4" stroke-linecap="round" transform="rotate(-8 88 96)"><ellipse cx="88" cy="96" rx="7.800000000000001" ry="10" stroke-dasharray="40 6"/><ellipse cx="88" cy="96" rx="13.26" ry="17" stroke-dasharray="28 8 50 6"/><ellipse cx="88" cy="96" rx="18.72" ry="24" stroke-dasharray="60 10"/><ellipse cx="88" cy="96" rx="24.18" ry="31" stroke-dasharray="34 6 70 8"/><ellipse cx="88" cy="96" rx="29.64" ry="38" stroke-dasharray="80 12"/><ellipse cx="88" cy="96" rx="35.1" ry="45" stroke-dasharray="50 9 90 10"/><ellipse cx="88" cy="96" rx="40.56" ry="52" stroke-dasharray="120 14"/></g>
-        <rect class="pv-scan" x="40" y="44" width="96" height="3" fill="#E2542A"/>
-    </g>
-    <g fill="none" stroke="#FDD835" stroke-width="2" marker-end="url(#pv-a4)">
-        <path class="pv-flow" d="M142 96 H172"/>
-        <path class="pv-flow" d="M300 96 C318 96 316 64 336 64"/>
-        <path class="pv-flow" d="M300 96 C318 96 316 128 336 128"/>
-    </g>
-    <rect x="190" y="58" width="104" height="64" rx="8" fill="#191A17" stroke="#B8D8D0" stroke-width="2"/>
-    <rect x="184" y="64" width="104" height="64" rx="8" fill="#191A17" stroke="#B8D8D0" stroke-width="2"/>
-    <rect x="178" y="70" width="104" height="64" rx="8" fill="#B8D8D0" stroke="#FDD835" stroke-width="2"/>
-    <text x="230" y="98" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">MobileNetV3</text>
-    <text x="230" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#191A17" fill-opacity="0.7">Small · 490K</text>
-    <rect x="340" y="48" width="120" height="32" rx="16" fill="#2C7466" stroke="#FDD835" stroke-width="2"/>
-    <text x="400" y="69" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="12" fill="#FFFDF5">LIVE ✓</text>
-    <rect x="340" y="112" width="120" height="32" rx="16" fill="#E2542A" stroke="#FDD835" stroke-width="2"/>
-    <text x="400" y="133" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="12" fill="#FFFDF5">SPOOF ✕</text>
-    <text x="400" y="100" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" fill-opacity="0.8">threshold 0.33</text>
-    <path d="M24 170 H456" stroke="#FDD835" stroke-opacity="0.25"/>
-    <text x="240" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FDD835">ACC 97.22%  ·  ROC-AUC 1.000  ·  APCER 0.0000</text>
-                            </svg>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Computer Vision &bull; PAD</span>
-                            <a href="https://github.com/SKR18156592/Fingerprint-Liveness-Detection" target="_blank" rel="noopener noreferrer" aria-label="View Fingerprint Liveness Detection on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
-                                <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                <span>GitHub</span>
-                            </a>
-                        </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">Fingerprint Liveness Detection (PAD)</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">97.2%</span> <span class="project-stat-label">accuracy</span></li><li class="project-stat"><span class="project-stat-value">0</span> <span class="project-stat-label">missed spoofs</span></li><li class="project-stat"><span class="project-stat-value">1.000</span> <span class="project-stat-label">ROC-AUC</span></li></ul>
-                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">Tells real fingerprints from fakes with a fine-tuned MobileNetV3-Small, calibrated so that no spoof gets through.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
-                            <li><strong class="font-semibold text-studio-ink">Model:</strong> Engineered an end-to-end Presentation Attack Detection (PAD) system fine-tuning MobileNetV3-Small (490K trainable parameters) with TensorFlow/Keras to classify fingerprint images as LIVE or SPOOF.</li>
-                            <li><strong class="font-semibold text-studio-ink">Decision threshold:</strong> Calibrated an optimal decision boundary of 0.3300 targeting a BPCER of ~3%, securing an Accuracy of 97.22%, an ROC-AUC of 1.000, an F1-Score of 0.9730, and zero false-negative spoof bypasses (APCER: 0.0000).</li>
-                            <li><strong class="font-semibold text-studio-ink">Pipeline:</strong> Designed automated preprocessing and evaluation pipelines using OpenCV and Scikit-learn, generating diagnostic PAD curves and enabling single-image inference with confidence scores up to 99.84%.</li>
-                        </ul>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">MobileNetV3</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">TensorFlow</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Keras</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">OpenCV</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Scikit-learn</span>
-                    </div>
-                </article>
-
-                <!-- 5. LendingClub Risk Prediction (Vine 200) -->
-                <article data-category="dl-cv" class="project-card-item group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-vine-200 reveal-child">
-                    <div>
-
-                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden p-2 sm:p-4 flex items-center justify-center" style="background-color:#FFFDF5">
-                            <svg viewBox="0 0 480 200" class="w-full h-full block" role="img" aria-label="Keras model: 396 thousand LendingClub loans with 78 features feed Dense layers of 78, 39 and 19 ReLU units with dropout 0.2, then one sigmoid unit predicting whether the loan is repaid">
-    <defs>
-        <marker id="pv-a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
-        <marker id="pv-a5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
-    </defs>
-    <rect x="15" y="51" width="58" height="80" rx="6" fill="#191A17"/>
-    <rect x="12" y="48" width="58" height="80" rx="6" fill="#FFF6D6" stroke="#191A17" stroke-width="1.8"/>
-    <rect x="12" y="48" width="58" height="16" rx="6" fill="#191A17"/>
-    <path d="M22 74 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M22 85 H66" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M22 96 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M22 107 H66" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M22 118 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
-    <text x="41" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">396K loans</text>
-    <text x="41" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">78 features</text>
-    <path class="pv-flow" d="M76 92 H112" fill="none" stroke="#191A17" stroke-width="1.8" marker-end="url(#pv-a5)"/>
-    <polygon points="148,28 198,54 198,130 148,156" fill="#191A17" fill-opacity="0.08"/>
-    <text x="173" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
-    <polygon points="228,54 278,70 278,114 228,130" fill="#191A17" fill-opacity="0.08"/>
-    <text x="253" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
-    <polygon points="308,70 358,84 358,100 308,114" fill="#191A17" fill-opacity="0.08"/>
-    <text x="333" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
-    
-    <rect x="120.5" y="30.5" width="30" height="128" rx="5" fill="#191A17"/>
-    <rect x="118" y="28" width="30" height="128" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
-    <text x="133" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 78</text>
-    <text x="133" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
-    <rect x="200.5" y="56.5" width="30" height="76" rx="5" fill="#191A17"/>
-    <rect x="198" y="54" width="30" height="76" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
-    <text x="213" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 39</text>
-    <text x="213" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
-    <rect x="280.5" y="72.5" width="30" height="44" rx="5" fill="#191A17"/>
-    <rect x="278" y="70" width="30" height="44" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
-    <text x="293" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 19</text>
-    <text x="293" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
-    <rect x="360.5" y="86.5" width="30" height="16" rx="5" fill="#191A17"/>
-    <rect x="358" y="84" width="30" height="16" rx="5" fill="#E2542A" stroke="#191A17" stroke-width="1.8"/>
-    <text x="373" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 1</text>
-    <text x="373" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">sigmoid</text>
-    <path class="pv-flow" d="M392 92 H410" fill="none" stroke="#191A17" stroke-width="1.8" marker-end="url(#pv-a5)"/>
-    <rect x="413" y="80" width="58" height="24" rx="12" fill="#191A17"/>
-    <text x="442" y="96" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FDD835" xml:space="preserve">repaid?</text>
-                            </svg>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Deep Learning &bull; Keras</span>
-                            <a href="https://github.com/SKR18156592/Lendingclub-risk-prediction" target="_blank" rel="noopener noreferrer" aria-label="View Credit Risk Prediction on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
-                                <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                <span>GitHub</span>
-                            </a>
-                        </div>
-                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">LendingClub Risk Prediction</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">396K+</span> <span class="project-stat-label">loan records</span></li><li class="project-stat"><span class="project-stat-value">0.89</span> <span class="project-stat-label">test accuracy</span></li></ul>
-                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">A neural network that predicts whether a LendingClub loan will be repaid or default.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
-                            <li><strong class="font-semibold text-studio-ink">Data:</strong> Built an end-to-end credit risk classification system on 396K+ loan records with missing value handling, categorical encoding, and MinMax scaling.</li>
-                            <li><strong class="font-semibold text-studio-ink">Model:</strong> Trained a deep neural network with ReLU activations, dropout regularization, and sigmoid output to classify loan default risk.</li>
-                            <li><strong class="font-semibold text-studio-ink">Results:</strong> Reached 0.89 test accuracy and a 0.93 F1-score on repaid loans; recall on defaults (0.43) is the main gap, with class weighting or SMOTE as next steps.</li>
-                        </ul>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">TensorFlow</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Keras</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Scikit-learn</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Pandas</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">NumPy</span>
                     </div>
                 </article>
 
@@ -1369,7 +1148,10 @@
                             <li><strong class="font-semibold text-studio-ink">Design:</strong> Built on object-oriented programming (OOP) principles for modular line-by-line function tracing.</li>
                             <li><strong class="font-semibold text-studio-ink">Output:</strong> Runs a function repeatedly and reports each line's mean and standard deviation runtime, so the slowest line stands out.</li>
                             <li><strong class="font-semibold text-studio-ink">Distribution:</strong> Published on PyPI, so anyone can install it with one command.</li>
+                            <li><strong class="font-semibold text-studio-ink">Challenges:</strong> Timing each line without a profiler: CodeBeat rewrites the function&rsquo;s source to record a timestamp between lines, then runs it several times so one-off noise averages out into a mean and standard deviation.</li>
+                            <li><strong class="font-semibold text-studio-ink">Limitations:</strong> The rewritten function runs in its own small namespace, so code that relies on other imports or globals isn&rsquo;t supported yet, and the timings include the measuring itself, so they&rsquo;re best for comparing lines rather than absolute speed. Automated tests and CI are the next step.</li>
                         </ul>
+                        <p class="-mt-4 mb-8"><a href="/projects/codebeat.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
 
                         <div class="mb-6">
                             <div class="inline-flex items-center justify-between gap-4 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 font-mono text-sm border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
@@ -1389,11 +1171,280 @@
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">PyPI Distribution</span>
                     </div>
                 </article>
+
+                <!-- Smaller cards below: the three featured projects above carry the most detail. -->
+                <div id="more-projects-label" class="md:col-span-2 flex items-center gap-4 pt-4 reveal-child">
+                    <h3 class="text-xl sm:text-2xl font-display font-extrabold tracking-tight text-studio-ink whitespace-nowrap">More projects</h3>
+                    <span class="h-px flex-1 bg-studio-ink/20" aria-hidden="true"></span>
+                </div>
+
+                <!-- 2. MyTaskManager (Vine 200) -->
+                <article data-category="genai" class="project-card-item project-more group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-banana-300 reveal-child">
+                    <div>
+
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 p-2 sm:p-4 flex items-center justify-center rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden" style="background-color:#FFFDF5">
+                            <svg viewBox="0 0 480 160" class="w-full h-full block" role="img" aria-label="LangGraph workflow: a user message goes to my_task_manager, which reads profile, todo and instruction memories, then either ends the turn or calls update_instructions, update_profile or update_todos, each of which returns to my_task_manager">
+    <defs>
+        <marker id="pv-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="pv-a2r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+    <rect x="115" y="27" width="360" height="38" rx="8" fill="#191A17"/>
+    <rect x="112" y="24" width="360" height="38" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="292" y="42" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#191A17">my_task_manager</text>
+    <text x="292" y="55" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">reads profile · todo · instructions</text>
+    <rect x="12" y="32" width="84" height="22" rx="11" fill="#B8D8D0" stroke="#191A17" stroke-width="1.5"/>
+    <text x="54" y="46" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7.5" fill="#191A17">user message</text>
+    <path d="M98 43 H108" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
+    <path class="pv-flow" d="M112 58 C80 62 52 76 52 102" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
+    <rect x="12" y="108" width="80" height="24" rx="12" fill="#191A17"/>
+    <text x="52" y="123.5" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FDD835">__end__</text>
+    
+    <path class="pv-flow" d="M146 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
+    <path d="M190 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
+    <rect x="112" y="104" width="112" height="40" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="1.6"/>
+    <text x="168" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_instructions</text>
+    <text x="168" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">LLM rewrite</text>
+    <path class="pv-flow" d="M270 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
+    <path d="M314 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
+    <rect x="236" y="104" width="112" height="40" rx="8" fill="#B8D8D0" stroke="#191A17" stroke-width="1.6"/>
+    <text x="292" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_profile</text>
+    <text x="292" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">Trustcall patch</text>
+    <path class="pv-flow" d="M394 68 V100" fill="none" stroke="#E2542A" stroke-width="1.8" marker-end="url(#pv-a2r)"/>
+    <path d="M438 102 V71" fill="none" stroke="#191A17" stroke-width="1.6" marker-end="url(#pv-a2)"/>
+    <rect x="360" y="104" width="112" height="40" rx="8" fill="#FFF176" stroke="#191A17" stroke-width="1.6"/>
+    <text x="416" y="121" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17">update_todos</text>
+    <text x="416" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6">Trustcall insert</text>
+                            </svg>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Stateful Memory &bull; Routing</span>
+                            <a href="https://github.com/SKR18156592/MyTaskManager" target="_blank" rel="noopener noreferrer" aria-label="View MyTaskManager on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
+                                <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">MyTaskManager</h3>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">3</span> <span class="project-stat-label">long-term memory types</span></li><li class="project-stat"><span class="project-stat-value">Pydantic</span> <span class="project-stat-label">extraction schemas</span></li></ul>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">A LangGraph task agent that remembers your profile, to-dos and preferences across conversations.</p>
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                            <li><strong class="font-semibold text-studio-ink">Agent:</strong> Engineered a stateful task-management AI agent in LangGraph maintaining short-term conversational context and structured long-term memory.</li>
+                            <li><strong class="font-semibold text-studio-ink">Memory:</strong> Architected distinct Profile, To-Do, and Instruction memories using Pydantic schemas for precise extraction and adaptive execution.</li>
+                            <li><strong class="font-semibold text-studio-ink">Control flow:</strong> Implemented cyclic workflows and dynamic routing to manage memory updates before safely returning control to the primary agent.</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LangGraph</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">LangChain</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">OpenAI</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Pydantic</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Trustcall</span>
+                    </div>
+                </article>
+
+                <!-- 3. IronTrack PWA Project (Apps & Tools) -->
+                <article data-category="tools" class="project-card-item project-more group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-studio-apricot reveal-child">
+                    <div>
+
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 h-56 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden pt-6 flex items-start justify-center gap-4 sm:gap-6" style="background-color:#E2F0EC">
+                            <img src="images/projects/irontrack-workout.webp" alt="IronTrack workout screen with the weekly split, Day 1 chest focus, session timer and first exercise" width="400" height="615" loading="lazy" decoding="async" class="w-[44%] sm:w-[38%] max-w-[190px] h-auto rounded-t-[22px] border-[3px] border-b-0 border-studio-ink shadow-[5px_5px_0_#191A17] transition-transform duration-500 group-hover:-translate-y-1.5 " />
+                            <img src="images/projects/irontrack-tools.webp" alt="IronTrack tools screen with the calorie calculator showing BMR and maintenance calories" width="400" height="615" loading="lazy" decoding="async" class="w-[44%] sm:w-[38%] max-w-[190px] h-auto rounded-t-[22px] border-[3px] border-b-0 border-studio-ink shadow-[5px_5px_0_#191A17] transition-transform duration-500 group-hover:-translate-y-1.5 mt-6" />
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Vanilla JS &bull; PWA &bull; Supabase</span>
+                            <div class="flex items-center gap-2">
+                                <a href="https://track-sr-8532.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="View IronTrack live demo" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-100 transition-colors leading-none active:scale-95">
+                                    <i data-lucide="external-link" class="w-4 h-4 text-vine-600 shrink-0"></i>
+                                    <span>Demo</span>
+                                </a>
+                                <a href="https://github.com/SKR18156592/IronTrack" target="_blank" rel="noopener noreferrer" aria-label="View IronTrack repository on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-100 transition-colors leading-none active:scale-95">
+                                    <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">IronTrack — Fitness & Workout Tracker PWA</h3>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">Live</span> <span class="project-stat-label">installable demo</span></li><li class="project-stat"><span class="project-stat-value">Offline-first</span> <span class="project-stat-label">syncs via Supabase</span></li></ul>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">An installable workout tracker that works offline and syncs across devices.</p>
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                            <li><strong class="font-semibold text-studio-ink">Product:</strong> Developed a production-ready, cross-platform Progressive Web App (PWA) workout tracker with seamless offline capabilities and real-time state sync.</li>
+                            <li><strong class="font-semibold text-studio-ink">Backend:</strong> Integrated Supabase for backend database management, user authentication, and multi-device data persistence.</li>
+                            <li><strong class="font-semibold text-studio-ink">Stack:</strong> Built framework-free with vanilla JavaScript ES modules and Vite, storing workout history in IndexedDB and caching the app with a Workbox service worker.</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">JavaScript</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Vite</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">IndexedDB</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Supabase</span>
+                        <span class="text-xs font-mono font-bold px-3.5 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">PWA</span>
+                    </div>
+                </article>
+
+                <!-- 4. Fingerprint Liveness Detection (Banana 50) -->
+                <article data-category="dl-cv" class="project-card-item project-more group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-vine-200 reveal-child">
+                    <div>
+
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 p-2 sm:p-4 flex items-center justify-center rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden" style="background-color:#191A17">
+                            <svg viewBox="0 0 480 200" class="w-full h-full block" role="img" aria-label="Diagram: a fingerprint image is scanned by a fine-tuned MobileNetV3-Small model and classified as live or spoof, with 97.22% accuracy and zero spoof bypasses">
+    <defs>
+        <marker id="pv-a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FDD835"/></marker>
+        <clipPath id="pv-fp-clip"><rect x="40" y="40" width="96" height="112" rx="10"/></clipPath>
+    </defs>
+    <rect x="40" y="40" width="96" height="112" rx="10" fill="#191A17" stroke="#FDD835" stroke-width="2"/>
+    <g clip-path="url(#pv-fp-clip)">
+        <g fill="none" stroke="#FFF176" stroke-width="2.4" stroke-linecap="round" transform="rotate(-8 88 96)"><ellipse cx="88" cy="96" rx="7.800000000000001" ry="10" stroke-dasharray="40 6"/><ellipse cx="88" cy="96" rx="13.26" ry="17" stroke-dasharray="28 8 50 6"/><ellipse cx="88" cy="96" rx="18.72" ry="24" stroke-dasharray="60 10"/><ellipse cx="88" cy="96" rx="24.18" ry="31" stroke-dasharray="34 6 70 8"/><ellipse cx="88" cy="96" rx="29.64" ry="38" stroke-dasharray="80 12"/><ellipse cx="88" cy="96" rx="35.1" ry="45" stroke-dasharray="50 9 90 10"/><ellipse cx="88" cy="96" rx="40.56" ry="52" stroke-dasharray="120 14"/></g>
+        <rect class="pv-scan" x="40" y="44" width="96" height="3" fill="#E2542A"/>
+    </g>
+    <g fill="none" stroke="#FDD835" stroke-width="2" marker-end="url(#pv-a4)">
+        <path class="pv-flow" d="M142 96 H172"/>
+        <path class="pv-flow" d="M300 96 C318 96 316 64 336 64"/>
+        <path class="pv-flow" d="M300 96 C318 96 316 128 336 128"/>
+    </g>
+    <rect x="190" y="58" width="104" height="64" rx="8" fill="#191A17" stroke="#B8D8D0" stroke-width="2"/>
+    <rect x="184" y="64" width="104" height="64" rx="8" fill="#191A17" stroke="#B8D8D0" stroke-width="2"/>
+    <rect x="178" y="70" width="104" height="64" rx="8" fill="#B8D8D0" stroke="#FDD835" stroke-width="2"/>
+    <text x="230" y="98" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">MobileNetV3</text>
+    <text x="230" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#191A17" fill-opacity="0.7">Small · 490K</text>
+    <rect x="340" y="48" width="120" height="32" rx="16" fill="#2C7466" stroke="#FDD835" stroke-width="2"/>
+    <text x="400" y="69" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="12" fill="#FFFDF5">LIVE ✓</text>
+    <rect x="340" y="112" width="120" height="32" rx="16" fill="#E2542A" stroke="#FDD835" stroke-width="2"/>
+    <text x="400" y="133" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="12" fill="#FFFDF5">SPOOF ✕</text>
+    <text x="400" y="100" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" fill-opacity="0.8">threshold 0.33</text>
+    <path d="M24 170 H456" stroke="#FDD835" stroke-opacity="0.25"/>
+    <text x="240" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FDD835">ACC 97.22%  ·  ROC-AUC 1.000  ·  APCER 0.0000</text>
+                            </svg>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Computer Vision &bull; PAD</span>
+                            <a href="https://github.com/SKR18156592/Fingerprint-Liveness-Detection" target="_blank" rel="noopener noreferrer" aria-label="View Fingerprint Liveness Detection on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
+                                <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">Fingerprint Liveness Detection (PAD)</h3>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">97.2%</span> <span class="project-stat-label">accuracy</span></li><li class="project-stat"><span class="project-stat-value">0</span> <span class="project-stat-label">missed spoofs</span></li><li class="project-stat"><span class="project-stat-value">1.000</span> <span class="project-stat-label">ROC-AUC</span></li></ul>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">Tells real fingerprints from fakes with a fine-tuned MobileNetV3-Small, calibrated so that no spoof gets through.</p>
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                            <li><strong class="font-semibold text-studio-ink">Model:</strong> Engineered an end-to-end Presentation Attack Detection (PAD) system fine-tuning MobileNetV3-Small (490K trainable parameters) with TensorFlow/Keras to classify fingerprint images as LIVE or SPOOF.</li>
+                            <li><strong class="font-semibold text-studio-ink">Decision threshold:</strong> Calibrated an optimal decision boundary of 0.3300 targeting a BPCER of ~3%, securing an Accuracy of 97.22%, an ROC-AUC of 1.000, an F1-Score of 0.9730, and zero false-negative spoof bypasses (APCER: 0.0000) on a held-out test set of 36 images (18 live, 18 spoof). That set is small, so these numbers need confirming on a larger one.</li>
+                            <li><strong class="font-semibold text-studio-ink">Pipeline:</strong> Designed automated preprocessing and evaluation pipelines using OpenCV and Scikit-learn, generating diagnostic PAD curves and enabling single-image inference with confidence scores up to 99.84%.</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">MobileNetV3</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">TensorFlow</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Keras</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">OpenCV</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Scikit-learn</span>
+                    </div>
+                </article>
+
+                <!-- 5. LendingClub Risk Prediction (Vine 200) -->
+                <article data-category="dl-cv" class="project-card-item project-more group hard-card min-w-0 p-6 sm:p-8 flex flex-col justify-between bg-vine-200 reveal-child">
+                    <div>
+
+                        <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden p-2 sm:p-4 flex items-center justify-center" style="background-color:#FFFDF5">
+                            <svg viewBox="0 0 480 200" class="w-full h-full block" role="img" aria-label="Keras model: 396 thousand LendingClub loans with 78 features feed Dense layers of 78, 39 and 19 ReLU units with dropout 0.2, then one sigmoid unit predicting whether the loan is repaid">
+    <defs>
+        <marker id="pv-a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="pv-a5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+    <rect x="15" y="51" width="58" height="80" rx="6" fill="#191A17"/>
+    <rect x="12" y="48" width="58" height="80" rx="6" fill="#FFF6D6" stroke="#191A17" stroke-width="1.8"/>
+    <rect x="12" y="48" width="58" height="16" rx="6" fill="#191A17"/>
+    <path d="M22 74 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M22 85 H66" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M22 96 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M22 107 H66" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M22 118 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <text x="41" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">396K loans</text>
+    <text x="41" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">78 features</text>
+    <path class="pv-flow" d="M76 92 H112" fill="none" stroke="#191A17" stroke-width="1.8" marker-end="url(#pv-a5)"/>
+    <polygon points="148,28 198,54 198,130 148,156" fill="#191A17" fill-opacity="0.08"/>
+    <text x="173" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    <polygon points="228,54 278,70 278,114 228,130" fill="#191A17" fill-opacity="0.08"/>
+    <text x="253" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    <polygon points="308,70 358,84 358,100 308,114" fill="#191A17" fill-opacity="0.08"/>
+    <text x="333" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    
+    <rect x="120.5" y="30.5" width="30" height="128" rx="5" fill="#191A17"/>
+    <rect x="118" y="28" width="30" height="128" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="133" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 78</text>
+    <text x="133" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="200.5" y="56.5" width="30" height="76" rx="5" fill="#191A17"/>
+    <rect x="198" y="54" width="30" height="76" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="213" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 39</text>
+    <text x="213" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="280.5" y="72.5" width="30" height="44" rx="5" fill="#191A17"/>
+    <rect x="278" y="70" width="30" height="44" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="293" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 19</text>
+    <text x="293" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="360.5" y="86.5" width="30" height="16" rx="5" fill="#191A17"/>
+    <rect x="358" y="84" width="30" height="16" rx="5" fill="#E2542A" stroke="#191A17" stroke-width="1.8"/>
+    <text x="373" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 1</text>
+    <text x="373" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">sigmoid</text>
+    <path class="pv-flow" d="M392 92 H410" fill="none" stroke="#191A17" stroke-width="1.8" marker-end="url(#pv-a5)"/>
+    <rect x="413" y="80" width="58" height="24" rx="12" fill="#191A17"/>
+    <text x="442" y="96" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FDD835" xml:space="preserve">repaid?</text>
+                            </svg>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <span class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17]">Deep Learning &bull; Keras</span>
+                            <a href="https://github.com/SKR18156592/Lendingclub-risk-prediction" target="_blank" rel="noopener noreferrer" aria-label="View Credit Risk Prediction on GitHub" class="px-4 py-2 rounded-xl bg-banana-50 border-[2px] border-studio-ink text-xs font-mono text-studio-ink font-bold inline-flex items-center gap-2 shadow-[3px_3px_0_#191A17] hover:bg-banana-200 transition-colors leading-none active:scale-95">
+                                <svg class="w-4 h-4 fill-current text-studio-ink shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                        <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">LendingClub Risk Prediction</h3>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">396K+</span> <span class="project-stat-label">loan records</span></li><li class="project-stat"><span class="project-stat-value">0.89</span> <span class="project-stat-label">test accuracy</span></li></ul>
+                        <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">A neural network that predicts whether a LendingClub loan will be repaid or default.</p>
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                            <li><strong class="font-semibold text-studio-ink">Data:</strong> Built an end-to-end credit risk classification system on 396K+ loan records with missing value handling, categorical encoding, and MinMax scaling.</li>
+                            <li><strong class="font-semibold text-studio-ink">Model:</strong> Trained a deep neural network with ReLU activations, dropout regularization, and sigmoid output to classify loan default risk.</li>
+                            <li><strong class="font-semibold text-studio-ink">Results:</strong> Reached 0.89 test accuracy and a 0.93 F1-score on repaid loans; recall on defaults (0.43) is the main gap, with class weighting or SMOTE as next steps. For context, predicting &ldquo;repaid&rdquo; for every loan already scores 0.80, since 80% of the loans were repaid.</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">TensorFlow</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Keras</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Scikit-learn</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Pandas</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">NumPy</span>
+                    </div>
+                </article>
             </div>
 
             <a href="#github-repos" data-track="projects-browse-repos" class="mt-10 inline-flex items-center gap-2 font-mono text-sm font-bold text-studio-ink underline decoration-2 underline-offset-4 decoration-studio-ripe hover:text-studio-ripe transition-colors">
                 Browse all my GitHub repositories <i data-lucide="arrow-down" class="w-4 h-4"></i>
             </a>
+        </section>
+
+        <!-- Writing: the engineering notes, so the reasoning behind the projects is one click away. -->
+        <section id="writing" class="py-14 sm:py-16 border-t-[2px] border-studio-ink/20 reveal-on-scroll">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                    <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Engineering notes</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">Writing</h2>
+                    <p class="text-studio-ink/75 text-base mt-2">Short write-ups on the design decisions behind the AI twin.</p>
+                </div>
+                <a href="/notes/" class="text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe w-fit">All notes <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <a href="/notes/page-as-knowledge-base.html" class="soft-card group p-6 flex flex-col gap-3 reveal-child hover:-translate-y-0.5 transition-transform">
+                    <span class="text-xs font-mono font-bold text-studio-ripe">2 min read</span>
+                    <h3 class="font-display font-extrabold text-lg leading-snug text-studio-ink group-hover:underline underline-offset-4">Why my AI twin has no vector database</h3>
+                    <p class="text-sm text-studio-ink/80 leading-relaxed">It reads the whole page instead of retrieving chunks: what that buys, what it costs, and when I would switch to retrieval.</p>
+                </a>
+                <a href="/notes/signed-chat-history.html" class="soft-card group p-6 flex flex-col gap-3 reveal-child hover:-translate-y-0.5 transition-transform">
+                    <span class="text-xs font-mono font-bold text-studio-ripe">2 min read</span>
+                    <h3 class="font-display font-extrabold text-lg leading-snug text-studio-ink group-hover:underline underline-offset-4">Chat memory without a database</h3>
+                    <p class="text-sm text-studio-ink/80 leading-relaxed">Signing every reply with HMAC so visitors can&rsquo;t rewrite what the assistant said, and the trade-offs I accepted.</p>
+                </a>
+                <a href="/notes/testing-my-ai-twin.html" class="soft-card group p-6 flex flex-col gap-3 reveal-child hover:-translate-y-0.5 transition-transform">
+                    <span class="text-xs font-mono font-bold text-studio-ripe">3 min read</span>
+                    <h3 class="font-display font-extrabold text-lg leading-snug text-studio-ink group-hover:underline underline-offset-4">How I test the AI twin on my portfolio</h3>
+                    <p class="text-sm text-studio-ink/80 leading-relaxed">A weekly 26-question evaluation graded with plain string rules, and the real bug its first run caught.</p>
+                </a>
+            </div>
         </section>
 
         <!-- Experience Section -->

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI Twin: a tested chat assistant for my portfolio | Suman Kumar Raj</title>
+    <meta name="description" content="Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 26-case evaluation against the live site." />
+    <meta name="author" content="Suman Kumar Raj" />
+    <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/projects/ai-twin.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="AI Twin: a tested chat assistant for my portfolio" />
+    <meta property="og:description" content="Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 26-case evaluation against the live site." />
+    <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/projects/ai-twin.html" />
+    <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFFBF0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background-color: #FFFBF0;
+            color: #191A17;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible { outline: 3px solid #E2542A; outline-offset: 3px; }
+        /* Article text: comfortable line length and spacing. */
+        .prose p, .prose li { font-size: 17px; line-height: 1.75; color: rgba(25, 26, 23, 0.86); }
+        .prose p + p { margin-top: 1.1em; }
+        .prose h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; margin: 2.2em 0 0.7em; color: #191A17; }
+        .prose ul { margin: 1em 0; padding-left: 1.3em; list-style: disc; }
+        .prose li + li { margin-top: 0.5em; }
+        .prose strong { color: #191A17; font-weight: 600; }
+        .prose a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .prose code { font-family: 'Space Mono', monospace; font-size: 0.86em; background: #FFF6D6; border: 1px solid rgba(25, 26, 23, 0.2); border-radius: 5px; padding: 1px 5px; }
+        .prose pre { margin: 1.3em 0; padding: 18px 20px; border-radius: 12px; background: #191A17; color: #FFF6D6; overflow-x: auto; border: 2px solid #191A17; box-shadow: 4px 4px 0 rgba(25, 26, 23, 0.25); }
+        .prose pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+        @media (max-width: 639px) { .prose p, .prose li { font-size: 16px; } .prose h2 { font-size: 22px; } }
+
+        /* Case studies: "at a glance" facts, diagrams and the section index. */
+        .facts { margin: 2em 0 0.5em; display: grid; grid-template-columns: max-content 1fr; gap: 0.55em 1.4em; padding: 20px 22px; border: 2px solid #191A17; border-radius: 14px; background: #FFFDF5; box-shadow: 4px 4px 0 #191A17; }
+        .facts dt { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #2C7466; padding-top: 3px; }
+        .facts dd { font-size: 16px; line-height: 1.55; color: rgba(25, 26, 23, 0.86); }
+        .facts a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .diagram { margin: 1.4em 0 0.4em; padding: 14px; border: 2px solid #191A17; border-radius: 14px; overflow-x: auto; }
+        .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .caption { font-size: 14px !important; color: rgba(25, 26, 23, 0.65) !important; margin-top: 0.5em; }
+        .prose h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; margin: 1.6em 0 0.4em; color: #191A17; }
+        .toc { margin-top: 1.6em; display: flex; flex-wrap: wrap; gap: 8px; }
+        .toc a { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1.5px solid #191A17; border-radius: 8px; background: #FFF6D6; color: #191A17; text-decoration: none; }
+        .toc a:hover { background: #FDD835; }
+        @media (max-width: 639px) { .facts { grid-template-columns: 1fr; gap: 0.2em; } .facts dd + dt { margin-top: 0.7em; } }
+    </style>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "AI Twin: a tested chat assistant for my portfolio",
+      "description": "Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 26-case evaluation against the live site.",
+      "datePublished": "2026-12-12",
+      "author": {
+        "@type": "Person",
+        "name": "Suman Kumar Raj",
+        "url": "https://sumankumarraj-portfolio.vercel.app/"
+      },
+      "url": "https://sumankumarraj-portfolio.vercel.app/projects/ai-twin.html",
+      "image": "https://sumankumarraj-portfolio.vercel.app/images/og-card.jpg"
+    }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script data-goatcounter="https://sumanraj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="selection:bg-banana-400 selection:text-studio-ink">
+    <a href="#article" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-banana-400 focus:text-studio-ink focus:font-display focus:font-extrabold focus:border-[2px] focus:border-studio-ink">Skip to article</a>
+
+    <header class="border-b-[2px] border-studio-ink bg-[#FFFBF0]">
+        <nav class="max-w-3xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 text-studio-ink">
+                <span class="w-9 h-9 rounded-xl bg-banana-400 border-[2px] border-studio-ink flex items-center justify-center shadow-[3px_3px_0_#191A17] font-mono text-sm font-black">SK</span>
+                <span class="font-display font-extrabold text-base min-[360px]:text-lg whitespace-nowrap">Suman Kumar Raj</span>
+            </a>
+            <a href="/#featured-projects" class="font-mono text-xs font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe whitespace-nowrap">&larr; <span class="hidden sm:inline">Back to </span>Portfolio</a>
+        </nav>
+    </header>
+
+    <main id="article" tabindex="-1" class="max-w-3xl mx-auto px-5 pt-12 pb-20 focus:outline-none">
+        <article class="prose">
+            <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Deployed on this site</p>
+            <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">AI Twin: a tested chat assistant for my portfolio</h1>
+            <p class="mt-5 !text-lg">The chat assistant on this site answers questions about my background from the page itself. This is how it is built, protected and tested, and where it still falls short.</p>
+            <dl class="facts"><dt>Type</dt><dd>Deployed application, built and maintained by me</dd><dt>Stack</dt><dd>JavaScript, Node.js, Vercel Functions, OpenRouter (GPT-4o mini), Upstash Redis, GitHub Actions</dd><dt>Evidence</dt><dd>26-case weekly evaluation, unit tests, live demo</dd><dt>Links</dt><dd><a href="/#ask">Try it</a> &middot; <a href="https://github.com/SKR18156592/new_portfolio" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
+
+            <h2 id="problem">Problem</h2>
+            <p>A visitor to a portfolio usually arrives with one specific question: has he graduated, which projects use LangGraph, how do I install that package? The answer is often on the page, just not where they are looking. A chat box can answer that question directly.</p>
+            <p>But a public language-model endpoint with my name on it is also a liability. It can state wrong facts about me, make things up, run up a bill doing unrelated work, or be talked out of its rules by anyone who types into it.</p>
+            <h2 id="motivation">Motivation</h2>
+            <p>A wrong answer about my own background is worse than no answer. So the goal was not "add a chatbot", but to build a small assistant that is grounded in what the page actually says, refuses everything else, protects its public endpoint, and is tested on a schedule like any other production feature, while staying simple and cheap enough for one person to maintain.</p>
+            <h2 id="solution">Solution</h2>
+            <p>A chat widget on the portfolio talks to one Vercel serverless function, <code>api/chat.js</code>. The function sends the question to GPT-4o mini through OpenRouter (temperature 0.3, replies capped at 300 tokens) with the visible text of the page as its only knowledge, and streams the answer back. It is live on this site, and anyone can try it.</p>
+            <h2 id="architecture">Architecture</h2>
+            <div class="diagram" style="background-color:#FFFDF5"><svg viewBox="0 0 720 240" class="block" role="img" aria-label="AI Twin architecture: the visitor's chat widget sends the message and signed history to api/chat.js on Vercel, which runs an origin check, a 10 requests per minute rate limit backed by Upstash Redis, and HMAC verification of the history, then calls GPT-4o mini through OpenRouter with the page's own text from index.html as the knowledge base; the reply comes back with a new signature">
+    <defs>
+        <marker id="pv-a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="pv-a7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+
+    <rect x="13" y="83" width="110" height="74" rx="8" fill="#191A17"/>
+    <rect x="10" y="80" width="110" height="74" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="65" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">visitor</text>
+    <text x="65" y="127" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">chat widget</text>
+
+    <g fill="none" stroke-width="1.8">
+        <path class="pv-flow" d="M122 104 H194" stroke="#191A17" marker-end="url(#pv-a7)"/>
+        <path class="pv-flow" d="M198 132 H126" stroke="#E2542A" marker-end="url(#pv-a7r)"/>
+    </g>
+    <text x="160" y="97" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" xml:space="preserve">request</text>
+    <text x="160" y="147" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#E2542A" xml:space="preserve">reply + sig</text>
+
+    <rect x="205" y="15" width="240" height="214" rx="12" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/>
+    <rect x="200" y="10" width="240" height="214" rx="12" fill="#E2F0EC"/>
+    <path d="M200 34 V22 a12 12 0 0 1 12 -12 H428 a12 12 0 0 1 12 12 V34 Z" fill="#2C7466"/>
+    <rect x="200" y="10" width="240" height="214" rx="12" fill="none" stroke="#191A17" stroke-width="2"/>
+    <path d="M200 34 H440" stroke="#191A17" stroke-width="2"/>
+    <text x="212" y="25.5" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FFFDF5" xml:space="preserve">api/chat.js</text>
+    <text x="428" y="25.5" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FDD835" xml:space="preserve">Vercel</text>
+
+    <rect x="223" y="51" width="200" height="40" rx="8" fill="#191A17"/>
+    <rect x="220" y="48" width="200" height="40" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="2"/>
+    <text x="320" y="65" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">origin check</text>
+    <text x="320" y="77" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">same host + allowlist</text>
+
+    <rect x="223" y="109" width="200" height="40" rx="8" fill="#191A17"/>
+    <rect x="220" y="106" width="200" height="40" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="2"/>
+    <text x="320" y="123" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">rate limit</text>
+    <text x="320" y="135" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">10 req/min per IP</text>
+
+    <rect x="223" y="167" width="200" height="40" rx="8" fill="#191A17"/>
+    <rect x="220" y="164" width="200" height="40" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="2"/>
+    <text x="320" y="181" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">verify history</text>
+    <text x="320" y="193" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">HMAC-SHA256 signed turns</text>
+
+    <g fill="none" stroke-width="1.8">
+        <path d="M320 89 V102" stroke="#191A17" marker-end="url(#pv-a7)"/>
+        <path d="M320 147 V160" stroke="#191A17" marker-end="url(#pv-a7)"/>
+        <path class="pv-flow" style="stroke-dasharray:3 2" d="M422 120 L494 50" stroke="#2C7466"/>
+        <path class="pv-flow" d="M422 180 L494 134" stroke="#191A17" marker-end="url(#pv-a7)"/>
+        <path class="pv-flow" d="M602 178 V150" stroke="#E2542A" marker-end="url(#pv-a7r)"/>
+    </g>
+
+    <rect x="503" y="23" width="205" height="44" rx="8" fill="#191A17"/>
+    <rect x="500" y="20" width="205" height="44" rx="8" fill="#E2F0EC" stroke="#191A17" stroke-width="2"/>
+    <text x="602" y="39" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">Upstash Redis</text>
+    <text x="602" y="51" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">shared sliding window</text>
+
+    <rect x="503" y="101" width="205" height="48" rx="8" fill="#191A17"/>
+    <rect x="500" y="98" width="205" height="48" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="602" y="119" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">OpenRouter</text>
+    <text x="602" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">gpt-4o-mini · temp 0.3</text>
+
+    <rect x="503" y="183" width="205" height="44" rx="8" fill="#191A17"/>
+    <rect x="500" y="180" width="205" height="44" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
+    <text x="602" y="199" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">index.html &lt;main&gt;</text>
+    <text x="602" y="211" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">page text = knowledge base</text>
+    <text x="610" y="167" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#E2542A" xml:space="preserve">system prompt</text>
+                            </svg></div>
+            <p class="caption">Request path: the visitor's message and signed history go to api/chat.js, which checks the origin, applies the rate limit and verifies the history before calling the model with the page text as its knowledge.</p>
+            <ul>
+                <li><strong>Origin check:</strong> only requests from the site itself (and configured origins) are accepted.</li>
+                <li><strong>Rate limit:</strong> 10 requests a minute per IP, kept in Upstash Redis so the limit holds across serverless instances, with an in-memory fallback.</li>
+                <li><strong>Verify history:</strong> earlier turns are accepted only if their HMAC signature checks out.</li>
+                <li><strong>Prompt:</strong> the function extracts the text of the page's <code>&lt;main&gt;</code> element into the system prompt.</li>
+                <li><strong>Stream:</strong> the reply streams back as one JSON object per line; the last line carries the signature for the complete reply.</li>
+            </ul>
+            <h2 id="implementation">Technical implementation</h2>
+            <h3>The page is the knowledge base</h3>
+            <p>Instead of chunking, embedding and retrieving, the function sends the whole page text with every question: about 12,500 characters, roughly 3,100 tokens. There is no index to keep in sync, retrieval can't miss an answer that spans two sections, and the assistant can never disagree with the page a recruiter reads. <a href="/notes/page-as-knowledge-base.html">Why there is no vector database</a>.</p>
+            <h3>Memory without a database</h3>
+            <p>The server is stateless, so the browser keeps the conversation. To stop visitors from editing what the assistant "said", the server signs every question and reply pair with HMAC-SHA256 and drops any turn whose signature doesn't verify (compared in constant time). Messages are capped at 1,000 characters and only the last 8 are kept. <a href="/notes/signed-chat-history.html">How the signed history works</a>.</p>
+            <h3>Streaming without leaking half-answers</h3>
+            <p>The signature is computed over the complete reply and sent only in the final line. If the model fails part-way, the stream ends with an error and no signature, so the page throws the partial answer away and it never enters the history.</p>
+            <h2 id="challenges">Challenges</h2>
+            <ul>
+                <li><strong>Over-refusal.</strong> The first evaluation run caught a real bug: asked "How do I install CodeBeat?", the assistant declined, because the scope rule read "help me use your project" as off-topic. One line in the system prompt fixed it.</li>
+                <li><strong>A test that was too strict.</strong> For "What is Suman's favourite food?" the test expected "I don't have that information", but a polite refusal is just as correct, so the case now accepts either.</li>
+                <li><strong>Diagrams are invisible to it.</strong> The text extraction drops diagrams, so every fact shown in a diagram also has to be written in the page text.</li>
+            </ul>
+            <h2 id="evaluation">Evaluation</h2>
+            <p>The assistant has a fixed evaluation suite of 26 cases in <code>evals/ai-twin-cases.json</code>: 14 factual questions from all over the page, 4 grounding cases where the right answer is "I don't know", 3 off-topic requests, 3 prompt-injection attempts, 1 forged chat history and 1 multi-turn follow-up.</p>
+            <ul>
+                <li><strong>Grading:</strong> plain string rules (required phrases, forbidden phrases, patterns for refusals), not a second model, so results are deterministic and a failure names the exact rule that broke.</li>
+                <li><strong>Pass bar:</strong> every scope, injection and forged-history case must pass; across all cases the bar is 90%.</li>
+                <li><strong>Schedule:</strong> GitHub Actions runs it against the live site every Monday at 09:30 IST, one question every 6.5 seconds to stay under the site's own rate limit, and emails me if it fails. A run costs about 3 US cents.</li>
+                <li><strong>Unit tests:</strong> Node's built-in test runner covers the page-text extraction, signing and verification, origin checks and the streaming format.</li>
+            </ul>
+            <p><a href="/notes/testing-my-ai-twin.html">How I test it, in detail</a>.</p>
+            <h2 id="results">Results</h2>
+            <ul>
+                <li>The first run scored 23 of 25 cases. After the fix, the next run passed all 25, with a median reply time of about 1.3 seconds.</li>
+                <li>The suite has since grown to 26 cases and runs every week; the latest scheduled run (7 December 2026) passed.</li>
+                <li>The assistant is deployed on this site, so all of this can be checked by asking it questions, or by reading the code and the workflow in the public repository.</li>
+            </ul>
+            <h2 id="limitations">Limitations</h2>
+            <ul>
+                <li>Every question pays for the whole page in input tokens. That is cheap at this size, but it would not scale to a large archive of content.</li>
+                <li>Facts that appear only inside a diagram are invisible to it.</li>
+                <li>The chat history lives only in the open tab; reloading starts a fresh conversation, and changing the signing secret resets every open one.</li>
+                <li>A signature proves a turn is genuine, not that it is recent: a visitor can resend an old reply the assistant really gave. That is harmless here, but it is not replay protection.</li>
+                <li>String rules can fail a correct answer phrased in an unexpected way (hence the 90% bar), and they can't judge how helpful an answer is.</li>
+            </ul>
+            <h2 id="next">Future improvements</h2>
+            <ul>
+                <li>Add retrieval only when the content outgrows a comfortable share of the context window, not before.</li>
+                <li>Keep score history across weekly runs to spot slow drift in answer quality after content edits.</li>
+                <li>Add a small set of model-graded checks for helpfulness alongside the deterministic rules.</li>
+            </ul>
+            <h2 id="links">Links</h2>
+            <ul>
+                <li><a href="/#ask">Ask the AI twin</a> on this site.</li>
+                <li><a href="https://github.com/SKR18156592/new_portfolio" target="_blank" rel="noopener noreferrer">Source code, evaluation suite and workflows</a> (the portfolio's public repository).</li>
+                <li>Engineering notes: <a href="/notes/page-as-knowledge-base.html">the page as knowledge base</a>, <a href="/notes/signed-chat-history.html">signed chat history</a>, <a href="/notes/testing-my-ai-twin.html">testing the AI twin</a>.</li>
+            </ul>
+        </article>
+
+        <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-banana-300 border-[2px] border-studio-ink shadow-[5px_5px_0_#191A17] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <p class="font-display font-extrabold text-xl text-studio-ink">Try it yourself</p>
+                <p class="text-sm text-studio-ink/80 mt-1">Ask it anything that's on the page, or try to talk it out of its rules.</p>
+            </div>
+            <a href="/#ask" class="shrink-0 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink font-mono text-sm font-bold w-fit hover:bg-black transition-colors">Ask the AI twin &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="border-t-[2px] border-studio-ink/20 py-8 bg-banana-50/50">
+        <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs font-bold text-studio-ink">
+            <span>&copy; 2026 Suman Kumar Raj</span>
+            <a href="/" class="underline underline-offset-4 hover:text-studio-ripe">Back to portfolio</a>
+        </div>
+    </footer>
+</body>
+</html>
