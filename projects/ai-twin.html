@@ -323,7 +323,7 @@
             </ul>
             <h2 id="implementation">Technical implementation</h2>
             <h3>The page is the knowledge base</h3>
-            <p>Instead of chunking, embedding and retrieving, the function sends the whole page text with every question: about 12,500 characters, roughly 3,100 tokens. There is no index to keep in sync, retrieval can't miss an answer that spans two sections, and the assistant can never disagree with the page a recruiter reads. <a href="/notes/page-as-knowledge-base.html">Why there is no vector database</a>.</p>
+            <p>Instead of chunking, embedding and retrieving, the function sends the whole page text with every question: about 16,000 characters, roughly 4,000 tokens. There is no index to keep in sync, retrieval can't miss an answer that spans two sections, and the assistant can never disagree with the page a recruiter reads. <a href="/notes/page-as-knowledge-base.html">Why there is no vector database</a>.</p>
             <h3>Memory without a database</h3>
             <p>The server is stateless, so the browser keeps the conversation. To stop visitors from editing what the assistant "said", the server signs every question and reply pair with HMAC-SHA256 and drops any turn whose signature doesn't verify (compared in constant time). Messages are capped at 1,000 characters and only the last 8 are kept. <a href="/notes/signed-chat-history.html">How the signed history works</a>.</p>
             <h3>Streaming without leaking half-answers</h3>

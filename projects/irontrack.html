@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>IronTrack: an offline-first workout tracker that syncs | Suman Kumar Raj</title>
+    <meta name="description" content="Case study: an installable workout tracker that works fully offline and syncs across devices through Supabase, with per-record sync, conflict merging and 178 unit tests." />
+    <meta name="author" content="Suman Kumar Raj" />
+    <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/projects/irontrack.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="IronTrack: an offline-first workout tracker that syncs" />
+    <meta property="og:description" content="Case study: an installable workout tracker that works fully offline and syncs across devices through Supabase, with per-record sync, conflict merging and 178 unit tests." />
+    <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/projects/irontrack.html" />
+    <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/irontrack.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="IronTrack: an offline-first workout tracker that syncs, by Suman Kumar Raj" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/irontrack.jpg" />
+    <meta name="theme-color" content="#FFFBF0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background-color: #FFFBF0;
+            color: #191A17;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible { outline: 3px solid #E2542A; outline-offset: 3px; }
+        /* Article text: comfortable line length and spacing. */
+        .prose p, .prose li { font-size: 17px; line-height: 1.75; color: rgba(25, 26, 23, 0.86); }
+        .prose p + p { margin-top: 1.1em; }
+        .prose h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; margin: 2.2em 0 0.7em; color: #191A17; }
+        .prose ul { margin: 1em 0; padding-left: 1.3em; list-style: disc; }
+        .prose li + li { margin-top: 0.5em; }
+        .prose strong { color: #191A17; font-weight: 600; }
+        .prose a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .prose code { font-family: 'Space Mono', monospace; font-size: 0.86em; background: #FFF6D6; border: 1px solid rgba(25, 26, 23, 0.2); border-radius: 5px; padding: 1px 5px; }
+        .prose pre { margin: 1.3em 0; padding: 18px 20px; border-radius: 12px; background: #191A17; color: #FFF6D6; overflow-x: auto; border: 2px solid #191A17; box-shadow: 4px 4px 0 rgba(25, 26, 23, 0.25); }
+        .prose pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+        @media (max-width: 639px) { .prose p, .prose li { font-size: 16px; } .prose h2 { font-size: 22px; } }
+
+        /* Case studies: "at a glance" facts, diagrams and the section index. */
+        .facts { margin: 2em 0 0.5em; display: grid; grid-template-columns: max-content 1fr; gap: 0.55em 1.4em; padding: 20px 22px; border: 2px solid #191A17; border-radius: 14px; background: #FFFDF5; box-shadow: 4px 4px 0 #191A17; }
+        .facts dt { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #2C7466; padding-top: 3px; }
+        .facts dd { font-size: 16px; line-height: 1.55; color: rgba(25, 26, 23, 0.86); }
+        .facts a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .diagram { margin: 1.4em 0 0.4em; padding: 14px; border: 2px solid #191A17; border-radius: 14px; overflow-x: auto; }
+        .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .caption { font-size: 14px !important; color: rgba(25, 26, 23, 0.65) !important; margin-top: 0.5em; }
+        @media (max-width: 639px) { .diagram + .caption::before { content: "Swipe sideways to see the whole diagram. "; font-weight: 700; color: #191A17; } }
+        .prose h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; margin: 1.6em 0 0.4em; color: #191A17; }
+        .toc { margin-top: 1.6em; display: flex; flex-wrap: wrap; gap: 8px; }
+        .toc a { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1.5px solid #191A17; border-radius: 8px; background: #FFF6D6; color: #191A17; text-decoration: none; }
+        .toc a:hover { background: #FDD835; }
+        @media (max-width: 639px) { .facts { grid-template-columns: 1fr; gap: 0.2em; } .facts dd + dt { margin-top: 0.7em; } }
+    </style>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "IronTrack: an offline-first workout tracker that syncs",
+      "description": "Case study: an installable workout tracker that works fully offline and syncs across devices through Supabase, with per-record sync, conflict merging and 178 unit tests.",
+      "datePublished": "2026-12-12",
+      "author": {
+        "@type": "Person",
+        "name": "Suman Kumar Raj",
+        "url": "https://sumankumarraj-portfolio.vercel.app/"
+      },
+      "url": "https://sumankumarraj-portfolio.vercel.app/projects/irontrack.html",
+      "image": "https://sumankumarraj-portfolio.vercel.app/images/og/irontrack.jpg"
+    }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script data-goatcounter="https://sumanraj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="selection:bg-banana-400 selection:text-studio-ink">
+    <a href="#article" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-banana-400 focus:text-studio-ink focus:font-display focus:font-extrabold focus:border-[2px] focus:border-studio-ink">Skip to article</a>
+
+    <header class="border-b-[2px] border-studio-ink bg-[#FFFBF0]">
+        <nav class="max-w-3xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 text-studio-ink">
+                <span class="w-9 h-9 rounded-xl bg-banana-400 border-[2px] border-studio-ink flex items-center justify-center shadow-[3px_3px_0_#191A17] font-mono text-sm font-black">SK</span>
+                <span class="font-display font-extrabold text-base min-[360px]:text-lg whitespace-nowrap">Suman Kumar Raj</span>
+            </a>
+            <a href="/#featured-projects" class="font-mono text-xs font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe whitespace-nowrap">&larr; <span class="hidden sm:inline">Back to </span>Portfolio</a>
+        </nav>
+    </header>
+
+    <main id="article" tabindex="-1" class="max-w-3xl mx-auto px-5 pt-12 pb-20 focus:outline-none">
+        <article class="prose">
+            <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Live app</p>
+            <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">IronTrack: an offline-first workout tracker that syncs</h1>
+            <p class="mt-5 !text-lg">A workout tracker that works with no signal and keeps the same history on every device. This is how it stores, syncs and merges data, the bugs that shaped it, and what is still untested.</p>
+            <dl class="facts"><dt>Type</dt><dd>Personal product, built and maintained by me; live and installable</dd><dt>Stack</dt><dd>Vanilla JavaScript (ES modules), Vite, IndexedDB, Workbox service worker, Supabase (Auth, Postgres with row-level security, Realtime), Vitest, Playwright, GitHub Actions</dd><dt>Evidence</dt><dd>178 unit tests, 6 browser smoke tests, CI on every pull request; 215 commits, 29 merged pull requests</dd><dt>Links</dt><dd><a href="https://track-sr-8532.vercel.app" target="_blank" rel="noopener noreferrer">Open the app</a> &middot; <a href="https://github.com/SKR18156592/IronTrack" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://irontrack-landing.vercel.app" target="_blank" rel="noopener noreferrer">Website</a></dd></dl>
+            <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
+
+            <h2 id="problem">Problem</h2>
+            <p>Gyms are often basements with poor signal, and a workout log is written one set at a time between rest periods. A logger that needs the network stalls or drops sets there. One that keeps everything on the phone works offline, but the history is stuck on that device and gone if the phone is lost or replaced.</p>
+            <h2 id="motivation">Motivation</h2>
+            <p>The goal was a workout tracker that behaves like a native app: it opens instantly, works with no connection at all, and still keeps the same history on a phone and a laptop. The hard part is not the screens but the data: letting two devices change the same history while offline and merging them later without ever losing a logged set. I also built it without a framework, to work directly with the browser's storage, service worker and module APIs.</p>
+            <h2 id="solution">Solution</h2>
+            <p>IronTrack is an installable Progressive Web App, <a href="https://track-sr-8532.vercel.app" target="_blank" rel="noopener noreferrer">live here</a>. You plan a weekly training split, log weight, reps, set tag and reps in reserve for each set with a rest timer, and see history, estimated one-rep-max trends, volume per muscle group and a muscle recovery heatmap. Each exercise shows what you did last time on the same equipment and suggests today's weight with a simple double-progression rule. A nutrition tab sets calorie and macro targets from your profile and goal and keeps a daily log of food, water and body weight.</p>
+            <p>Everything works offline, with no account. Signing in with email and password adds sync across devices through Supabase.</p>
+            <h2 id="architecture">Architecture</h2>
+            <div class="diagram" style="background-color:#FFFDF5"><svg viewBox="0 0 720 262" class="block" role="img" aria-label="IronTrack architecture: on the device, the app's screens read and write localStorage (settings, plan, profile) and IndexedDB (workout history and nutrition log), and a service worker serves the precached build so the app starts offline. A sync engine uploads changed records 800 milliseconds after an edit and pulls changes on startup, focus, reconnect and every 30 seconds. It talks to Supabase: Auth for email and password sign-in, Postgres with row-level security holding the user_sync, workout_sessions and nutrition_log tables, and Realtime, which tells other devices to pull.">
+    <defs>
+        <marker id="it-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="it-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+    <rect x="15" y="15" width="300" height="238" rx="12" fill="#B8D8D0" stroke="#191A17" stroke-width="2"/>
+    <rect x="10" y="10" width="300" height="238" rx="12" fill="#E2F0EC"/>
+    <path d="M10 34 V22 a12 12 0 0 1 12 -12 H298 a12 12 0 0 1 12 12 V34 Z" fill="#2C7466"/>
+    <rect x="10" y="10" width="300" height="238" rx="12" fill="none" stroke="#191A17" stroke-width="2"/>
+    <path d="M10 34 H310" stroke="#191A17" stroke-width="2"/>
+    <text x="22" y="25.5" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FFFDF5" xml:space="preserve">this device</text>
+    <text x="298" y="25.5" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#FDD835" xml:space="preserve">works offline</text>
+    <rect x="31" y="49" width="264" height="40" rx="8" fill="#191A17"/>
+    <rect x="28" y="46" width="264" height="40" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="160.0" y="64.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">app screens</text>
+    <text x="160.0" y="76.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">vanilla JS modules · render/*</text>
+    <rect x="31" y="113" width="124" height="44" rx="8" fill="#191A17"/>
+    <rect x="28" y="110" width="124" height="44" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="2"/>
+    <text x="90.0" y="130.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">localStorage</text>
+    <text x="90.0" y="142.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">settings · plan · profile</text>
+    <rect x="171" y="113" width="124" height="44" rx="8" fill="#191A17"/>
+    <rect x="168" y="110" width="124" height="44" rx="8" fill="#FFFDF5" stroke="#191A17" stroke-width="2"/>
+    <text x="230.0" y="130.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">IndexedDB</text>
+    <text x="230.0" y="142.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">history · nutrition log</text>
+    <rect x="31" y="185" width="264" height="44" rx="8" fill="#191A17"/>
+    <rect x="28" y="182" width="264" height="44" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
+    <text x="160.0" y="202.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">service worker</text>
+    <text x="160.0" y="214.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">precached build · starts offline</text>
+    <g fill="none" stroke-width="1.8">
+        <path d="M90 88 V106" stroke="#191A17" marker-end="url(#it-a)"/>
+        <path d="M230 88 V106" stroke="#191A17" marker-end="url(#it-a)"/>
+        <path d="M312 120 H356" stroke="#191A17" marker-end="url(#it-a)"/>
+        <path d="M358 146 H316" stroke="#191A17" marker-end="url(#it-a)"/>
+        <path d="M500 100 H548" stroke="#191A17" marker-end="url(#it-a)"/>
+        <path d="M550 124 H504" stroke="#191A17" marker-end="url(#it-a)"/>
+        <path d="M552 196 C 520 196, 470 196, 440 166" stroke="#E2542A" stroke-dasharray="4 3" marker-end="url(#it-ar)"/>
+    </g>
+    <text x="334" y="113" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" xml:space="preserve">edits</text>
+    <text x="336" y="160" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" xml:space="preserve">merged</text>
+    <text x="524" y="93" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" xml:space="preserve">push</text>
+    <text x="526" y="137" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" xml:space="preserve">pull</text>
+    <text x="492" y="212" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#E2542A" xml:space="preserve">change → pull now</text>
+    <rect x="365" y="95" width="136" height="72" rx="8" fill="#191A17"/>
+    <rect x="362" y="92" width="136" height="72" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
+    <text x="430.0" y="116" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">sync engine</text>
+    <text x="430" y="134" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">row-sync · settings-merge</text>
+    <text x="430" y="147" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">800 ms debounce · 30 s poll</text>
+    <rect x="561" y="15" width="154" height="238" rx="12" fill="#E2F0EC" stroke="#191A17" stroke-width="2"/>
+    <rect x="556" y="10" width="154" height="238" rx="12" fill="#FFFDF5"/>
+    <path d="M556 34 V22 a12 12 0 0 1 12 -12 H698 a12 12 0 0 1 12 12 V34 Z" fill="#191A17"/>
+    <rect x="556" y="10" width="154" height="238" rx="12" fill="none" stroke="#191A17" stroke-width="2"/>
+    <path d="M556 34 H710" stroke="#191A17" stroke-width="2"/>
+    <text x="568" y="25.5" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#FFFDF5" xml:space="preserve">Supabase</text>
+    <text x="698" y="25.5" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#FDD835" xml:space="preserve">RLS</text>
+    <rect x="573" y="47" width="126" height="38" rx="8" fill="#191A17"/>
+    <rect x="570" y="44" width="126" height="38" rx="8" fill="#E2F0EC" stroke="#191A17" stroke-width="2"/>
+    <text x="633.0" y="61.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">Auth</text>
+    <text x="633.0" y="73.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">email + password</text>
+    <rect x="573" y="99" width="126" height="52" rx="8" fill="#191A17"/>
+    <rect x="570" y="96" width="126" height="52" rx="8" fill="#E2F0EC" stroke="#191A17" stroke-width="2"/>
+    <text x="633.0" y="116" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">Postgres</text>
+    <text x="633.0" y="129" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">user_sync · sessions</text>
+    <text x="633" y="139" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">nutrition_log</text>
+    <rect x="573" y="179" width="126" height="40" rx="8" fill="#191A17"/>
+    <rect x="570" y="176" width="126" height="40" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
+    <text x="633.0" y="194.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">Realtime</text>
+    <text x="633.0" y="206.0" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">changes · broadcast</text>
+</svg>
+</div>
+            <p class="caption">Data path: the screens read and write storage on the device first; the sync engine uploads changed records and pulls other devices' changes from Supabase, and Realtime tells it when to pull.</p>
+            <ul>
+                <li><strong>The device is the source of truth.</strong> Workout history and the nutrition log live in IndexedDB; settings, the training plan and the profile live in <code>localStorage</code>. The app reads and writes these first and never waits for the network.</li>
+                <li><strong>Sync engine:</strong> after an edit it uploads only what changed; it pulls on startup, sign-in, focus, reconnect and every 30 seconds while the app is visible.</li>
+                <li><strong>Supabase:</strong> Auth for email sign-in; three Postgres tables (<code>user_sync</code> with one row per user for settings, <code>workout_sessions</code> and <code>nutrition_log</code> with one row per record), each locked to its owner by row-level security; Realtime to tell other devices to pull.</li>
+                <li><strong>Service worker:</strong> precaches the whole build, so the app starts offline after the first visit.</li>
+            </ul>
+            <h2 id="implementation">Technical implementation</h2>
+            <h3>Uploading only what changed</h3>
+            <p>Every edit marks the data unsynced and schedules an upload 800 ms later, so a burst of taps becomes one request. For workout sessions and nutrition entries the app keeps a fingerprint of each record's last synced version and uploads only records whose fingerprint differs, in chunks of 100. A deleted record is uploaded as a row with <code>deleted = true</code>, so the deletion reaches other devices instead of the record coming back.</p>
+            <h3>Pulling without missing writes</h3>
+            <p>A pull asks only for rows changed since the newest <code>updated_at</code> it has seen, set by the server, 500 rows a page. Because a write can commit with an earlier timestamp than one already pulled, every pull re-reads a minute back; applying a row twice is harmless. Unsynced local edits are uploaded before a pull, so a pull can never overwrite them.</p>
+            <h3>Merging conflicts</h3>
+            <p>Sessions logged on two devices while out of sync are merged by id, so both are kept. If the same session changed on both, the version not yet uploaded wins, and a deletion always wins. Settings merge per key: each device stores a fingerprint of every setting as of its last sync, and before uploading it takes any setting another device changed since then, so an upload never undoes someone else's change. The <code>user_sync</code> row is written only if it hasn't changed since it was read; otherwise the app merges again and retries.</p>
+            <h3>Offline caching</h3>
+            <p>The service worker is built with Workbox from <code>src/sw.js</code>. The build fills in every file with a revision, so <code>index.html</code> and its scripts always come from the same build and a new deploy downloads only the files that changed. Supabase requests are never cached.</p>
+            <h3>Accounts and security</h3>
+            <p>The Supabase anon key ships in the bundle by design, so row-level security is what protects the data: each user can read and write only their own rows. New accounts must confirm their email, common domain typos are caught before sending, an optional Cloudflare Turnstile check blocks bots, and <strong>Delete account</strong> removes the user and, through cascading deletes, all their rows. User-entered text is escaped before it reaches the page.</p>
+            <h2 id="challenges">Challenges</h2>
+            <p>The bugs worth describing were all about data, and each is fixed in the public history:</p>
+            <ul>
+                <li><strong>Offline edits overwritten on reconnect.</strong> Early on, a pull could replace changes made offline that hadn't been uploaded yet. The fix was to track unsynced edits explicitly, upload them before every pull and ignore the Realtime echo of the device's own upload.</li>
+                <li><strong>One device undoing another's settings.</strong> A device that edited settings offline uploaded its whole stale copy on reconnect, replacing settings another device had changed meanwhile; that device then saw its new settings missing and deleted them locally too. The per-setting fingerprints described above replaced the whole-row upload.</li>
+                <li><strong>Silent storage failures.</strong> <code>localStorage</code> holds about 5 MB, and a full store made saves fail quietly, so a session could be reported as saved when it wasn't. Writes now report failures, profile photos are shrunk to 256 px, and workout history moved to IndexedDB, which isn't limited that way.</li>
+                <li><strong>Shared devices.</strong> Signing in as a different user could show the previous user's local data. Local data is now tagged with its owner and cleared on sign-out (after uploading it) and when another account signs in.</li>
+            </ul>
+            <h2 id="evaluation">Evaluation</h2>
+            <ul>
+                <li><strong>Unit tests:</strong> 178 Vitest tests in 26 files. The sync engine runs against an in-memory fake of the Supabase client that can go offline or simulate a second device writing in between, covering offline edits, deletions, conflicts and the move of old history into rows. The merge functions are pure and tested directly.</li>
+                <li><strong>Browser smoke tests:</strong> 6 Playwright tests against the production build, with Supabase and Google Fonts blocked so they never depend on the network: logging a set and keeping it after a reload, restoring an in-progress session, confirming before removing an exercise, opening every tab, starting offline after the first visit, and the first-run setup.</li>
+                <li><strong>CI:</strong> GitHub Actions runs lint, a formatting check, the unit tests, the build and the smoke tests on every pull request and every push to <code>main</code>.</li>
+            </ul>
+            <h2 id="results">Results</h2>
+            <ul>
+                <li>The app is live and installable on iOS, Android and desktop at <a href="https://track-sr-8532.vercel.app" target="_blank" rel="noopener noreferrer">track-sr-8532.vercel.app</a>, with a separate <a href="https://irontrack-landing.vercel.app" target="_blank" rel="noopener noreferrer">website</a>, privacy policy and terms.</li>
+                <li>215 commits and 29 merged pull requests, each through CI; the latest run on <code>main</code> passed.</li>
+                <li>All 178 unit tests pass (run on 12 December 2026).</li>
+                <li>I don't publish usage numbers here, so this page makes no claims about users.</li>
+            </ul>
+            <h2 id="limitations">Limitations</h2>
+            <ul>
+                <li><strong>Sync is never tested against a real Supabase.</strong> The unit tests use a fake client and the smoke tests run signed out, so a change in Supabase's real behaviour would not be caught by CI.</li>
+                <li>If the same setting is changed on two devices before they sync, the device that uploads last wins; there is no prompt to choose.</li>
+                <li>A session changed on two devices is kept whole from one of them, not merged set by set.</li>
+                <li>In some private-browsing modes IndexedDB can't be opened, and history falls back to <code>localStorage</code> and its ~5 MB limit.</li>
+                <li>The first offline launch before the fonts are cached uses fallback fonts, and deleting an account needs a connection.</li>
+            </ul>
+            <h2 id="next">Future improvements</h2>
+            <ul>
+                <li>Run the sync tests against a local Supabase in CI, so the real API and row-level security are tested too.</li>
+                <li>Merge a session changed on two devices set by set instead of keeping one version whole.</li>
+                <li>Measure sync time with a few years of history, to know when paging or the 30-second poll needs to change.</li>
+            </ul>
+            <h2 id="links">Links</h2>
+            <ul>
+                <li><a href="https://track-sr-8532.vercel.app" target="_blank" rel="noopener noreferrer">Open the app</a> (works without an account).</li>
+                <li><a href="https://github.com/SKR18156592/IronTrack" target="_blank" rel="noopener noreferrer">Source code, tests and CI</a> on GitHub.</li>
+                <li><a href="https://irontrack-landing.vercel.app" target="_blank" rel="noopener noreferrer">Website</a> (<a href="https://github.com/SKR18156592/irontrack-landing" target="_blank" rel="noopener noreferrer">source</a>).</li>
+            </ul>
+        </article>
+
+        <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-banana-300 border-[2px] border-studio-ink shadow-[5px_5px_0_#191A17] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <p class="font-display font-extrabold text-xl text-studio-ink">Try it yourself</p>
+                <p class="text-sm text-studio-ink/80 mt-1">Log a workout with no account, then turn on airplane mode and reload.</p>
+            </div>
+            <a href="https://track-sr-8532.vercel.app" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink font-mono text-sm font-bold w-fit hover:bg-black transition-colors">Open IronTrack &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="border-t-[2px] border-studio-ink/20 py-8 bg-banana-50/50">
+        <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs font-bold text-studio-ink">
+            <span>&copy; 2026 Suman Kumar Raj</span>
+            <a href="/" class="underline underline-offset-4 hover:text-studio-ripe">Back to portfolio</a>
+        </div>
+    </footer>
+</body>
+</html>

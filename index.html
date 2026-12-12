@@ -1270,7 +1270,10 @@
                             <li><strong class="font-semibold text-studio-ink">Product:</strong> Developed a production-ready, cross-platform Progressive Web App (PWA) workout tracker with seamless offline capabilities and real-time state sync.</li>
                             <li><strong class="font-semibold text-studio-ink">Backend:</strong> Integrated Supabase for backend database management, user authentication, and multi-device data persistence.</li>
                             <li><strong class="font-semibold text-studio-ink">Stack:</strong> Built framework-free with vanilla JavaScript ES modules and Vite, storing workout history in IndexedDB and caching the app with a Workbox service worker.</li>
+                            <li><strong class="font-semibold text-studio-ink">Challenges:</strong> Syncing two devices that change data offline without losing any of it: records sync one row each with deletions kept as tombstones, and settings merge per key, after an early version let one device&rsquo;s stale upload undo another&rsquo;s changes. 178 unit tests run the sync engine against a fake Supabase client.</li>
+                            <li><strong class="font-semibold text-studio-ink">Limitations:</strong> Sync is never tested against a real Supabase (the browser tests run signed out), and when the same setting changes on two devices, the last upload wins.</li>
                         </ul>
+                        <p class="-mt-4 mb-8"><a href="/projects/irontrack.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">JavaScript</span>
