@@ -293,6 +293,7 @@
             <ul>
                 <li><strong>Very little data.</strong> With 84 training images per class, fine-tuning the whole network would overfit, so only the last 25 layers are trainable and the images are augmented.</li>
                 <li><strong>Unequal costs.</strong> Accuracy treats a missed spoof and a rejected live finger the same. Calibrating the threshold on the validation set for a target BPCER makes the trade-off explicit.</li>
+                <li><strong>A batch-normalisation flag, checked rather than assumed.</strong> The training script called the backbone with <code>training=True</code>, which looked as if batch normalisation would stay in training mode at prediction time, making a score depend on the other images in the batch. Testing it showed the effect is narrower. Keras lets the outer call&rsquo;s flag win, so <code>predict</code>, the evaluation and the inference script were never affected, and every score was identical however the images were batched. Only a plain <code>model(x)</code> call used the hard-coded flag. There, the same live image scored 0.00 next to spoofs and 0.80 next to other live images, and the live sample scored 0.31 instead of 0.17, just under the 0.33 threshold. The flag is now <code>training=False</code>. The saved model was re-saved with the same weights, and all 240 images get identical <code>predict</code> scores, so the metrics below are unchanged and no retraining was needed.</li>
             </ul>
             <h2 id="evaluation">Evaluation</h2>
             <p>On the 36 held-out test images (18 live, 18 spoof) at the calibrated threshold of 0.33:</p>
@@ -310,12 +311,9 @@
             <ul>
                 <li><strong>Tiny test set.</strong> 36 images cannot establish error rates near 0% or 3%; one more mistake on either side changes them a lot.</li>
                 <li><strong>One source of data.</strong> All images come from one dataset, so there is no test on unseen sensors or on spoof materials the model has not seen, which is where PAD systems usually fail.</li>
-                <li><strong>Batch normalisation stays in training mode.</strong> The training script calls the backbone with <code>training=True</code>, which in Keras keeps its batch-normalisation layers in training mode at prediction time too. A score can then depend on the other images in the same batch, including the single-image inference script. Building the model with <code>training=False</code> for the backbone and retraining would remove that.</li>
-                <li>The README lists a random horizontal flip that the training code does not apply.</li>
             </ul>
             <h2 id="next">Future improvements</h2>
             <ul>
-                <li>Fix the batch-normalisation call, retrain and re-evaluate.</li>
                 <li>Evaluate on a public benchmark with several sensors and spoof materials, keeping some materials out of training to test unseen attacks.</li>
                 <li>Report results with confidence intervals, and quantise the model to measure speed and size on a phone.</li>
             </ul>
