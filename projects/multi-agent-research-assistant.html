@@ -237,7 +237,7 @@
             <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Personal project, prototype</p>
             <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">Multi-Agent Research Assistant</h1>
             <p class="mt-5 !text-lg">A LangGraph pipeline that splits a research topic into analyst perspectives, lets a human steer the team, runs source-grounded interviews in parallel and merges them into one cited report.</p>
-            <dl class="facts"><dt>Type</dt><dd>Personal project; command-line prototype</dd><dt>Stack</dt><dd>Python, LangGraph, LangChain, OpenAI (GPT-4o mini), Pydantic, Tavily, Wikipedia, LangSmith</dd><dt>Evidence</dt><dd>20 offline unit tests in CI; all 10 report checks passed on 5 of 5 topics after fixing what the first run found</dd><dt>Links</dt><dd><a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <dl class="facts"><dt>Type</dt><dd>Personal project; command-line prototype</dd><dt>Stack</dt><dd>Python, LangGraph, LangChain, OpenAI (GPT-4o mini), Pydantic, Tavily, Wikipedia, LangSmith</dd><dt>Evidence</dt><dd>22 offline unit tests in CI; report checks on 5 topics; a judged comparison with a single-agent baseline, which it did not beat</dd><dt>Links</dt><dd><a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
             <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
 
             <h2 id="problem">Problem</h2>
@@ -356,7 +356,7 @@
             <h2 id="evaluation">Evaluation</h2>
             <p>The repository now has two layers of checks:</p>
             <ul>
-                <li><strong>Offline tests:</strong> 20 unit tests swap the model and search tools for fakes, so they cost nothing and run in CI. They cover the pause for human review, regenerating the team after feedback, one interview and one section per analyst, two searches per interview turn, the final report layout, source tidying, when an interview stops, and the report checker itself.</li>
+                <li><strong>Offline tests:</strong> 22 unit tests swap the model and search tools for fakes, so they cost nothing and run in CI. They cover the pause for human review, regenerating the team after feedback, one interview and one section per analyst, two searches per interview turn, the final report layout, source tidying, when an interview stops, and the report checker itself.</li>
                 <li><strong>Report checks:</strong> rule-based checks on a finished report: title, introduction, conclusion and sources present; every <code>[n]</code> citation has a source and every source is cited; sources numbered 1..N with no duplicates; at least 80% of body paragraphs cite something; and every listed URL was actually returned by a search during that run.</li>
             </ul>
             <h3>First real run</h3>
@@ -375,12 +375,21 @@
             </ul>
             <p>Then all five topics were run: <strong>50 of 50 checks passed</strong>, each report in 45 to 54 seconds with 5 to 7 cited sources. The first scoring was 49 of 50: one URL in the list had lost its "www." compared with the search result. It was the same page, so the checker now ignores "www." and the scheme when it traces URLs, and the saved reports were re-scored without new API calls.</p>
             <p>The numbers are honest but small: five topics, and in two reports exactly 4 of 5 body paragraphs cited a source, right at the 80% line. The rules also don't judge whether a cited source actually supports its sentence.</p>
+            <h3>Against a single agent</h3>
+            <p>The question a multi-agent design has to answer is whether it beats one agent doing the same job. So I built that baseline: one agent with the same model, the same two search tools and the same 12 searches, writing the report in one call. Its report goes through the same source tidying and the same checks. A judge model (gpt-4o) compared each pair of reports without knowing which system wrote which, twice with the order swapped. A system only won a criterion if it won in both orders.</p>
+            <ul>
+                <li><strong>Cost:</strong> the single agent used about 21,600 tokens and 7 model calls per report, against 59,400 tokens and 31 calls for the multi-agent pipeline. The pipeline was faster (48 against 60 seconds) only because its interviews run in parallel.</li>
+                <li><strong>Quality:</strong> the judge never preferred the multi-agent report on any criterion. It preferred the single agent&rsquo;s on clarity 4 times out of 5 and overall twice, and called the rest ties.</li>
+                <li><strong>Checks:</strong> the single agent passed 50 of 50. The pipeline passed 48: on one topic its report writer dropped every citation and the source list.</li>
+            </ul>
+            <p>So on these topics, the multi-agent structure cost almost three times as much and was not better. That is a small test (five topics, one judge that showed a position preference in 7 of 20 verdicts), but it is the honest answer so far. What the pipeline still offers that one agent doesn&rsquo;t is the reviewable team of analyst personas before any searching starts.</p>
             
             <h2 id="results">Results</h2>
             <ul>
                 <li>The pipeline runs end to end from the terminal and produces a Markdown report with an introduction, sections from each analyst, a conclusion and a merged source list.</li>
                 <li>The human review step works as a loop: feedback regenerates the analyst team before any searching starts.</li>
                 <li>The first evaluated run found a padded source list (10 of 16 sources uncited). Moving source handling into code fixed it, and all five topics then passed every check: a problem found by measuring rather than by reading, and a fix confirmed the same way.</li>
+                <li>Against a single agent with the same tools and search budget, the pipeline was not better on five topics and used almost three times the tokens.</li>
             </ul>
             
             <h2 id="limitations">Limitations</h2>
@@ -390,11 +399,13 @@
                 <li>A failed or slow Tavily or Wikipedia call isn't retried or timed out.</li>
                 <li>Each interview is fixed at two rounds, whatever the topic needs.</li>
                 <li>The evaluation is five topics, and its rules check citations and structure, not whether a source supports its claim.</li>
+                <li>The report writer can still drop every citation: it happened on 1 of 5 topics in the comparison run.</li>
             </ul>
             <h2 id="next">Future improvements</h2>
             <ul>
                 <li>Add a check that each cited source actually supports its sentence.</li>
-                <li>Compare against a single agent with the same tools, to show whether the multi-agent structure is worth its extra calls.</li>
+                <li>Retry the report writer when a report comes back without citations.</li>
+                <li>Find where the multi-agent structure does pay off, for example broader topics or more analysts, and test that against the single agent too.</li>
                 <li>Switch to a SQLite checkpointer (the package is already in the requirements) so runs can be resumed.</li>
                 <li>Add retries and timeouts around the search tools, and unit tests for the routing step.</li>
                 <li>Record cost and latency per report.</li>
