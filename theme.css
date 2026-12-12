@@ -16,11 +16,17 @@ code, pre, code *, pre * { font-family: 'Space Mono', monospace !important; lett
     letter-spacing: 0.09em; text-transform: uppercase; color: #2C7466;
 }
 
-/* Calmer colour: yellow and black are the brand; colour only where it means something.
-   Project cards keep their category colour and the contact card stays dark; every other
-   card is one cream, keeping its border and shadow. */
-main section[id]:not(#featured-projects):not(#contact) .hard-card,
-main section[id]:not(#featured-projects):not(#contact) .soft-card { background-color: #FFFDF5; }
+/* One card system for the whole page: every card has the bold black border and offset
+   shadow, and colour goes by section, not by card. Each section after Projects gets one soft
+   tint for all its cards, alternating down the page; project cards keep their stronger
+   category colours so they stay the highlight, and the contact card stays dark. */
+main .soft-card.soft-card { border: 2px solid #191A17; box-shadow: 4px 4px 0 #191A17; }
+main #about .hard-card { background-color: #FFFDF5; }
+main #experience .hard-card { background-color: #FFEDE1; }
+main #skills .soft-card { background-color: #E2F0EC; }
+main #education .soft-card { background-color: #FFF6D6; }
+main #certificates .soft-card { background-color: #FFEDE1; }
+main #github-repos .hard-card { background-color: #E2F0EC; }
 /* The decorative circle in the About card ran over the text. */
 #about [aria-hidden="true"].absolute { display: none; }
 
