@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Fingerprint Liveness Detection: real or fake finger? | Suman Kumar Raj</title>
+    <meta name="description" content="Case study: a MobileNetV3-Small classifier that tells live fingerprints from spoofs, with a threshold calibrated for biometric error rates, and what a 36-image test set can and cannot show." />
+    <meta name="author" content="Suman Kumar Raj" />
+    <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/projects/fingerprint-liveness.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Fingerprint Liveness Detection: real or fake finger?" />
+    <meta property="og:description" content="Case study: a MobileNetV3-Small classifier that tells live fingerprints from spoofs, with a threshold calibrated for biometric error rates, and what a 36-image test set can and cannot show." />
+    <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/projects/fingerprint-liveness.html" />
+    <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/fingerprint-liveness.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fingerprint Liveness Detection: real or fake finger?, by Suman Kumar Raj" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/fingerprint-liveness.jpg" />
+    <meta name="theme-color" content="#FFFBF0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background-color: #FFFBF0;
+            color: #191A17;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible { outline: 3px solid #E2542A; outline-offset: 3px; }
+        /* Article text: comfortable line length and spacing. */
+        .prose p, .prose li { font-size: 17px; line-height: 1.75; color: rgba(25, 26, 23, 0.86); }
+        .prose p + p { margin-top: 1.1em; }
+        .prose h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; margin: 2.2em 0 0.7em; color: #191A17; }
+        .prose ul { margin: 1em 0; padding-left: 1.3em; list-style: disc; }
+        .prose li + li { margin-top: 0.5em; }
+        .prose strong { color: #191A17; font-weight: 600; }
+        .prose a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .prose code { font-family: 'Space Mono', monospace; font-size: 0.86em; background: #FFF6D6; border: 1px solid rgba(25, 26, 23, 0.2); border-radius: 5px; padding: 1px 5px; }
+        .prose pre { margin: 1.3em 0; padding: 18px 20px; border-radius: 12px; background: #191A17; color: #FFF6D6; overflow-x: auto; border: 2px solid #191A17; box-shadow: 4px 4px 0 rgba(25, 26, 23, 0.25); }
+        .prose pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+        @media (max-width: 639px) { .prose p, .prose li { font-size: 16px; } .prose h2 { font-size: 22px; } }
+
+        /* Case studies: "at a glance" facts, diagrams and the section index. */
+        .facts { margin: 2em 0 0.5em; display: grid; grid-template-columns: max-content 1fr; gap: 0.55em 1.4em; padding: 20px 22px; border: 2px solid #191A17; border-radius: 14px; background: #FFFDF5; box-shadow: 4px 4px 0 #191A17; }
+        .facts dt { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #2C7466; padding-top: 3px; }
+        .facts dd { font-size: 16px; line-height: 1.55; color: rgba(25, 26, 23, 0.86); }
+        .facts a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .diagram { margin: 1.4em 0 0.4em; padding: 14px; border: 2px solid #191A17; border-radius: 14px; overflow-x: auto; }
+        .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .caption { font-size: 14px !important; color: rgba(25, 26, 23, 0.65) !important; margin-top: 0.5em; }
+        @media (max-width: 639px) { .diagram + .caption::before { content: "Swipe sideways to see the whole diagram. "; font-weight: 700; color: #191A17; } }
+        .prose h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; margin: 1.6em 0 0.4em; color: #191A17; }
+        .toc { margin-top: 1.6em; display: flex; flex-wrap: wrap; gap: 8px; }
+        .toc a { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1.5px solid #191A17; border-radius: 8px; background: #FFF6D6; color: #191A17; text-decoration: none; }
+        .toc a:hover { background: #FDD835; }
+        @media (max-width: 639px) { .facts { grid-template-columns: 1fr; gap: 0.2em; } .facts dd + dt { margin-top: 0.7em; } }
+    </style>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Fingerprint Liveness Detection: real or fake finger?",
+      "description": "Case study: a MobileNetV3-Small classifier that tells live fingerprints from spoofs, with a threshold calibrated for biometric error rates, and what a 36-image test set can and cannot show.",
+      "datePublished": "2026-12-12",
+      "author": {
+        "@type": "Person",
+        "name": "Suman Kumar Raj",
+        "url": "https://sumankumarraj-portfolio.vercel.app/"
+      },
+      "url": "https://sumankumarraj-portfolio.vercel.app/projects/fingerprint-liveness.html",
+      "image": "https://sumankumarraj-portfolio.vercel.app/images/og/fingerprint-liveness.jpg"
+    }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script data-goatcounter="https://sumanraj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="selection:bg-banana-400 selection:text-studio-ink">
+    <a href="#article" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-banana-400 focus:text-studio-ink focus:font-display focus:font-extrabold focus:border-[2px] focus:border-studio-ink">Skip to article</a>
+
+    <header class="border-b-[2px] border-studio-ink bg-[#FFFBF0]">
+        <nav class="max-w-3xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 text-studio-ink">
+                <span class="w-9 h-9 rounded-xl bg-banana-400 border-[2px] border-studio-ink flex items-center justify-center shadow-[3px_3px_0_#191A17] font-mono text-sm font-black">SK</span>
+                <span class="font-display font-extrabold text-base min-[360px]:text-lg whitespace-nowrap">Suman Kumar Raj</span>
+            </a>
+            <a href="/#featured-projects" class="font-mono text-xs font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe whitespace-nowrap">&larr; <span class="hidden sm:inline">Back to </span>Portfolio</a>
+        </nav>
+    </header>
+
+    <main id="article" tabindex="-1" class="max-w-3xl mx-auto px-5 pt-12 pb-20 focus:outline-none">
+        <article class="prose">
+            <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Computer vision</p>
+            <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">Fingerprint Liveness Detection: real or fake finger?</h1>
+            <p class="mt-5 !text-lg">A small model that tells a real fingerprint from a fake one, with its decision threshold chosen for security. What it gets right, and why its numbers still need a bigger test.</p>
+            <dl class="facts"><dt>Type</dt><dd>Personal project</dd><dt>Stack</dt><dd>Python, TensorFlow / Keras, MobileNetV3-Small, scikit-learn, OpenCV, Matplotlib</dd><dt>Evidence</dt><dd>Metrics and plots from the evaluation script, on a held-out test set of 36 images</dd><dt>Links</dt><dd><a href="https://github.com/SKR18156592/Fingerprint-Liveness-Detection" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
+
+            <h2 id="problem">Problem</h2>
+            <p>A fingerprint sensor can be fooled by a fake finger made of materials like gelatine, silicone or glue. Presentation attack detection (PAD) checks whether an image comes from a real, live finger before matching it. The two mistakes have different costs: letting a fake through (APCER) is a security failure, while rejecting a real finger (BPCER) only annoys the user.</p>
+            <h2 id="motivation">Motivation</h2>
+            <p>The goal was a small model that could run on a device, with the decision threshold chosen deliberately for the security trade-off above rather than left at 0.5, and evaluated with the error rates used in biometrics instead of accuracy alone.</p>
+            <h2 id="solution">Solution</h2>
+            <p>A binary classifier fine-tuned from MobileNetV3-Small, pretrained on ImageNet, that gives each fingerprint image a spoof score between 0 and 1. A threshold chosen on the validation set turns the score into LIVE or SPOOF. The repository has scripts to split the data, train, evaluate and run inference on one image, and saves the model, threshold, metrics and plots.</p>
+            <h2 id="architecture">Architecture</h2>
+            <div class="diagram" style="background-color:#191A17"><svg viewBox="0 0 480 200" class="block" role="img" aria-label="Diagram: a fingerprint image is scanned by a fine-tuned MobileNetV3-Small model and classified as live or spoof, with 97.22% accuracy and zero spoof bypasses">
+    <defs>
+        <marker id="pv-a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FDD835"/></marker>
+        <clipPath id="pv-fp-clip"><rect x="40" y="40" width="96" height="112" rx="10"/></clipPath>
+    </defs>
+    <rect x="40" y="40" width="96" height="112" rx="10" fill="#191A17" stroke="#FDD835" stroke-width="2"/>
+    <g clip-path="url(#pv-fp-clip)">
+        <g fill="none" stroke="#FFF176" stroke-width="2.4" stroke-linecap="round" transform="rotate(-8 88 96)"><ellipse cx="88" cy="96" rx="7.800000000000001" ry="10" stroke-dasharray="40 6"/><ellipse cx="88" cy="96" rx="13.26" ry="17" stroke-dasharray="28 8 50 6"/><ellipse cx="88" cy="96" rx="18.72" ry="24" stroke-dasharray="60 10"/><ellipse cx="88" cy="96" rx="24.18" ry="31" stroke-dasharray="34 6 70 8"/><ellipse cx="88" cy="96" rx="29.64" ry="38" stroke-dasharray="80 12"/><ellipse cx="88" cy="96" rx="35.1" ry="45" stroke-dasharray="50 9 90 10"/><ellipse cx="88" cy="96" rx="40.56" ry="52" stroke-dasharray="120 14"/></g>
+        <rect class="pv-scan" x="40" y="44" width="96" height="3" fill="#E2542A"/>
+    </g>
+    <g fill="none" stroke="#FDD835" stroke-width="2" marker-end="url(#pv-a4)">
+        <path class="pv-flow" d="M142 96 H172"/>
+        <path class="pv-flow" d="M300 96 C318 96 316 64 336 64"/>
+        <path class="pv-flow" d="M300 96 C318 96 316 128 336 128"/>
+    </g>
+    <rect x="190" y="58" width="104" height="64" rx="8" fill="#191A17" stroke="#B8D8D0" stroke-width="2"/>
+    <rect x="184" y="64" width="104" height="64" rx="8" fill="#191A17" stroke="#B8D8D0" stroke-width="2"/>
+    <rect x="178" y="70" width="104" height="64" rx="8" fill="#B8D8D0" stroke="#FDD835" stroke-width="2"/>
+    <text x="230" y="98" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="11" fill="#191A17">MobileNetV3</text>
+    <text x="230" y="114" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#191A17" fill-opacity="0.7">Small · 490K</text>
+    <rect x="340" y="48" width="120" height="32" rx="16" fill="#2C7466" stroke="#FDD835" stroke-width="2"/>
+    <text x="400" y="69" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="12" fill="#FFFDF5">LIVE ✓</text>
+    <rect x="340" y="112" width="120" height="32" rx="16" fill="#E2542A" stroke="#FDD835" stroke-width="2"/>
+    <text x="400" y="133" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="12" fill="#FFFDF5">SPOOF ✕</text>
+    <text x="400" y="100" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" fill-opacity="0.8">threshold 0.33</text>
+    <path d="M24 170 H456" stroke="#FDD835" stroke-opacity="0.25"/>
+    <text x="240" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#FDD835">ACC 97.22%  ·  ROC-AUC 1.000  ·  APCER 0.0000</text>
+                            </svg></div>
+            <p class="caption">A fingerprint image goes through the fine-tuned MobileNetV3-Small, and its spoof score is compared with the calibrated threshold of 0.33.</p>
+            <ul>
+                <li><strong>Input:</strong> 224 &times; 224 RGB images.</li>
+                <li><strong>Backbone:</strong> MobileNetV3-Small with only its last 25 layers trainable.</li>
+                <li><strong>Head:</strong> global average pooling, dropout 0.3 and one sigmoid unit: about 940K parameters, 490K of them trainable.</li>
+                <li><strong>Decision:</strong> score &ge; 0.33 is SPOOF, below is LIVE.</li>
+            </ul>
+            <h2 id="implementation">Technical implementation</h2>
+            <h3>Data</h3>
+            <p>240 images, 120 live and 120 spoof, split 70/15/15 per class with a fixed seed: 168 for training, 36 for validation and 36 for testing, each balanced. Training adds random rotation, brightness and contrast changes.</p>
+            <h3>Training</h3>
+            <p>Adam at a learning rate of 1e-4, batches of 8, binary cross-entropy, up to 30 epochs with early stopping on validation loss (patience 6) and a learning-rate cut when it stalls (factor 0.2, patience 3). The best checkpoint is kept.</p>
+            <h3>Choosing the threshold</h3>
+            <p>The evaluation script sweeps thresholds from 0 to 1 in steps of 0.01 on the <em>validation</em> set and picks the one where BPCER is closest to 3%, then applies it unchanged to the test set, so the test set plays no part in choosing it. It saves APCER, BPCER, ACER, EER, ROC-AUC, the threshold, and plots of the ROC curve, score distribution and APCER/BPCER trade-off.</p>
+            <h2 id="challenges">Challenges</h2>
+            <ul>
+                <li><strong>Very little data.</strong> With 84 training images per class, fine-tuning the whole network would overfit, so only the last 25 layers are trainable and the images are augmented.</li>
+                <li><strong>Unequal costs.</strong> Accuracy treats a missed spoof and a rejected live finger the same. Calibrating the threshold on the validation set for a target BPCER makes the trade-off explicit.</li>
+            </ul>
+            <h2 id="evaluation">Evaluation</h2>
+            <p>On the 36 held-out test images (18 live, 18 spoof) at the calibrated threshold of 0.33:</p>
+            <ul>
+                <li>Every spoof was caught: APCER 0 (0 of 18).</li>
+                <li>One live finger was rejected: BPCER 5.6% (1 of 18), above the 3% the threshold was calibrated for on the validation set.</li>
+                <li>Accuracy 97.2%, precision 0.947, recall 1.0, F1 0.973, ACER 2.8%, and ROC-AUC 1.0 (the scores separate the two classes perfectly, even though the chosen threshold misses one live image).</li>
+            </ul>
+            <h2 id="results">Results</h2>
+            <ul>
+                <li>A trained model, calibrated threshold, metrics and plots, all saved in the repository, plus a script that classifies a single image.</li>
+                <li>The numbers are encouraging, but with 36 test images one image changes accuracy by about 2.8 points, so they need confirming on a much larger and more varied set.</li>
+            </ul>
+            <h2 id="limitations">Limitations</h2>
+            <ul>
+                <li><strong>Tiny test set.</strong> 36 images cannot establish error rates near 0% or 3%; one more mistake on either side changes them a lot.</li>
+                <li><strong>One source of data.</strong> All images come from one dataset, so there is no test on unseen sensors or on spoof materials the model has not seen, which is where PAD systems usually fail.</li>
+                <li><strong>Batch normalisation stays in training mode.</strong> The training script calls the backbone with <code>training=True</code>, which in Keras keeps its batch-normalisation layers in training mode at prediction time too. A score can then depend on the other images in the same batch, including the single-image inference script. Building the model with <code>training=False</code> for the backbone and retraining would remove that.</li>
+                <li>The README lists a random horizontal flip that the training code does not apply.</li>
+            </ul>
+            <h2 id="next">Future improvements</h2>
+            <ul>
+                <li>Fix the batch-normalisation call, retrain and re-evaluate.</li>
+                <li>Evaluate on a public benchmark with several sensors and spoof materials, keeping some materials out of training to test unseen attacks.</li>
+                <li>Report results with confidence intervals, and quantise the model to measure speed and size on a phone.</li>
+            </ul>
+            <h2 id="links">Links</h2>
+            <ul>
+                <li><a href="https://github.com/SKR18156592/Fingerprint-Liveness-Detection" target="_blank" rel="noopener noreferrer">Source code, model, metrics and plots</a> on GitHub.</li>
+            </ul>
+        </article>
+
+        <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-banana-300 border-[2px] border-studio-ink shadow-[5px_5px_0_#191A17] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <p class="font-display font-extrabold text-xl text-studio-ink">Read the code</p>
+                <p class="text-sm text-studio-ink/80 mt-1">Training, evaluation and inference are three short scripts.</p>
+            </div>
+            <a href="https://github.com/SKR18156592/Fingerprint-Liveness-Detection" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink font-mono text-sm font-bold w-fit hover:bg-black transition-colors">View on GitHub &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="border-t-[2px] border-studio-ink/20 py-8 bg-banana-50/50">
+        <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs font-bold text-studio-ink">
+            <span>&copy; 2026 Suman Kumar Raj</span>
+            <a href="/" class="underline underline-offset-4 hover:text-studio-ripe">Back to portfolio</a>
+        </div>
+    </footer>
+</body>
+</html>

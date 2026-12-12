@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LendingClub Risk Prediction: what the model really learned | Suman Kumar Raj</title>
+    <meta name="description" content="Case study: a Keras network that predicts LendingClub loan defaults, and why its 0.89 accuracy comes from a synthetic zip code rather than credit risk." />
+    <meta name="author" content="Suman Kumar Raj" />
+    <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/projects/lendingclub.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="LendingClub Risk Prediction: what the model really learned" />
+    <meta property="og:description" content="Case study: a Keras network that predicts LendingClub loan defaults, and why its 0.89 accuracy comes from a synthetic zip code rather than credit risk." />
+    <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/projects/lendingclub.html" />
+    <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/lendingclub.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LendingClub Risk Prediction: what the model really learned, by Suman Kumar Raj" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/lendingclub.jpg" />
+    <meta name="theme-color" content="#FFFBF0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Bricolage Grotesque';
+          font-style: normal;
+          font-weight: 800;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 400;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 500;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 600;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Instrument Sans';
+          font-style: normal;
+          font-weight: 700;
+          font-stretch: 100%;
+          font-display: swap;
+          src: url(/fonts/instrument-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* latin-ext */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin-ext.woff2) format('woff2');
+          unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+        /* latin */
+        @font-face {
+          font-family: 'Space Mono';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(/fonts/space-mono-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background-color: #FFFBF0;
+            color: #191A17;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible { outline: 3px solid #E2542A; outline-offset: 3px; }
+        /* Article text: comfortable line length and spacing. */
+        .prose p, .prose li { font-size: 17px; line-height: 1.75; color: rgba(25, 26, 23, 0.86); }
+        .prose p + p { margin-top: 1.1em; }
+        .prose h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; margin: 2.2em 0 0.7em; color: #191A17; }
+        .prose ul { margin: 1em 0; padding-left: 1.3em; list-style: disc; }
+        .prose li + li { margin-top: 0.5em; }
+        .prose strong { color: #191A17; font-weight: 600; }
+        .prose a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .prose code { font-family: 'Space Mono', monospace; font-size: 0.86em; background: #FFF6D6; border: 1px solid rgba(25, 26, 23, 0.2); border-radius: 5px; padding: 1px 5px; }
+        .prose pre { margin: 1.3em 0; padding: 18px 20px; border-radius: 12px; background: #191A17; color: #FFF6D6; overflow-x: auto; border: 2px solid #191A17; box-shadow: 4px 4px 0 rgba(25, 26, 23, 0.25); }
+        .prose pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+        @media (max-width: 639px) { .prose p, .prose li { font-size: 16px; } .prose h2 { font-size: 22px; } }
+
+        /* Case studies: "at a glance" facts, diagrams and the section index. */
+        .facts { margin: 2em 0 0.5em; display: grid; grid-template-columns: max-content 1fr; gap: 0.55em 1.4em; padding: 20px 22px; border: 2px solid #191A17; border-radius: 14px; background: #FFFDF5; box-shadow: 4px 4px 0 #191A17; }
+        .facts dt { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #2C7466; padding-top: 3px; }
+        .facts dd { font-size: 16px; line-height: 1.55; color: rgba(25, 26, 23, 0.86); }
+        .facts a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .diagram { margin: 1.4em 0 0.4em; padding: 14px; border: 2px solid #191A17; border-radius: 14px; overflow-x: auto; }
+        .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+        .caption { font-size: 14px !important; color: rgba(25, 26, 23, 0.65) !important; margin-top: 0.5em; }
+        @media (max-width: 639px) { .diagram + .caption::before { content: "Swipe sideways to see the whole diagram. "; font-weight: 700; color: #191A17; } }
+        .prose h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; margin: 1.6em 0 0.4em; color: #191A17; }
+        .toc { margin-top: 1.6em; display: flex; flex-wrap: wrap; gap: 8px; }
+        .toc a { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1.5px solid #191A17; border-radius: 8px; background: #FFF6D6; color: #191A17; text-decoration: none; }
+        .toc a:hover { background: #FDD835; }
+        @media (max-width: 639px) { .facts { grid-template-columns: 1fr; gap: 0.2em; } .facts dd + dt { margin-top: 0.7em; } }
+    </style>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "LendingClub Risk Prediction: what the model really learned",
+      "description": "Case study: a Keras network that predicts LendingClub loan defaults, and why its 0.89 accuracy comes from a synthetic zip code rather than credit risk.",
+      "datePublished": "2026-12-12",
+      "author": {
+        "@type": "Person",
+        "name": "Suman Kumar Raj",
+        "url": "https://sumankumarraj-portfolio.vercel.app/"
+      },
+      "url": "https://sumankumarraj-portfolio.vercel.app/projects/lendingclub.html",
+      "image": "https://sumankumarraj-portfolio.vercel.app/images/og/lendingclub.jpg"
+    }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script data-goatcounter="https://sumanraj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="selection:bg-banana-400 selection:text-studio-ink">
+    <a href="#article" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-banana-400 focus:text-studio-ink focus:font-display focus:font-extrabold focus:border-[2px] focus:border-studio-ink">Skip to article</a>
+
+    <header class="border-b-[2px] border-studio-ink bg-[#FFFBF0]">
+        <nav class="max-w-3xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 text-studio-ink">
+                <span class="w-9 h-9 rounded-xl bg-banana-400 border-[2px] border-studio-ink flex items-center justify-center shadow-[3px_3px_0_#191A17] font-mono text-sm font-black">SK</span>
+                <span class="font-display font-extrabold text-base min-[360px]:text-lg whitespace-nowrap">Suman Kumar Raj</span>
+            </a>
+            <a href="/#featured-projects" class="font-mono text-xs font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe whitespace-nowrap">&larr; <span class="hidden sm:inline">Back to </span>Portfolio</a>
+        </nav>
+    </header>
+
+    <main id="article" tabindex="-1" class="max-w-3xl mx-auto px-5 pt-12 pb-20 focus:outline-none">
+        <article class="prose">
+            <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Tabular deep learning</p>
+            <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">LendingClub Risk Prediction: what the model really learned</h1>
+            <p class="mt-5 !text-lg">A neural network that predicts whether a loan will be repaid, scoring 0.89 accuracy. Checking where that score comes from showed it is a quirk of the data, and this page explains how.</p>
+            <dl class="facts"><dt>Type</dt><dd>Personal project, Jupyter notebook</dd><dt>Stack</dt><dd>Python, pandas, NumPy, scikit-learn, TensorFlow / Keras, Matplotlib, seaborn</dd><dt>Evidence</dt><dd>Notebook results on 79,044 held-out loans, plus a check of the same pipeline without the zip code</dd><dt>Links</dt><dd><a href="https://github.com/SKR18156592/Lendingclub-risk-prediction" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
+
+            <h2 id="problem">Problem</h2>
+            <p>A lender wants to know, before approving a loan, how likely it is to be repaid. This project predicts whether a LendingClub loan was fully paid or charged off from what was known at application time: amount, term, interest rate, sub-grade, income, debt-to-income ratio, credit history and so on.</p>
+            <h2 id="motivation">Motivation</h2>
+            <p>It was a practice project for an end-to-end tabular pipeline in Keras: cleaning a real-sized dataset, encoding it, training a neural network and judging it with the right metric when the classes are imbalanced.</p>
+            <h2 id="solution">Solution</h2>
+            <p>A Jupyter notebook that explores the data, cleans and encodes it into 78 features, trains a small feed-forward network and evaluates it on a held-out 20% of the loans.</p>
+            <h2 id="architecture">Architecture</h2>
+            <div class="diagram" style="background-color:#FFFDF5"><svg viewBox="0 0 480 200" class="block" role="img" aria-label="Keras model: 396 thousand LendingClub loans with 78 features feed Dense layers of 78, 39 and 19 ReLU units with dropout 0.2, then one sigmoid unit predicting whether the loan is repaid">
+    <defs>
+        <marker id="pv-a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
+        <marker id="pv-a5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
+    </defs>
+    <rect x="15" y="51" width="58" height="80" rx="6" fill="#191A17"/>
+    <rect x="12" y="48" width="58" height="80" rx="6" fill="#FFF6D6" stroke="#191A17" stroke-width="1.8"/>
+    <rect x="12" y="48" width="58" height="16" rx="6" fill="#191A17"/>
+    <path d="M22 74 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M22 85 H66" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M22 96 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/><path d="M22 107 H66" stroke="#191A17" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/><path d="M22 118 H66" stroke="#191A17" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <text x="41" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">396K loans</text>
+    <text x="41" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">78 features</text>
+    <path class="pv-flow" d="M76 92 H112" fill="none" stroke="#191A17" stroke-width="1.8" marker-end="url(#pv-a5)"/>
+    <polygon points="148,28 198,54 198,130 148,156" fill="#191A17" fill-opacity="0.08"/>
+    <text x="173" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    <polygon points="228,54 278,70 278,114 228,130" fill="#191A17" fill-opacity="0.08"/>
+    <text x="253" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    <polygon points="308,70 358,84 358,100 308,114" fill="#191A17" fill-opacity="0.08"/>
+    <text x="333" y="95" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="6.5" fill="#E2542A" xml:space="preserve">drop 0.2</text>
+    
+    <rect x="120.5" y="30.5" width="30" height="128" rx="5" fill="#191A17"/>
+    <rect x="118" y="28" width="30" height="128" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="133" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 78</text>
+    <text x="133" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="200.5" y="56.5" width="30" height="76" rx="5" fill="#191A17"/>
+    <rect x="198" y="54" width="30" height="76" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="213" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 39</text>
+    <text x="213" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="280.5" y="72.5" width="30" height="44" rx="5" fill="#191A17"/>
+    <rect x="278" y="70" width="30" height="44" rx="5" fill="#FDD835" stroke="#191A17" stroke-width="1.8"/>
+    <text x="293" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 19</text>
+    <text x="293" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">ReLU</text>
+    <rect x="360.5" y="86.5" width="30" height="16" rx="5" fill="#191A17"/>
+    <rect x="358" y="84" width="30" height="16" rx="5" fill="#E2542A" stroke="#191A17" stroke-width="1.8"/>
+    <text x="373" y="178" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#191A17" xml:space="preserve">Dense 1</text>
+    <text x="373" y="190" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">sigmoid</text>
+    <path class="pv-flow" d="M392 92 H410" fill="none" stroke="#191A17" stroke-width="1.8" marker-end="url(#pv-a5)"/>
+    <rect x="413" y="80" width="58" height="24" rx="12" fill="#191A17"/>
+    <text x="442" y="96" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FDD835" xml:space="preserve">repaid?</text>
+                            </svg></div>
+            <p class="caption">The network: 78 scaled features per loan go through Dense layers of 78, 39 and 19 units with dropout, to one sigmoid output for the chance the loan is repaid.</p>
+            <ul>
+                <li><strong>Input:</strong> 78 scaled features per loan.</li>
+                <li><strong>Network:</strong> Dense layers of 78, 39 and 19 ReLU units, each followed by dropout 0.2, and one sigmoid output: the probability the loan is repaid.</li>
+                <li><strong>Training:</strong> Adam, binary cross-entropy, 25 epochs, batches of 256; predictions above 0.5 count as "repaid".</li>
+            </ul>
+            <h2 id="implementation">Technical implementation</h2>
+            <ul>
+                <li><strong>Data:</strong> 396,030 loans with 27 columns; about 80% were fully paid.</li>
+                <li><strong>Cleaning:</strong> dropped the job title, employment length and loan title; filled missing mortgage-account counts with the average for the borrower's total number of accounts; dropped the few rows still missing values, leaving 395,219 loans.</li>
+                <li><strong>Encoding:</strong> term as months, one-hot sub-grade, verification status, application type, listing status, purpose and home ownership, the zip code taken from the end of the address, and the year of the earliest credit line. The issue date was dropped, since it would not be known in advance.</li>
+                <li><strong>Split and scaling:</strong> 80/20 train/test split with a fixed seed (316,175 and 79,044 loans), and MinMax scaling fitted on the training set only.</li>
+            </ul>
+            <h2 id="challenges">Challenges</h2>
+            <ul>
+                <li><strong>Imbalance.</strong> With 80% of loans repaid, a model that always says "repaid" is 80% accurate, so accuracy alone says little. The notebook reports F1 and the full per-class report instead.</li>
+                <li><strong>Finding out what the model really learned.</strong> Reviewing the results for this page turned up the problem described next.</li>
+            </ul>
+            <h2 id="evaluation">Evaluation</h2>
+            <p>On the 79,044 test loans the notebook reports accuracy 0.89, F1 0.93 for repaid loans, and for defaults a precision of 0.99 but a recall of only 0.43: 6,772 of 15,658 defaults were caught. Train and test F1 are almost identical (0.935 and 0.934), so it is not overfitting.</p>
+            <h3>The zip code explains the result</h3>
+            <p>The addresses in this dataset are synthetic, and the zip code taken from them almost decides the outcome on its own. Of its 10 zip codes, 3 have no defaults at all (about 137,000 loans) and 3 have nothing but defaults (about 33,000 loans, roughly 43% of all defaults). That 43% matches the model's recall on defaults.</p>
+            <p>Re-running the same preprocessing and split without the zip-code columns (a scikit-learn check, not the notebook's Keras model) confirms it:</p>
+            <ul>
+                <li><strong>With the zip code:</strong> accuracy 0.888 and recall on defaults 0.45, matching the notebook.</li>
+                <li><strong>Without it:</strong> accuracy 0.803 and recall on defaults between 0.04 and 0.07, barely better than predicting "repaid" for every loan (0.80).</li>
+            </ul>
+            <h2 id="results">Results</h2>
+            <ul>
+                <li>A complete, reproducible tabular pipeline from raw data to evaluation.</li>
+                <li>The 0.89 accuracy measures a quirk of the dataset, not an ability to judge credit risk: with the real borrower features alone, this setup learns almost nothing beyond the 80% base rate.</li>
+            </ul>
+            <h2 id="limitations">Limitations</h2>
+            <ul>
+                <li>The headline result depends on the synthetic zip code, as shown above.</li>
+                <li>The test set was also passed to training as validation data. It was not used to stop training or pick a model, but it is not a strictly untouched hold-out.</li>
+                <li>The threshold is fixed at 0.5, although a lender would weigh a missed default very differently from a rejected good borrower.</li>
+                <li>Interest rate and sub-grade are LendingClub's own risk estimates, so part of what the model can learn is the lender's earlier judgement.</li>
+            </ul>
+            <h2 id="next">Future improvements</h2>
+            <ul>
+                <li>Drop the zip code, and rebuild with class weights or resampling, a tuned threshold and a separate validation split.</li>
+                <li>Compare against a logistic regression and a gradient-boosted tree model, and report ROC-AUC and precision&ndash;recall curves rather than accuracy.</li>
+                <li>Check whether the remaining features carry any signal beyond LendingClub's own grade.</li>
+            </ul>
+            <h2 id="links">Links</h2>
+            <ul>
+                <li><a href="https://github.com/SKR18156592/Lendingclub-risk-prediction" target="_blank" rel="noopener noreferrer">Notebook and data</a> on GitHub.</li>
+            </ul>
+        </article>
+
+        <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-banana-300 border-[2px] border-studio-ink shadow-[5px_5px_0_#191A17] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <p class="font-display font-extrabold text-xl text-studio-ink">Read the notebook</p>
+                <p class="text-sm text-studio-ink/80 mt-1">The whole pipeline, with its outputs, is one notebook.</p>
+            </div>
+            <a href="https://github.com/SKR18156592/Lendingclub-risk-prediction" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink font-mono text-sm font-bold w-fit hover:bg-black transition-colors">View on GitHub &rarr;</a>
+        </div>
+    </main>
+
+    <footer class="border-t-[2px] border-studio-ink/20 py-8 bg-banana-50/50">
+        <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs font-bold text-studio-ink">
+            <span>&copy; 2026 Suman Kumar Raj</span>
+            <a href="/" class="underline underline-offset-4 hover:text-studio-ripe">Back to portfolio</a>
+        </div>
+    </footer>
+</body>
+</html>

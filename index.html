@@ -1230,7 +1230,10 @@
                             <li><strong class="font-semibold text-studio-ink">Agent:</strong> Engineered a stateful task-management AI agent in LangGraph maintaining short-term conversational context and structured long-term memory.</li>
                             <li><strong class="font-semibold text-studio-ink">Memory:</strong> Architected distinct Profile, To-Do, and Instruction memories using Pydantic schemas for precise extraction and adaptive execution.</li>
                             <li><strong class="font-semibold text-studio-ink">Control flow:</strong> Implemented cyclic workflows and dynamic routing to manage memory updates before safely returning control to the primary agent.</li>
+                            <li><strong class="font-semibold text-studio-ink">Challenges:</strong> Keeping memories accurate: tasks are patched in place with Trustcall instead of the whole list being rewritten, which avoids duplicate or dropped to-dos.</li>
+                            <li><strong class="font-semibold text-studio-ink">Limitations:</strong> Only one memory type can change per message, so a message with both a personal fact and a task saves just one of them, and there are no automated tests yet.</li>
                         </ul>
+                        <p class="-mt-4 mb-8"><a href="/projects/mytaskmanager.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
@@ -1332,7 +1335,9 @@
                             <li><strong class="font-semibold text-studio-ink">Model:</strong> Engineered an end-to-end Presentation Attack Detection (PAD) system fine-tuning MobileNetV3-Small (490K trainable parameters) with TensorFlow/Keras to classify fingerprint images as LIVE or SPOOF.</li>
                             <li><strong class="font-semibold text-studio-ink">Decision threshold:</strong> Calibrated an optimal decision boundary of 0.3300 targeting a BPCER of ~3%, securing an Accuracy of 97.22%, an ROC-AUC of 1.000, an F1-Score of 0.9730, and zero false-negative spoof bypasses (APCER: 0.0000) on a held-out test set of 36 images (18 live, 18 spoof). That set is small, so these numbers need confirming on a larger one.</li>
                             <li><strong class="font-semibold text-studio-ink">Pipeline:</strong> Designed automated preprocessing and evaluation pipelines using OpenCV and Scikit-learn, generating diagnostic PAD curves and enabling single-image inference with confidence scores up to 99.84%.</li>
+                            <li><strong class="font-semibold text-studio-ink">Limitations:</strong> All 240 images come from one dataset, so unseen sensors and spoof materials are untested, and the backbone is called with <code>training=True</code>, which keeps batch normalisation in training mode at prediction time.</li>
                         </ul>
+                        <p class="-mt-4 mb-8"><a href="/projects/fingerprint-liveness.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
@@ -1403,7 +1408,9 @@
                             <li><strong class="font-semibold text-studio-ink">Data:</strong> Built an end-to-end credit risk classification system on 396K+ loan records with missing value handling, categorical encoding, and MinMax scaling.</li>
                             <li><strong class="font-semibold text-studio-ink">Model:</strong> Trained a deep neural network with ReLU activations, dropout regularization, and sigmoid output to classify loan default risk.</li>
                             <li><strong class="font-semibold text-studio-ink">Results:</strong> Reached 0.89 test accuracy and a 0.93 F1-score on repaid loans; recall on defaults (0.43) is the main gap, with class weighting or SMOTE as next steps. For context, predicting &ldquo;repaid&rdquo; for every loan already scores 0.80, since 80% of the loans were repaid.</li>
+                            <li><strong class="font-semibold text-studio-ink">Limitations:</strong> Checking the result showed that the dataset&rsquo;s synthetic zip code decides most outcomes: without it, the same pipeline scores about 0.80, no better than always predicting &ldquo;repaid&rdquo;.</li>
                         </ul>
+                        <p class="-mt-4 mb-8"><a href="/projects/lendingclub.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
