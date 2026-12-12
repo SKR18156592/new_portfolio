@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>CodeBeat: a line-by-line Python timer | Suman Kumar Raj</title>
-    <meta name="description" content="Case study: CodeBeat, a Python package on PyPI that rewrites a function to time each line over repeated runs, with its design, limitations and next steps." />
+    <meta name="description" content="Case study: CodeBeat, a Python package on PyPI that times each line of a function over repeated runs; how version 0.3 replaced text rewriting with the ast module, and the bugs its tests caught." />
     <meta name="author" content="Suman Kumar Raj" />
     <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/projects/codebeat.html" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="CodeBeat: a line-by-line Python timer" />
-    <meta property="og:description" content="Case study: CodeBeat, a Python package on PyPI that rewrites a function to time each line over repeated runs, with its design, limitations and next steps." />
+    <meta property="og:description" content="Case study: CodeBeat, a Python package on PyPI that times each line of a function over repeated runs; how version 0.3 replaced text rewriting with the ast module, and the bugs its tests caught." />
     <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/projects/codebeat.html" />
     <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/codebeat.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -204,7 +204,7 @@
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "CodeBeat: a line-by-line Python timer",
-      "description": "Case study: CodeBeat, a Python package on PyPI that rewrites a function to time each line over repeated runs, with its design, limitations and next steps.",
+      "description": "Case study: CodeBeat, a Python package on PyPI that times each line of a function over repeated runs; how version 0.3 replaced text rewriting with the ast module, and the bugs its tests caught.",
       "datePublished": "2026-12-12",
       "author": {
         "@type": "Person",
@@ -212,7 +212,7 @@
         "url": "https://sumankumarraj-portfolio.vercel.app/"
       },
       "url": "https://sumankumarraj-portfolio.vercel.app/projects/codebeat.html",
-      "image": "https://sumankumarraj-portfolio.vercel.app/images/og-card.jpg"
+      "image": "https://sumankumarraj-portfolio.vercel.app/images/og/codebeat.jpg"
     }
     </script>
     <link rel="stylesheet" href="/styles.css" />
@@ -234,19 +234,19 @@
 
     <main id="article" tabindex="-1" class="max-w-3xl mx-auto px-5 pt-12 pb-20 focus:outline-none">
         <article class="prose">
-            <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Open-source package on PyPI</p>
+            <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Open-source package</p>
             <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">CodeBeat: a line-by-line Python timer</h1>
-            <p class="mt-5 !text-lg">A small Python package that shows which line of a function takes the time, built to understand line-level timing from the inside and published on PyPI.</p>
-            <dl class="facts"><dt>Type</dt><dd>Open-source package, published on PyPI</dd><dt>Stack</dt><dd>Python (inspect, exec, statistics), setuptools, PyPI</dd><dt>Evidence</dt><dd>Published releases 0.1 and 0.2; no tests yet</dd><dt>Links</dt><dd><a href="https://pypi.org/project/codebeat/" target="_blank" rel="noopener noreferrer">PyPI</a> &middot; <a href="https://github.com/SKR18156592/CodeBeat" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <p class="mt-5 !text-lg">A small Python package that shows how long each line of a function takes. How it works, the four bugs that made me rewrite it, and what it still can't do.</p>
+            <dl class="facts"><dt>Type</dt><dd>Open-source package, published on PyPI</dd><dt>Stack</dt><dd>Python (ast, inspect, statistics), setuptools, unittest, GitHub Actions, PyPI</dd><dt>Evidence</dt><dd>14 unit tests on Python 3.10&ndash;3.13 in CI; releases 0.1, 0.2 and 0.3 on PyPI</dd><dt>Links</dt><dd><a href="https://pypi.org/project/codebeat/" target="_blank" rel="noopener noreferrer">PyPI</a> &middot; <a href="https://github.com/SKR18156592/CodeBeat" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
             <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
 
             <h2 id="problem">Problem</h2>
             <p>When a Python function is slow, the standard library's <code>cProfile</code> tells you which <em>functions</em> take the time, not which <em>line</em>. Finding the slow line inside a loop usually means sprinkling timers through the code by hand and removing them afterwards.</p>
             <h2 id="motivation">Motivation</h2>
-            <p>Mature tools such as <code>line_profiler</code> already solve this. I built CodeBeat to understand how line-level timing can work from the inside, and to go through the full cycle of turning a script into a package that anyone can install.</p>
+            <p>Mature tools such as <code>line_profiler</code> already solve this. I built CodeBeat to understand how line-level timing works from the inside, and to go through the full cycle of turning a script into a package that anyone can install, then maintaining it when it turned out to be wrong.</p>
             <h2 id="solution">Solution</h2>
-            <p>CodeBeat wraps a function, runs it several times (10 by default), and prints a table with each line's mean and standard deviation in milliseconds, plus the total, so the slowest line stands out. It is published on PyPI.</p>
-<pre><code>from codebeat import code_tracker
+            <p>CodeBeat wraps a function, runs it several times (10 by default), prints a table with how many times each line ran and its mean and standard deviation in milliseconds, and returns the function's result. It is published on PyPI.</p>
+            <pre><code>from codebeat import code_tracker
 
 def fun1(x, y):
     m = 0
@@ -255,106 +255,127 @@ def fun1(x, y):
             m += i*j
     return m
 
-obj = code_tracker(fun1, 12)   # optional iteration count
-obj(3, 4)                      # runs 12 times and prints the table</code></pre>
+obj = code_tracker(fun1, 12)  # optional iteration count
+result = obj(30, 40)          # runs 12 times, prints the table, returns 339300</code></pre>
             <h2 id="architecture">Architecture</h2>
-            <div class="diagram" style="background-color:#191A17"><svg viewBox="0 0 440 226" class="block" role="img" aria-label="Real CodeBeat output for the matrix_sum example: per-line mean and standard deviation in milliseconds over 10 runs; the outer for loop is the slowest line at 0.014 ms">
-    
+            <div class="diagram" style="background-color:#191A17"><svg viewBox="0 0 440 226" class="block" role="img" aria-label="Real CodeBeat 0.3 output for the matrix_sum example, matrix_sum(50, 60) over 10 runs: for each line, how many times it ran and its mean and standard deviation in milliseconds per call. The inner loop body ran 3,000 times and is the slowest line at 0.149 ms; the whole call takes 0.282 ms on average.">
     <rect x="0" y="0" width="440" height="24" rx="6" fill="#2A2B27"/>
     <circle cx="16" cy="12" r="4.5" fill="#E2542A"/><circle cx="31" cy="12" r="4.5" fill="#FDD835"/><circle cx="46" cy="12" r="4.5" fill="#B8D8D0"/>
-    <text x="220" y="16" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.5" xml:space="preserve">example.ipynb</text>
+    <text x="220" y="16" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.5" xml:space="preserve">codebeat 0.3</text>
     <text x="26" y="46" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve"><tspan fill="#FDD835">&gt;&gt;&gt;</tspan> obj = code_tracker(matrix_sum)</text>
-    <text x="26" y="61" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve"><tspan fill="#FDD835">&gt;&gt;&gt;</tspan> obj(5, 6)</text>
+    <text x="26" y="61" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve"><tspan fill="#FDD835">&gt;&gt;&gt;</tspan> obj(50, 60)</text>
     <text x="26" y="84" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">No  Line</text>
+    <text x="212" y="84" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">hits</text>
     <text x="268" y="84" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">mean ms</text>
     <text x="318" y="84" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="8" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">std</text>
     <path d="M24 90 H420" stroke="#FFFDF5" stroke-opacity="0.2"/>
-    
     <text x="26" y="104" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">0</text>
     <text x="44" y="104" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">total = 0</text>
+    <text x="212" y="104" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#B8D8D0" xml:space="preserve">1</text>
     <text x="268" y="104" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.000</text>
     <text x="318" y="104" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
     <rect class="pv-bar" x="336" y="96" width="2.0" height="9" rx="2" fill="#B8D8D0"/>
     <text x="26" y="119" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">1</text>
     <text x="44" y="119" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">for i in range(x):</text>
-    <text x="268" y="119" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.014</text>
-    <text x="318" y="119" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.003</text>
-    <rect class="pv-bar" x="336" y="111" width="84.0" height="9" rx="2" fill="#E2542A"/>
+    <text x="212" y="119" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#B8D8D0" xml:space="preserve">1</text>
+    <text x="268" y="119" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.002</text>
+    <text x="318" y="119" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
+    <rect class="pv-bar" x="336" y="111" width="2.0" height="9" rx="2" fill="#B8D8D0"/>
     <text x="26" y="134" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">2</text>
     <text x="44" y="134" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">    row = 0</text>
-    <text x="268" y="134" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.001</text>
+    <text x="212" y="134" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#B8D8D0" xml:space="preserve">50</text>
+    <text x="268" y="134" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.002</text>
     <text x="318" y="134" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
-    <rect class="pv-bar" x="336" y="126" width="6.0" height="9" rx="2" fill="#B8D8D0"/>
+    <rect class="pv-bar" x="336" y="126" width="2.0" height="9" rx="2" fill="#B8D8D0"/>
     <text x="26" y="149" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">3</text>
     <text x="44" y="149" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">    for j in range(y):</text>
-    <text x="268" y="149" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.003</text>
-    <text x="318" y="149" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
-    <rect class="pv-bar" x="336" y="141" width="18.0" height="9" rx="2" fill="#B8D8D0"/>
+    <text x="212" y="149" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#B8D8D0" xml:space="preserve">50</text>
+    <text x="268" y="149" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.125</text>
+    <text x="318" y="149" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.002</text>
+    <rect class="pv-bar" x="336" y="141" width="70.5" height="9" rx="2" fill="#B8D8D0"/>
     <text x="26" y="164" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">4</text>
     <text x="44" y="164" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">        row += i + j</text>
-    <text x="268" y="164" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.001</text>
-    <text x="318" y="164" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
-    <rect class="pv-bar" x="336" y="156" width="6.0" height="9" rx="2" fill="#B8D8D0"/>
+    <text x="212" y="164" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#B8D8D0" xml:space="preserve">3,000</text>
+    <text x="268" y="164" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.149</text>
+    <text x="318" y="164" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.005</text>
+    <rect class="pv-bar" x="336" y="156" width="84.0" height="9" rx="2" fill="#E2542A"/>
     <text x="26" y="179" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">5</text>
     <text x="44" y="179" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">    total += row</text>
-    <text x="268" y="179" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.001</text>
+    <text x="212" y="179" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#B8D8D0" xml:space="preserve">50</text>
+    <text x="268" y="179" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.002</text>
     <text x="318" y="179" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
-    <rect class="pv-bar" x="336" y="171" width="6.0" height="9" rx="2" fill="#B8D8D0"/>
+    <rect class="pv-bar" x="336" y="171" width="2.0" height="9" rx="2" fill="#B8D8D0"/>
     <text x="26" y="194" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.45" xml:space="preserve">6</text>
     <text x="44" y="194" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" xml:space="preserve">return total</text>
-    <text x="268" y="194" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">nan</text>
-    <text x="318" y="194" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">nan</text>
-    
+    <text x="212" y="194" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#B8D8D0" xml:space="preserve">1</text>
+    <text x="268" y="194" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFF176" xml:space="preserve">0.000</text>
+    <text x="318" y="194" text-anchor="end" font-family="'Space Mono', monospace" font-weight="700" font-size="9" fill="#FFFDF5" fill-opacity="0.55" xml:space="preserve">0.000</text>
+    <rect class="pv-bar" x="336" y="186" width="2.0" height="9" rx="2" fill="#B8D8D0"/>
     <path d="M24 203 H420" stroke="#FFFDF5" stroke-opacity="0.2"/>
-    <text x="26" y="220" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#B8D8D0" xml:space="preserve">#iter:10 · mean_time 0.021 ms · std 0.003 ms</text>
-                            </svg></div>
-            <p class="caption">Sample output: each line's mean and standard deviation over repeated runs, with the slowest line highlighted.</p>
+    <text x="26" y="220" text-anchor="start" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#B8D8D0" xml:space="preserve">#iter:10 · mean_time 0.282 ms · std 0.007 ms</text>
+</svg></div>
+            <p class="caption">Real output from CodeBeat 0.3: how many times each line ran, and its mean and standard deviation per call over 10 runs. The inner loop body ran 3,000 times and is the slowest line.</p>
+            <ul>
+                <li><strong>Read:</strong> <code>inspect</code> gets the function's source, and Python's <code>ast</code> module parses it into a syntax tree.</li>
+                <li><strong>Instrument:</strong> a timing checkpoint is inserted before every statement in the tree, and the body is wrapped in <code>try</code>/<code>finally</code>.</li>
+                <li><strong>Run:</strong> the new tree is compiled with the original line numbers and run with the function's own globals, as many times as asked.</li>
+                <li><strong>Report:</strong> the <code>statistics</code> module turns the per-run totals into a mean and standard deviation per line.</li>
+            </ul>
             <h2 id="implementation">Technical implementation</h2>
-            <ul>
-                <li><strong>Source rewriting:</strong> CodeBeat reads the function's source with <code>inspect.getsource</code> and writes a new version with a timestamp statement before every line, keeping each one at the right indentation, including around <code>else</code> branches and the end of indented blocks.</li>
-                <li><strong>Collecting the timings:</strong> the rewritten function returns its per-line timings alongside its result, and the new source is compiled with <code>exec</code> in a separate namespace.</li>
-                <li><strong>Statistics:</strong> after the repeated runs, the <code>statistics</code> module gives each line's mean and standard deviation.</li>
-                <li><strong>Packaging:</strong> released on PyPI as version 0.1 (13 March 2026) and 0.2 (14 March 2026), with a README, an example notebook and a Dockerfile.</li>
-            </ul>
+            <h3>Checkpoints in the syntax tree</h3>
+            <p>Each checkpoint reads <code>time.perf_counter()</code> and charges the time since the previous checkpoint to the statement that just ran, and counts a hit for the next one. Because the tree is changed rather than the text, any valid Python works: nested loops, <code>if</code>/<code>elif</code>/<code>else</code>, <code>while</code>, <code>try</code>/<code>except</code>/<code>finally</code> and statements that span several lines.</p>
+            <h3>Loops and returns</h3>
+            <p>A line inside a loop adds up all its passes, so its time is the total for one call. Going round the loop again is charged to the loop's own line, not to the last line of its body. The <code>finally</code> block times whatever ran last, including the expression in a <code>return</code>.</p>
+            <h3>Running it like the original</h3>
+            <p>The instrumented function runs with a copy of its module's globals and the values of any closure variables, plus an optional <code>namespace</code> argument for anything else. It is compiled with the original file name and line numbers, so an error inside it points at the user's own code.</p>
             <h2 id="challenges">Challenges</h2>
+            <p>Version 0.2 rewrote the function as text, inserting timing lines by tracking indentation. Writing tests for it turned up four bugs:</p>
             <ul>
-                <li><strong>Changing code without breaking it.</strong> Inserting statements into Python source is fragile: one wrong indent turns valid code into a syntax error, so the rewriter tracks indentation line by line and treats <code>else</code> and the end of blocks specially.</li>
-                <li><strong>Noisy measurements.</strong> A single run of a fast line is dominated by noise, which is why it repeats the function and reports a mean and a spread rather than one number.</li>
+                <li>the <code>namespace</code> argument was ignored, so functions that used other imports or globals failed;</li>
+                <li>fewer than 10 runs crashed, because one loop assumed exactly 10;</li>
+                <li>a line inside a loop reported its slowest single pass, not its total;</li>
+                <li>the last line could not be timed and showed <code>nan</code>, and unusual formatting broke the rewrite.</li>
             </ul>
+            <p>These came from the text-based approach, not from one bad line, so version 0.3 replaced it with the syntax-tree approach above. A smaller one: the table always printed the function name as "fun".</p>
             <h2 id="evaluation">Evaluation</h2>
-            <p>CodeBeat has <strong>no automated tests or benchmarks yet</strong>. Its accuracy has not been compared with <code>line_profiler</code>, and its own overhead hasn't been measured. Those are the first things I would add.</p>
+            <ul>
+                <li><strong>Unit tests:</strong> 14 tests cover the returned result, any number of runs, loop totals (a loop of three 10 ms sleeps must report about 30 ms), hit counts, a timed <code>return</code> expression, branches, <code>while</code> and exceptions, multi-line statements and comments, the <code>namespace</code> argument, module globals, closures, functions without a <code>return</code>, and error line numbers.</li>
+                <li><strong>CI:</strong> GitHub Actions runs them on Python 3.10, 3.11, 3.12 and 3.13 on every push.</li>
+                <li><strong>Release check:</strong> the 0.3 wheel was installed from PyPI into a clean environment and passed the same tests.</li>
+            </ul>
+            <p>Not measured yet: how its numbers compare with <code>line_profiler</code>, and how much the checkpoints themselves cost.</p>
             <h2 id="results">Results</h2>
             <ul>
-                <li>Published on PyPI: <code>pip install codebeat</code>.</li>
-                <li>Works on the kinds of functions shown in the README and example notebook: nested loops, branches, maths functions and list building.</li>
+                <li>Version 0.3 is on PyPI: <code>pip install codebeat</code>.</li>
+                <li>All four bugs above are fixed, and the tests keep them fixed.</li>
+                <li>The output now shows hit counts, so it is clear which lines are costly because they run often and which are costly on their own.</li>
             </ul>
             <h2 id="limitations">Limitations</h2>
             <ul>
-                <li>The rewriting is text-based and relies on one statement per line and a function that ends in a single-line <code>return</code>, so unusual formatting isn't supported.</li>
-                <li>The rewritten function runs in its own small namespace, so code that relies on other imports or globals doesn't work yet.</li>
-                <li>For a line inside a loop, it records that line's slowest single pass in each run, not its total time across all iterations.</li>
-                <li>Timings include the cost of measuring and use wall-clock time, so they are best for comparing lines with each other, not for absolute speed.</li>
+                <li>Each checkpoint adds a small, roughly fixed cost to every line, so very cheap lines look slower than they are. The numbers are best for comparing lines with each other, not for absolute speed.</li>
+                <li>It needs the function's source, so built-ins and functions typed into a plain Python console can't be tracked (Jupyter works).</li>
+                <li>Nested functions and classes are timed as one line where they are defined, not line by line.</li>
+                <li>Assigning to a <code>global</code> variable inside the function changes the copy CodeBeat runs it with, not the original module.</li>
             </ul>
             <h2 id="next">Future improvements</h2>
             <ul>
-                <li>Add a test suite and continuous integration.</li>
-                <li>Replace text rewriting with the <code>ast</code> module or <code>sys.settrace</code>, which handle any valid Python.</li>
-                <li>Report both per-pass and total time per line, using <code>time.perf_counter</code>.</li>
-                <li>Benchmark the results and the overhead against <code>line_profiler</code>.</li>
+                <li>Benchmark the results and the overhead against <code>line_profiler</code>, and subtract the measured checkpoint cost.</li>
+                <li>Time nested functions line by line too.</li>
+                <li>Add a machine-readable output (CSV or JSON) alongside the table.</li>
             </ul>
             <h2 id="links">Links</h2>
             <ul>
                 <li><a href="https://pypi.org/project/codebeat/" target="_blank" rel="noopener noreferrer">CodeBeat on PyPI</a></li>
-                <li><a href="https://github.com/SKR18156592/CodeBeat" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+                <li><a href="https://github.com/SKR18156592/CodeBeat" target="_blank" rel="noopener noreferrer">Source code, tests and CI</a> on GitHub.</li>
             </ul>
         </article>
 
         <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-banana-300 border-[2px] border-studio-ink shadow-[5px_5px_0_#191A17] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <p class="font-display font-extrabold text-xl text-studio-ink">Install it</p>
-                <p class="text-sm text-studio-ink/80 mt-1">One command, then wrap any function you want to time.</p>
+                <p class="font-display font-extrabold text-xl text-studio-ink">Try it</p>
+                <p class="text-sm text-studio-ink/80 mt-1">Install it and time one of your own functions.</p>
             </div>
-            <a href="https://pypi.org/project/codebeat/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink font-mono text-sm font-bold w-fit hover:bg-black transition-colors">CodeBeat on PyPI &rarr;</a>
+            <a href="https://pypi.org/project/codebeat/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 border-[2px] border-studio-ink font-mono text-sm font-bold w-fit hover:bg-black transition-colors">pip install codebeat &rarr;</a>
         </div>
     </main>
 
