@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Multi-Agent Research Assistant | Suman Kumar Raj</title>
-    <meta name="description" content="Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, including what is not yet evaluated." />
+    <meta name="description" content="Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, and its first evaluated run." />
     <meta name="author" content="Suman Kumar Raj" />
     <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/projects/multi-agent-research-assistant.html" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Multi-Agent Research Assistant" />
-    <meta property="og:description" content="Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, including what is not yet evaluated." />
+    <meta property="og:description" content="Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, and its first evaluated run." />
     <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/projects/multi-agent-research-assistant.html" />
     <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/multi-agent-research-assistant.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -204,7 +204,7 @@
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "Multi-Agent Research Assistant",
-      "description": "Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, including what is not yet evaluated.",
+      "description": "Case study: a LangGraph research pipeline with analyst personas, human review, parallel source-grounded interviews and map-reduce report writing, and its first evaluated run.",
       "datePublished": "2026-12-12",
       "author": {
         "@type": "Person",
@@ -237,7 +237,7 @@
             <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Personal project, prototype</p>
             <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">Multi-Agent Research Assistant</h1>
             <p class="mt-5 !text-lg">A LangGraph pipeline that splits a research topic into analyst perspectives, lets a human steer the team, runs source-grounded interviews in parallel and merges them into one cited report.</p>
-            <dl class="facts"><dt>Type</dt><dd>Personal project; command-line prototype</dd><dt>Stack</dt><dd>Python, LangGraph, LangChain, OpenAI (GPT-4o mini), Pydantic, Tavily, Wikipedia, LangSmith</dd><dt>Evidence</dt><dd>Public code; no evaluation yet (see below)</dd><dt>Links</dt><dd><a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <dl class="facts"><dt>Type</dt><dd>Personal project; command-line prototype</dd><dt>Stack</dt><dd>Python, LangGraph, LangChain, OpenAI (GPT-4o mini), Pydantic, Tavily, Wikipedia, LangSmith</dd><dt>Evidence</dt><dd>15 offline unit tests in CI; a first evaluated run on one topic passed 8 of 10 report checks</dd><dt>Links</dt><dd><a href="https://github.com/SKR18156592/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
             <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
 
             <h2 id="problem">Problem</h2>
@@ -354,31 +354,40 @@
                 <li><strong>Citations across interviews.</strong> Each interview numbers its own sources, so the report writer has to renumber and merge them into one list without repeats. That merging is done by the model following its prompt, not by code.</li>
             </ul>
             <h2 id="evaluation">Evaluation</h2>
-            <p>This project has <strong>no evaluation yet</strong>, and I'd rather say so than imply one. There are no automated tests and no measurements of report quality, cost or latency in the repository. What I would measure first:</p>
+            <p>The repository now has two layers of checks:</p>
             <ul>
-                <li>Whether each claim in the report is supported by the source it cites.</li>
-                <li>Whether the cited links are real and relevant.</li>
-                <li>Coverage of a topic compared with a single-agent baseline given the same tools and budget.</li>
-                <li>Cost and time per report.</li>
+                <li><strong>Offline tests:</strong> 15 unit tests swap the model and search tools for fakes, so they cost nothing and run in CI. They cover the pause for human review, regenerating the team after feedback, one interview and one section per analyst, two searches per interview turn, the final report layout, when an interview stops, and the report checker itself.</li>
+                <li><strong>Report checks:</strong> rule-based checks on a finished report: title, introduction, conclusion and sources present; every <code>[n]</code> citation has a source and every source is cited; sources numbered 1..N with no duplicates; at least 80% of body paragraphs cite something; and every listed URL was actually returned by a search during that run.</li>
             </ul>
+            <h3>First real run</h3>
+            <p>One topic ("The impact of global warming on tourism"), 3 analysts, the real model and search APIs: it took 55 seconds, retrieved 27 sources and passed 8 of 10 checks.</p>
+            <ul>
+                <li><strong>Passed:</strong> all sections present, every citation resolves, no duplicate sources, and every listed URL came from a real search result, so no invented links.</li>
+                <li><strong>Failed, sources padded:</strong> the report lists 16 sources but cites only the first 6. The other 10 are carried over from the analysts' memos when the sources are merged.</li>
+                <li><strong>Failed, coverage:</strong> 6 of 8 body paragraphs cite a source (75%). The two that don't are an opening summary and an "In conclusion" paragraph that repeats the separate Conclusion section.</li>
+            </ul>
+            <p>The first scoring also exposed a bug in the checker itself: it skipped paragraphs that sit directly under a subheading. It was fixed, with a test, before the scores above. The rules don't judge whether a cited source actually supports its sentence.</p>
+            
             <h2 id="results">Results</h2>
             <ul>
                 <li>The pipeline runs end to end from the terminal and produces a Markdown report with an introduction, sections from each analyst, a conclusion and a merged source list.</li>
                 <li>The human review step works as a loop: feedback regenerates the analyst team before any searching starts.</li>
-                <li>The code, prompts and graph are public on GitHub. Quality claims beyond that are not yet backed by measurements.</li>
+                <li>On its first evaluated run, every cited link was real, but the source list was padded with 10 uncited sources: a concrete fix to make next, found by measuring rather than by reading.</li>
             </ul>
+            
             <h2 id="limitations">Limitations</h2>
             <ul>
                 <li>It runs only in a terminal, as a prototype, not as a deployed service.</li>
                 <li>Checkpoints are kept in memory, so an interrupted run can't be resumed later.</li>
                 <li>A failed or slow Tavily or Wikipedia call isn't retried or timed out.</li>
                 <li>Each interview is fixed at two rounds, whatever the topic needs.</li>
-                <li>Removing duplicate sources is left to the model, so it isn't guaranteed.</li>
-                <li>No tests and no evaluation, as above.</li>
+                <li>Merging and renumbering sources is left to the model, which is how uncited sources end up in the list.</li>
+                <li>The evaluation so far is one topic, and its rules check citations and structure, not whether a source supports its claim.</li>
             </ul>
             <h2 id="next">Future improvements</h2>
             <ul>
-                <li>Build a small evaluation set of topics and score citation support, link validity and coverage.</li>
+                <li>Merge and renumber sources in code, keeping only the ones the report cites, then re-run the evaluation on all five topics.</li>
+                <li>Add a check that each cited source actually supports its sentence.</li>
                 <li>Compare against a single agent with the same tools, to show whether the multi-agent structure is worth its extra calls.</li>
                 <li>Switch to a SQLite checkpointer (the package is already in the requirements) so runs can be resumed.</li>
                 <li>Add retries and timeouts around the search tools, unit tests for the routing step, and source de-duplication in code.</li>
