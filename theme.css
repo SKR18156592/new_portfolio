@@ -16,12 +16,13 @@ code, pre, code *, pre * { font-family: 'Space Mono', monospace !important; lett
     letter-spacing: 0.09em; text-transform: uppercase; color: #2C7466;
 }
 
-/* Alternating bands, so each section reads as its own block. */
-main #featured-projects, main #skills, main #certificates {
-    background: #FFF4D2;
-    box-shadow: 0 0 0 100vmax #FFF4D2;
-    clip-path: inset(0 -100vmax);
-}
+/* Calmer colour: yellow and black are the brand; colour only where it means something.
+   Project cards keep their category colour and the contact card stays dark; every other
+   card is one cream, keeping its border and shadow. */
+main section[id]:not(#featured-projects):not(#contact) .hard-card,
+main section[id]:not(#featured-projects):not(#contact) .soft-card { background-color: #FFFDF5; }
+/* The decorative circle in the About card ran over the text. */
+#about [aria-hidden="true"].absolute { display: none; }
 
 /* A little more room between sections on larger screens. */
 @media (min-width: 1024px) {
@@ -49,9 +50,6 @@ main #featured-projects, main #skills, main #certificates {
     .project-stats .project-stat-label { font-size: 12px; }
 }
 
-@media print {
-    main #featured-projects, main #skills, main #certificates { background: none; box-shadow: none; clip-path: none; }
-}
 
 /* Readable orange for small text: "Read more" on the coloured project cards and the years in the
    hero strip (the brighter orange was below the 4.5:1 contrast guideline there). */
