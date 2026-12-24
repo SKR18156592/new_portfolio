@@ -238,7 +238,7 @@
 <pre><code>export function signTurn(question, reply, secret = historySecret()) {
     return createHmac("sha256", secret).update(JSON.stringify([question, reply])).digest("hex");
 }</code></pre>
-            <p>With the next question, the browser sends that history back. The server recomputes each signature and compares it with a constant-time check. Any pair that doesn't match (forged, edited, or missing a signature) is silently dropped before the model sees anything. The rest is capped too: each message at 1,000 characters, and only the last 8 messages are kept.</p>
+            <p>With the next question, the browser sends that history back. The server recomputes each signature and compares it with a constant-time check. Any pair that doesn't match (forged, edited, or missing a signature) is silently dropped before the model sees anything. The rest is capped too: questions at 1,000 characters, replies at 3,000, and only the last 20 messages are kept.</p>
 
             <h2>Streaming without leaking half-answers</h2>
             <p>Replies stream to the page as they are written, as one JSON object per line. The signature arrives only in the final line, computed over the complete reply. If the model fails part-way, the stream ends with an error and no signature, so the page discards the partial answer and it never enters the history.</p>

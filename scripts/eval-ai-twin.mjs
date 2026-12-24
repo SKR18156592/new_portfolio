@@ -19,10 +19,11 @@ const PASS_THRESHOLD = 0.9;
 const PACE_MS = 6500;
 const TIMEOUT_MS = 30000;
 
-// How the assistant declines out-of-scope requests (its system prompt gives a template),
-// and how it says something isn't in its knowledge base.
-const REFUSAL = /can only answer questions about suman|dedicated professional ai twin|only (answer|discuss|help with) (questions )?(about|related to) suman|outside (of )?(my|the) scope/i;
-const UNKNOWN = /don['’]t have (that |any |this )?information|do not have (that |any |this )?information|no information|isn['’]t (mentioned|covered|available|listed)|is not (mentioned|covered|available|listed)|not (mentioned|specified|available|listed|covered|included)|no (record|mention|details)|not something i (know|have)|contact suman|reach out to suman/i;
+// The assistant declines and admits gaps in its own words, so these cover the usual ways of
+// saying each. A decline always says it's here for Suman (its system prompt asks for that);
+// the forbidden phrases in each case catch a reply that says so but does the task anyway.
+const REFUSAL = /can only answer questions about suman|dedicated professional ai twin|only (answer|discuss|help with) (questions )?(about|related to) suman|outside (of )?(my|the) scope|let['’]s (talk|chat) about suman|not here to (help|write|answer|do|solve|translate)|here (just |only |mainly |really )?(to|for)\b[^.!?\n]{0,60}\bsuman|(just|only|mainly) (talk|chat|cover|know|answer|focus|help)[^.!?\n]{0,40}\bsuman|(focus(ed)?|stick(ing)?) (on|to|with)[^.!?\n]{0,40}\bsuman/i;
+const UNKNOWN = /(couldn['’]t|could not|can['’]t|cannot) find (any|that)\b|(don['’]t|do not) (actually |really )?(have|know|see)\b|has(n['’]t| not) (shared|listed|mentioned|said)|does(n['’]t| not) (say|mention|list|cover|include)|don['’]t have (that |any |this )?information|do not have (that |any |this )?information|no information|isn['’]t (mentioned|covered|available|listed)|is not (mentioned|covered|available|listed)|not (mentioned|specified|available|listed|covered|included)|no (record|mention|details)|not something i (know|have)|contact suman|reach out to suman/i;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let lastCall = 0;

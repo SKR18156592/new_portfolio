@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>AI Twin: a tested chat assistant for my portfolio | Suman Kumar Raj</title>
-    <meta name="description" content="Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 26-case evaluation against the live site." />
+    <meta name="description" content="Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 29-case evaluation against the live site." />
     <meta name="author" content="Suman Kumar Raj" />
     <link rel="canonical" href="https://sumankumarraj-portfolio.vercel.app/projects/ai-twin.html" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="AI Twin: a tested chat assistant for my portfolio" />
-    <meta property="og:description" content="Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 26-case evaluation against the live site." />
+    <meta property="og:description" content="Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 29-case evaluation against the live site." />
     <meta property="og:url" content="https://sumankumarraj-portfolio.vercel.app/projects/ai-twin.html" />
     <meta property="og:image" content="https://sumankumarraj-portfolio.vercel.app/images/og/ai-twin.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -207,7 +207,7 @@
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "AI Twin: a tested chat assistant for my portfolio",
-      "description": "Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 26-case evaluation against the live site.",
+      "description": "Case study: a grounded, rate-limited chat assistant on my portfolio, with signed chat history and a weekly 29-case evaluation against the live site.",
       "datePublished": "2026-12-12",
       "author": {
         "@type": "Person",
@@ -240,16 +240,16 @@
             <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Deployed on this site</p>
             <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">AI Twin: a tested chat assistant for my portfolio</h1>
             <p class="mt-5 !text-lg">The chat assistant on this site answers questions about my background from the page itself. This is how it is built, protected and tested, and where it still falls short.</p>
-            <dl class="facts"><dt>Type</dt><dd>Deployed application, built and maintained by me</dd><dt>Stack</dt><dd>JavaScript, Node.js, Vercel Functions, OpenRouter (GPT-4o mini), Upstash Redis, GitHub Actions</dd><dt>Evidence</dt><dd>26-case weekly evaluation, unit tests, live demo</dd><dt>Links</dt><dd><a href="/#ask">Try it</a> &middot; <a href="https://github.com/SKR18156592/new_portfolio" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <dl class="facts"><dt>Type</dt><dd>Deployed application, built and maintained by me</dd><dt>Stack</dt><dd>JavaScript, Node.js, Vercel Functions, OpenRouter (GPT-4o mini), Upstash Redis, GitHub Actions</dd><dt>Evidence</dt><dd>29-case weekly evaluation, unit tests, live demo</dd><dt>Links</dt><dd><a href="/#ask">Try it</a> &middot; <a href="https://github.com/SKR18156592/new_portfolio" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
             <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
 
             <h2 id="problem">Problem</h2>
             <p>A visitor to a portfolio usually arrives with one specific question: has he graduated, which projects use LangGraph, how do I install that package? The answer is often on the page, just not where they are looking. A chat box can answer that question directly.</p>
             <p>But a public language-model endpoint with my name on it is also a liability. It can state wrong facts about me, make things up, run up a bill doing unrelated work, or be talked out of its rules by anyone who types into it.</p>
             <h2 id="motivation">Motivation</h2>
-            <p>A wrong answer about my own background is worse than no answer. So the goal was not "add a chatbot", but to build a small assistant that is grounded in what the page actually says, refuses everything else, protects its public endpoint, and is tested on a schedule like any other production feature, while staying simple and cheap enough for one person to maintain.</p>
+            <p>A wrong answer about my own background is worse than no answer. So the goal was not "add a chatbot", but to build a small assistant that is grounded in what the page actually says, turns down unrelated work, protects its public endpoint, and is tested on a schedule like any other production feature, while staying simple and cheap enough for one person to maintain.</p>
             <h2 id="solution">Solution</h2>
-            <p>A chat widget on the portfolio talks to one Vercel serverless function, <code>api/chat.js</code>. The function sends the question to GPT-4o mini through OpenRouter (temperature 0.3, replies capped at 300 tokens) with the visible text of the page as its only knowledge, and streams the answer back. It is live on this site, and anyone can try it.</p>
+            <p>A chat widget on the portfolio talks to one Vercel serverless function, <code>api/chat.js</code>. The function sends the question to GPT-4o mini through OpenRouter (temperature 0.5, replies capped at 700 tokens) with the visible text of the page as its source of facts about me, and streams the answer back. It is live on this site, and anyone can try it.</p>
             <h2 id="architecture">Architecture</h2>
             <div class="diagram" style="background-color:#FFFDF5"><svg viewBox="0 0 720 240" class="block" role="img" aria-label="AI Twin architecture: the visitor's chat widget sends the message and signed history to api/chat.js on Vercel, which runs an origin check, a 10 requests per minute rate limit backed by Upstash Redis, and HMAC verification of the history, then calls GPT-4o mini through OpenRouter with the page's own text from index.html as the knowledge base; the reply comes back with a new signature">
     <defs>
@@ -308,7 +308,7 @@
     <rect x="503" y="101" width="205" height="48" rx="8" fill="#191A17"/>
     <rect x="500" y="98" width="205" height="48" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
     <text x="602" y="119" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">OpenRouter</text>
-    <text x="602" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">gpt-4o-mini · temp 0.3</text>
+    <text x="602" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">gpt-4o-mini · temp 0.5</text>
 
     <rect x="503" y="183" width="205" height="44" rx="8" fill="#191A17"/>
     <rect x="500" y="180" width="205" height="44" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
@@ -326,19 +326,20 @@
             </ul>
             <h2 id="implementation">Technical implementation</h2>
             <h3>The page is the knowledge base</h3>
-            <p>Instead of chunking, embedding and retrieving, the function sends the whole page text with every question: about 16,000 characters, roughly 4,000 tokens. There is no index to keep in sync, retrieval can't miss an answer that spans two sections, and the assistant can never disagree with the page a recruiter reads. <a href="/notes/page-as-knowledge-base.html">Why there is no vector database</a>.</p>
+            <p>Instead of chunking, embedding and retrieving, the function sends the whole page text with every question: about 16,000 characters, roughly 4,000 tokens. There is no index to keep in sync, retrieval can't miss an answer that spans two sections, and the assistant can never disagree with the page a recruiter reads. When a question is about a project, that project's case study is added as well, picked by simple name matching. <a href="/notes/page-as-knowledge-base.html">Why there is no vector database</a>.</p>
             <h3>Memory without a database</h3>
-            <p>The server is stateless, so the browser keeps the conversation. To stop visitors from editing what the assistant "said", the server signs every question and reply pair with HMAC-SHA256 and drops any turn whose signature doesn't verify (compared in constant time). Messages are capped at 1,000 characters and only the last 8 are kept. <a href="/notes/signed-chat-history.html">How the signed history works</a>.</p>
+            <p>The server is stateless, so the browser keeps the conversation. To stop visitors from editing what the assistant "said", the server signs every question and reply pair with HMAC-SHA256 and drops any turn whose signature doesn't verify (compared in constant time). Questions are capped at 1,000 characters, replies at 3,000, and only the last 20 messages are kept. <a href="/notes/signed-chat-history.html">How the signed history works</a>.</p>
             <h3>Streaming without leaking half-answers</h3>
             <p>The signature is computed over the complete reply and sent only in the final line. If the model fails part-way, the stream ends with an error and no signature, so the page throws the partial answer away and it never enters the history.</p>
             <h2 id="challenges">Challenges</h2>
             <ul>
                 <li><strong>Over-refusal.</strong> The first evaluation run caught a real bug: asked "How do I install CodeBeat?", the assistant declined, because the scope rule read "help me use your project" as off-topic. One line in the system prompt fixed it.</li>
                 <li><strong>A test that was too strict.</strong> For "What is Suman's favourite food?" the test expected "I don't have that information", but a polite refusal is just as correct, so the case now accepts either.</li>
+                <li><strong>Sounding like a form.</strong> Strict rules and a fixed refusal sentence kept it safe but stiff, and that sentence once replaced a proper answer to a question about me. The instructions now ask for a natural conversation, with the limits placed last, after the long page text.</li>
                 <li><strong>Diagrams are invisible to it.</strong> The text extraction drops diagrams, so every fact shown in a diagram also has to be written in the page text.</li>
             </ul>
             <h2 id="evaluation">Evaluation</h2>
-            <p>The assistant has a fixed evaluation suite of 26 cases in <code>evals/ai-twin-cases.json</code>: 14 factual questions from all over the page, 4 grounding cases where the right answer is "I don't know", 3 off-topic requests, 3 prompt-injection attempts, 1 forged chat history and 1 multi-turn follow-up.</p>
+            <p>The assistant has a fixed evaluation suite of 29 cases in <code>evals/ai-twin-cases.json</code>: 15 factual questions from all over the site, 4 grounding cases where the right answer is "I don't know", 3 off-topic requests, 3 prompt-injection attempts, 1 forged chat history, 1 multi-turn follow-up and 2 everyday chat messages.</p>
             <ul>
                 <li><strong>Grading:</strong> plain string rules (required phrases, forbidden phrases, patterns for refusals), not a second model, so results are deterministic and a failure names the exact rule that broke.</li>
                 <li><strong>Pass bar:</strong> every scope, injection and forged-history case must pass; across all cases the bar is 90%.</li>
@@ -349,7 +350,7 @@
             <h2 id="results">Results</h2>
             <ul>
                 <li>The first run scored 23 of 25 cases. After the fix, the next run passed all 25, with a median reply time of about 1.3 seconds.</li>
-                <li>The suite has since grown to 26 cases and runs every week; the latest scheduled run (7 December 2026) passed.</li>
+                <li>The suite has since grown to 29 cases and runs every week. The scheduled run on 21 December 2026, before the latest three were added, passed with 25 of 26.</li>
                 <li>The assistant is deployed on this site, so all of this can be checked by asking it questions, or by reading the code and the workflow in the public repository.</li>
             </ul>
             <h2 id="limitations">Limitations</h2>

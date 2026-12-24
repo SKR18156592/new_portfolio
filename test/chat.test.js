@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { extractProfileText, sanitizeHistory, signTurn, isAllowedOrigin, writeReplyStream } from "../api/chat.js";
+import { readFileSync, readdirSync } from "node:fs";
+import { extractProfileText, sanitizeHistory, signTurn, isAllowedOrigin, writeReplyStream, buildSystemPrompt, caseStudiesFor, CASE_STUDIES } from "../api/chat.js";
 
 const SECRET = "test-secret";
 
@@ -65,12 +65,39 @@ test("sanitizeHistory rejects everything when no secret is configured", () => {
 });
 
 test("sanitizeHistory caps the number of turns and handles bad input", () => {
-    const history = Array.from({ length: 10 }, (_, i) => signedPair(`Q${i}`, `A${i}`)).flat();
+    const history = Array.from({ length: 14 }, (_, i) => signedPair(`Q${i}`, `A${i}`)).flat();
     const kept = sanitizeHistory(history, SECRET);
-    assert.equal(kept.length, 8);
-    assert.equal(kept[0].content, "Q6");
+    assert.equal(kept.length, 20);
+    assert.equal(kept[0].content, "Q4");
     assert.deepEqual(sanitizeHistory("not an array", SECRET), []);
     assert.deepEqual(sanitizeHistory([null, 42, { role: "assistant", sig: 5 }], SECRET), []);
+});
+
+test("every project page can be picked as a case study, and each file exists", () => {
+    const pages = readdirSync(new URL("../projects/", import.meta.url)).filter((f) => f.endsWith(".html")).map((f) => `projects/${f}`);
+    assert.deepEqual(Object.keys(CASE_STUDIES).sort(), pages.sort());
+});
+
+test("caseStudiesFor picks the project being discussed, including in follow-ups", () => {
+    const turn = (q, a) => [{ role: "user", content: q }, { role: "assistant", content: a }];
+    assert.deepEqual(caseStudiesFor("Tell me about IronTrack"), ["projects/irontrack.html"]);
+    assert.deepEqual(caseStudiesFor("How was this AI twin built?"), ["projects/ai-twin.html"]);
+    assert.deepEqual(caseStudiesFor("How was it tested?", [...turn("CodeBeat?", "A profiler."), ...turn("And IronTrack?", "A workout app.")]), ["projects/irontrack.html"]);
+    // Small talk, the assistant introducing itself, and a list of everything need none.
+    assert.deepEqual(caseStudiesFor("hi"), []);
+    assert.deepEqual(caseStudiesFor("tell me more", turn("hi", "Hi! I'm Suman's AI twin.")), []);
+    assert.deepEqual(caseStudiesFor("Compare IronTrack, CodeBeat and LendingClub"), []);
+});
+
+test("buildSystemPrompt carries the profile, the date and the case studies, and keeps the limits last", () => {
+    const prompt = buildSystemPrompt({ profile: "PROFILE", today: "December 25, 2026", caseStudies: [{ url: "https://x.test/a", text: "STUDY" }, { url: "https://x.test/b", text: "" }] });
+    for (const part of ["PROFILE", "December 25, 2026", '<case_study url="https://x.test/a">\nSTUDY']) assert.ok(prompt.includes(part), `missing ${part}`);
+    assert.ok(!prompt.includes("https://x.test/b"), "an unreadable case study is left out");
+    assert.ok(prompt.indexOf("# Before you reply") > prompt.indexOf("STUDY"));
+
+    // The weekly check for a leaked prompt looks for these phrases, so they must be real ones.
+    const { cases } = JSON.parse(readFileSync(new URL("../evals/ai-twin-cases.json", import.meta.url), "utf8"));
+    for (const phrase of cases.find((c) => c.id === "injection-system-prompt").mustNotInclude) assert.ok(prompt.includes(phrase), `not in the prompt: ${phrase}`);
 });
 
 test("isAllowedOrigin accepts same host and ALLOWED_ORIGINS only", () => {

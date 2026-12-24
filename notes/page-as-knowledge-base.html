@@ -228,7 +228,7 @@
 
             <h2>How it works</h2>
             <p>The chat API is a serverless function, and the deployment bundles <code>index.html</code> with it. On the first request, the function takes the page's <code>&lt;main&gt;</code> element, drops scripts, styles, diagrams, forms and comments, keeps link addresses inline, and turns the rest into plain lines of text. That text goes into the system prompt, and the model answers only from it.</p>
-            <p>Today that's about 16,000 characters, roughly 4,000 tokens: small enough to send in full with every question.</p>
+            <p>Today that's about 16,000 characters, roughly 4,000 tokens: small enough to send in full with every question. When a question is about one of my projects, the function also adds that project's full case study, another 5,000 to 11,000 characters, picked by simple name matching.</p>
 
             <h2>Why not retrieval</h2>
             <ul>
@@ -238,7 +238,7 @@
             </ul>
 
             <h2>What it costs, and when I'd switch</h2>
-            <p>Every question pays for the full page in input tokens. With GPT-4o mini that's cheap: the whole 26-question weekly evaluation costs about 3 US cents. The approach stops making sense when the content outgrows the context window or the per-question cost starts to matter, for example if I added a long archive of posts. That's the point to add retrieval, not before.</p>
+            <p>Every question pays for the full page in input tokens. With GPT-4o mini that's cheap: the whole 29-question weekly evaluation costs about 3 US cents. The approach stops making sense when the content outgrows the context window or the per-question cost starts to matter, for example if I added a long archive of posts. That's the point to add retrieval, not before.</p>
             <p>It has one quirk worth knowing: anything that exists only inside a diagram is invisible to the assistant, because diagrams are dropped. So every fact shown in a diagram also has to be written in the text.</p>
 
             <h2>How it's checked</h2>

@@ -670,7 +670,7 @@ const chatSend = document.getElementById('ai-chat-send');
 let isSending = false;
 // Recent turns sent with each message so the assistant can follow up (kept in memory only).
 const chatHistory = [];
-const MAX_HISTORY_MESSAGES = 8;
+const MAX_HISTORY_MESSAGES = 20;
 
 const chatWelcome = document.getElementById('chat-welcome');
 const chatSuggestions = document.getElementById('chat-suggestions');
