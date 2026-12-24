@@ -58,10 +58,9 @@
     <!-- Lucide icons: only the ones this page uses, built by `npm run build:icons` (the pre-commit hook runs it). -->
     <script defer src="icons.js"></script>
     <!-- Fonts are self-hosted in /fonts (SIL Open Font License, see fonts/OFL-*.txt): no render-blocking
-         request to Google. The Latin files are preloaded; the latin-ext ones load only if a page uses those characters. -->
+         request to Google. The two fonts on the first screen are preloaded; the rest load when needed. -->
     <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/space-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <style>
         /* latin-ext */
@@ -561,11 +560,8 @@
                 transform: none !important;
                 transition: none !important;
             }
-            /* The always-running decorations: floating badges, the pinging dot, the spinning
-               sparkle and the blinking cursor. */
-            .animate-float,
+            /* The pinging dot in Contact and the loading placeholders. */
             .animate-ping,
-            .animate-spin-slow,
             .animate-pulse {
                 animation: none !important;
             }
@@ -596,7 +592,7 @@
     <!-- Tailwind CSS (built by `npm run build:css` from src/tailwind.css; commit the output). Loaded after the custom styles above so utility classes override them, as the CDN did. -->
     <link rel="stylesheet" href="styles.css" />
     <!-- Polish layer: one reading font, green section labels, banded sections, big project numbers. -->
-    <link rel="stylesheet" href="theme.css?v=3" />
+    <link rel="stylesheet" href="theme.css?v=4" />
     <!-- Without JavaScript: show every project's details (normally behind "Read more"), and hide
          controls and placeholders that only work with scripts. -->
     <noscript>
@@ -633,16 +629,16 @@
             <div class="hidden lg:flex items-center min-[1100px]:gap-1 xl:gap-1.5 2xl:gap-3 text-xs font-mono font-bold tracking-normal 2xl:tracking-wider text-studio-ink/85" id="desktop-nav">
                 <a href="#about" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">About</a>
                 <a href="#featured-projects" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Projects</a>
+                <a href="#writing" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Writing</a>
                 <a href="#experience" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Experience</a>
                 <a href="#skills" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Skills</a>
                 <a href="#education" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Education</a>
-                <a href="#certificates" class="nav-link whitespace-nowrap hover:bg-banana-400 px-1.5 xl:px-2 2xl:px-3 py-1.5 rounded-lg border-[1.5px] border-transparent hover:border-studio-ink transition-all">Certifications</a>
             </div>
 
             <!-- Right Actions & Mobile Hamburger Toggle -->
             <div class="flex items-center gap-3 shrink-0">
                                 <a href="#contact" title="Get in Touch" class="hidden sm:flex px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider rounded-xl bg-banana-400 border-[2px] border-studio-ink text-studio-ink shadow-[3px_3px_0_#191A17] hover:bg-banana-500 hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#191A17] transition-all items-center gap-2 active:scale-95 whitespace-nowrap">
-                    <i data-lucide="sparkles" class="w-4 h-4 animate-spin-slow"></i>
+                    <i data-lucide="mail" class="w-4 h-4"></i>
                     <span>Get in Touch</span>
                 </a>
 
@@ -658,10 +654,10 @@
             <div class="flex flex-col space-y-3 text-sm font-mono font-bold uppercase tracking-wider text-studio-ink">
                 <a href="#about" class="mobile-link hover:text-vine-600 transition-colors flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-banana-200"><i data-lucide="user" class="w-4 h-4 text-vine-600"></i> About</a>
                 <a href="#featured-projects" class="mobile-link hover:text-vine-600 transition-colors flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-banana-200"><i data-lucide="folder-git-2" class="w-4 h-4 text-vine-600"></i> Featured Projects</a>
+                <a href="#writing" class="mobile-link hover:text-vine-600 transition-colors flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-banana-200"><i data-lucide="file-text" class="w-4 h-4 text-vine-600"></i> Writing</a>
                 <a href="#experience" class="mobile-link hover:text-vine-600 transition-colors flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-banana-200"><i data-lucide="briefcase" class="w-4 h-4 text-vine-600"></i> Experience</a>
                 <a href="#skills" class="mobile-link hover:text-vine-600 transition-colors flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-banana-200"><i data-lucide="cpu" class="w-4 h-4 text-vine-600"></i> Skills</a>
                 <a href="#education" class="mobile-link hover:text-vine-600 transition-colors flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-banana-200"><i data-lucide="graduation-cap" class="w-4 h-4 text-vine-600"></i> Education</a>
-                <a href="#certificates" class="mobile-link hover:text-vine-600 transition-colors flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-banana-200"><i data-lucide="award" class="w-4 h-4 text-vine-600"></i> Certifications</a>
                 <div class="pt-4 border-t-[1.5px] border-studio-ink/20">
                     <a href="#contact" class="mobile-link w-full py-3.5 rounded-xl bg-banana-400 border-[2px] border-studio-ink text-studio-ink font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-[3px_3px_0_#191A17]">
                         <i data-lucide="mail" class="w-4 h-4"></i>
@@ -679,23 +675,20 @@
         <section class="hero-fill flex flex-col justify-center pt-10 pb-14 sm:pt-16 sm:pb-16 md:pt-20 md:pb-20 lg:pt-12 lg:pb-8">
             <div class="hero-main lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
             <div class="w-full space-y-6 lg:col-span-7">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-[2px] border-studio-ink bg-vine-200 text-studio-ink text-xs font-mono font-bold shadow-[3px_3px_0_#191A17] animate-float">
-                    <span class="relative flex w-2.5 h-2.5"><span class="absolute inset-0 rounded-full bg-[#3DDC84] animate-ping opacity-70"></span><span class="relative w-2.5 h-2.5 rounded-full bg-[#22B567] border border-studio-ink"></span></span>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-[2px] border-studio-ink bg-vine-200 text-studio-ink text-xs font-mono font-bold shadow-[3px_3px_0_#191A17]">
+                    <span class="relative flex w-2.5 h-2.5"><span class="relative w-2.5 h-2.5 rounded-full bg-[#22B567] border border-studio-ink"></span></span>
                     <span>Open to New Opportunities<span class="hidden sm:inline"> & Collaborations</span></span>
                 </div>
 
                 <div class="space-y-4">
                     <div class="flex items-center gap-4">
-                        <!-- Phones only: the About photo is hidden there, so the face shows up front. -->
-                        <img src="suman-kumar-raj-224.webp" alt="Suman Kumar Raj" width="72" height="72" decoding="async" class="sm:hidden w-[72px] h-[72px] shrink-0 rounded-xl object-cover border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]" />
+                        <!-- Phones and tablets; laptops show the larger photo card on the right. -->
+                        <img src="suman-kumar-raj-224.webp" alt="Suman Kumar Raj" width="72" height="72" decoding="async" class="lg:hidden w-[72px] h-[72px] sm:w-32 sm:h-32 shrink-0 rounded-xl sm:rounded-[20px] object-cover border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]" />
                         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-studio-ink leading-[1.06]">
                             Suman Kumar Raj
                         </h1>
                     </div>
-                    <!-- Block, not flex, so the cursor follows the last letter when the phrase wraps on phones. -->
-                    <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-bold min-h-[56px] sm:min-h-[48px]">
-                        <span class="sr-only">GenAI &amp; Machine Learning Engineer, building practical AI systems.</span><span class="text-studio-ripe" id="typewriter-text" aria-hidden="true">GenAI & Machine Learning Engineer</span><span aria-hidden="true" class="inline-block w-2 h-6 sm:h-8 ml-1.5 align-middle bg-studio-ripe animate-pulse"></span>
-                    </div>
+                    <p class="text-xl sm:text-2xl lg:text-3xl font-display font-bold leading-tight tracking-tight text-studio-ripe">GenAI &amp; Machine Learning Engineer</p>
                 </div>
 
                 <p class="text-base sm:text-lg text-studio-ink/80 leading-relaxed w-full font-normal">
@@ -726,7 +719,7 @@
                 </div>
             </div>
 
-            <!-- Large screens only: fills the right half of the hero. Phones show the small photo beside the name, tablets the About photo. -->
+            <!-- Large screens only: fills the right half of the hero. Phones and tablets show the small photo beside the name. -->
             <div class="hidden lg:flex lg:col-span-5 justify-center">
                 <div class="relative group w-[260px] aspect-[4/5]">
                     <div class="absolute inset-0 rounded-3xl bg-vine-200 border-[1.5px] border-studio-ink rotate-[4deg] transition-transform duration-500 group-hover:rotate-[2deg]"></div>
@@ -737,7 +730,7 @@
                             <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Suman Kumar Raj" width="320" height="320" decoding="async" fetchpriority="high" class="w-full h-full object-cover object-center filter contrast-[1.08] saturate-[1.05]" />
                         </picture>
                     </div>
-                    <span class="absolute -top-5 -left-8 rotate-[-8deg] flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-vine-200 border-[2px] border-studio-ink font-mono text-xs font-bold text-studio-ink shadow-[3px_3px_0_#191A17] animate-float">
+                    <span class="absolute -top-5 -left-8 rotate-[-8deg] flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-vine-200 border-[2px] border-studio-ink font-mono text-xs font-bold text-studio-ink shadow-[3px_3px_0_#191A17]">
                         <i data-lucide="graduation-cap" class="w-4 h-4"></i> IIT KGP · Class of '25
                     </span>
                 </div>
@@ -774,7 +767,7 @@
                     </li>
                 </ul>
                 <a href="#about" class="mt-3 mx-auto flex w-max items-center gap-1.5 text-xs font-mono font-bold text-studio-ink/60 hover:text-studio-ink transition-colors">
-                    Scroll <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce" aria-hidden="true"></i>
+                    Scroll <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
                 </a>
             </div>
         </section>
@@ -791,8 +784,6 @@
                                 <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Background</span>
                                 <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">About Me</h2>
                             </div>
-                            <!-- Tablets only: phones show the photo beside the name in the hero, large screens the hero photo card. -->
-                            <img src="suman-kumar-raj-224.webp" alt="Suman Kumar Raj" width="112" height="112" loading="lazy" decoding="async" class="hidden sm:block lg:hidden w-28 h-28 shrink-0 rounded-2xl object-cover border-[2px] border-studio-ink shadow-[4px_4px_0_#191A17] rotate-[3deg]" />
                         </div>
                         <p class="text-2xl sm:text-[28px] font-display font-extrabold tracking-tight text-studio-ink leading-snug">
                             I build LLM systems that hold up in <span class="bg-banana-300 px-1.5 rounded border-[1.5px] border-studio-ink whitespace-nowrap">production</span>.
@@ -928,9 +919,9 @@
                             </button>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">AI Twin — Portfolio Chat Assistant</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">26</span> <span class="project-stat-label">weekly test questions</span></li><li class="project-stat"><span class="project-stat-value">10/min</span> <span class="project-stat-label">rate limit per IP</span></li><li class="project-stat"><span class="project-stat-value">HMAC</span> <span class="project-stat-label">signed chat history</span></li></ul>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">26</span> <span class="project-stat-label">weekly test questions</span></li><li class="project-stat"><span class="project-stat-value">10/min</span> <span class="project-stat-label">rate limit per IP</span></li><li class="project-stat"><span class="project-stat-value">1.3 s</span> <span class="project-stat-label">median reply time</span></li></ul>
                         <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">The chat assistant on this site: it answers from this page, streams its replies, and guards its public API with rate limits and signed history.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc pl-5">
                             <li><strong class="font-semibold text-studio-ink">What it is:</strong> Built and deployed the AI assistant on this site: a Vercel serverless function that answers visitors' questions about my background with GPT-4o mini through OpenRouter, scoped to decline off-topic requests.</li>
                             <li><strong class="font-semibold text-studio-ink">Grounding:</strong> Made the page itself the knowledge base: the function extracts the visible text of index.html into the system prompt, so the assistant stays in sync with every edit and there's no separate data to maintain. <a href="/notes/page-as-knowledge-base.html" data-track="note-knowledge-base" class="font-semibold text-vine-600 underline underline-offset-2">Why no vector database &rarr;</a></li>
                             <li><strong class="font-semibold text-studio-ink">Security:</strong> Protected the public endpoint with an origin allowlist, a per-IP limit of 10 requests a minute shared across serverless instances through Upstash Redis (with an in-memory fallback), and caps on message and history length.</li>
@@ -939,7 +930,7 @@
                             <li><strong class="font-semibold text-studio-ink">Challenges:</strong> The first weekly run caught a real bug: asked &ldquo;How do I install CodeBeat?&rdquo;, it declined, because the scope rule read &ldquo;help me use your project&rdquo; as off-topic. One line in the system prompt fixed it, and the next run passed all 25 cases at a median reply time of about 1.3 seconds.</li>
                             <li><strong class="font-semibold text-studio-ink">Limitations:</strong> Every question pays for the whole page in input tokens (about 3 US cents for the full weekly run), so retrieval only becomes worth it if the content outgrows the context window. Facts that appear only inside a diagram are invisible to it, and the chat history lives only in the open tab, so reloading starts a fresh chat.</li>
                         </ul>
-                        <p class="-mt-4 mb-8"><a href="/projects/ai-twin.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
+                        <p class="-mt-4 mb-8"><a href="/projects/ai-twin.html" class="case-link">Read the case study</a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">JavaScript</span>
@@ -1050,9 +1041,9 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">Multi-Agent Research Assistant</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">Parallel</span> <span class="project-stat-label">analyst interviews</span></li><li class="project-stat"><span class="project-stat-value">Human-in-the-loop</span> <span class="project-stat-label">analyst review</span></li></ul>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">50 of 50</span> <span class="project-stat-label">report checks passed, latest run</span></li><li class="project-stat"><span class="project-stat-value">26</span> <span class="project-stat-label">automated tests</span></li></ul>
                         <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">LangGraph agents that split a topic into analyst perspectives, research them in parallel, and merge the findings into one report.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc pl-5">
                             <li><strong class="font-semibold text-studio-ink">Design:</strong> Built a multi-agent research system in LangGraph that decomposes complex topics into specialized analyst perspectives with human-in-the-loop refinement.</li>
                             <li><strong class="font-semibold text-studio-ink">Retrieval:</strong> Implemented parallel information retrieval using Tavily and Wikipedia to synthesize context across diverse domains.</li>
                             <li><strong class="font-semibold text-studio-ink">Orchestration:</strong> Designed a map-reduce workflow to parallelize analyst interviews and aggregate insights into structured research reports.</li>
@@ -1060,7 +1051,7 @@
                             <li><strong class="font-semibold text-studio-ink">Challenges:</strong> Running every analyst&rsquo;s interview at once with LangGraph&rsquo;s Send() API while keeping each interview&rsquo;s state in its own subgraph, and pausing the run with interrupt_before and a checkpointer so the analyst team can be reviewed and rewritten before any search starts.</li>
                             <li><strong class="font-semibold text-studio-ink">Limitations:</strong> It runs in the terminal with in-memory checkpoints, so an interrupted run can&rsquo;t be resumed, and a failed Tavily or Wikipedia call isn&rsquo;t retried. Its report checks don&rsquo;t yet judge whether a cited source supports its sentence.</li>
                         </ul>
-                        <p class="-mt-4 mb-8"><a href="/projects/multi-agent-research-assistant.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
+                        <p class="-mt-4 mb-8"><a href="/projects/multi-agent-research-assistant.html" class="case-link">Read the case study</a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
@@ -1150,16 +1141,16 @@
                         </div>
 
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">CodeBeat</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">PyPI</span> <span class="project-stat-label">published package</span></li><li class="project-stat"><span class="project-stat-value">Line-by-line</span> <span class="project-stat-label">runtime stats</span></li></ul>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">3</span> <span class="project-stat-label">releases on PyPI</span></li><li class="project-stat"><span class="project-stat-value">14</span> <span class="project-stat-label">tests on Python 3.10–3.13</span></li></ul>
                         <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">An open-source Python package that times a function line by line, so you can see where it spends its time.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc pl-5">
                             <li><strong class="font-semibold text-studio-ink">Design:</strong> Built on object-oriented programming (OOP) principles for modular line-by-line function tracing.</li>
                             <li><strong class="font-semibold text-studio-ink">Output:</strong> Runs a function repeatedly and reports each line's mean and standard deviation runtime, so the slowest line stands out.</li>
                             <li><strong class="font-semibold text-studio-ink">Distribution:</strong> Published on PyPI, so anyone can install it with one command.</li>
                             <li><strong class="font-semibold text-studio-ink">Challenges:</strong> Writing tests for version 0.2 exposed four bugs in its text-based rewriting, including loop lines reporting their slowest pass instead of their total. Version 0.3 instruments the syntax tree with Python&rsquo;s <code>ast</code> module instead, with 14 tests running in CI on Python 3.10&ndash;3.13.</li>
                             <li><strong class="font-semibold text-studio-ink">Limitations:</strong> The timing checkpoints add a small cost to every line, so the numbers are best for comparing lines rather than absolute speed, and the function&rsquo;s source code must be available.</li>
                         </ul>
-                        <p class="-mt-4 mb-8"><a href="/projects/codebeat.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
+                        <p class="-mt-4 mb-8"><a href="/projects/codebeat.html" class="case-link">Read the case study</a></p>
 
                         <div class="mb-6">
                             <div class="inline-flex items-center justify-between gap-4 px-5 py-3 rounded-xl bg-studio-ink text-banana-400 font-mono text-sm border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
@@ -1232,16 +1223,16 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">MyTaskManager</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">3</span> <span class="project-stat-label">long-term memory types</span></li><li class="project-stat"><span class="project-stat-value">Pydantic</span> <span class="project-stat-label">extraction schemas</span></li></ul>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">3</span> <span class="project-stat-label">long-term memory types</span></li></ul>
                         <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">A LangGraph task agent that remembers your profile, to-dos and preferences across conversations.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc pl-5">
                             <li><strong class="font-semibold text-studio-ink">Agent:</strong> Engineered a stateful task-management AI agent in LangGraph maintaining short-term conversational context and structured long-term memory.</li>
                             <li><strong class="font-semibold text-studio-ink">Memory:</strong> Architected distinct Profile, To-Do, and Instruction memories using Pydantic schemas for precise extraction and adaptive execution.</li>
                             <li><strong class="font-semibold text-studio-ink">Control flow:</strong> Implemented cyclic workflows and dynamic routing to manage memory updates before safely returning control to the primary agent.</li>
                             <li><strong class="font-semibold text-studio-ink">Challenges:</strong> Keeping memories accurate: tasks are patched in place with Trustcall instead of the whole list being rewritten, which avoids duplicate or dropped to-dos.</li>
                             <li><strong class="font-semibold text-studio-ink">Limitations:</strong> Only one memory type can change per message, so a message with both a personal fact and a task saves just one of them, and there are no automated tests yet.</li>
                         </ul>
-                        <p class="-mt-4 mb-8"><a href="/projects/mytaskmanager.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
+                        <p class="-mt-4 mb-8"><a href="/projects/mytaskmanager.html" class="case-link">Read the case study</a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
@@ -1275,16 +1266,16 @@
                             </div>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">IronTrack — Fitness & Workout Tracker PWA</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">Live</span> <span class="project-stat-label">installable demo</span></li><li class="project-stat"><span class="project-stat-value">Offline-first</span> <span class="project-stat-label">syncs via Supabase</span></li></ul>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">178</span> <span class="project-stat-label">unit tests</span></li><li class="project-stat"><span class="project-stat-value">29</span> <span class="project-stat-label">merged pull requests</span></li></ul>
                         <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">An installable workout tracker that works offline and syncs across devices.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc pl-5">
                             <li><strong class="font-semibold text-studio-ink">Product:</strong> Developed a production-ready, cross-platform Progressive Web App (PWA) workout tracker with seamless offline capabilities and real-time state sync.</li>
                             <li><strong class="font-semibold text-studio-ink">Backend:</strong> Integrated Supabase for backend database management, user authentication, and multi-device data persistence.</li>
                             <li><strong class="font-semibold text-studio-ink">Stack:</strong> Built framework-free with vanilla JavaScript ES modules and Vite, storing workout history in IndexedDB and caching the app with a Workbox service worker.</li>
                             <li><strong class="font-semibold text-studio-ink">Challenges:</strong> Syncing two devices that change data offline without losing any of it: records sync one row each with deletions kept as tombstones, and settings merge per key, after an early version let one device&rsquo;s stale upload undo another&rsquo;s changes. 178 unit tests run the sync engine against a fake Supabase client.</li>
                             <li><strong class="font-semibold text-studio-ink">Limitations:</strong> Sync is never tested against a real Supabase (the browser tests run signed out), and when the same setting changes on two devices, the last upload wins.</li>
                         </ul>
-                        <p class="-mt-4 mb-8"><a href="/projects/irontrack.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
+                        <p class="-mt-4 mb-8"><a href="/projects/irontrack.html" class="case-link">Read the case study</a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">JavaScript</span>
@@ -1337,15 +1328,15 @@
                             </a>
                         </div>
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">Fingerprint Liveness Detection (PAD)</h3>
-                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">97.2%</span> <span class="project-stat-label">accuracy</span></li><li class="project-stat"><span class="project-stat-value">0</span> <span class="project-stat-label">missed spoofs</span></li><li class="project-stat"><span class="project-stat-value">1.000</span> <span class="project-stat-label">ROC-AUC</span></li></ul>
+                        <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">97.2%</span> <span class="project-stat-label">accuracy</span></li><li class="project-stat"><span class="project-stat-value">0</span> <span class="project-stat-label">missed spoofs</span></li><li class="project-stat"><span class="project-stat-value">36</span> <span class="project-stat-label">test images</span></li></ul>
                         <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">Tells real fingerprints from fakes with a fine-tuned MobileNetV3-Small, calibrated so that no spoof gets through.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc pl-5">
                             <li><strong class="font-semibold text-studio-ink">Model:</strong> Engineered an end-to-end Presentation Attack Detection (PAD) system fine-tuning MobileNetV3-Small (490K trainable parameters) with TensorFlow/Keras to classify fingerprint images as LIVE or SPOOF.</li>
                             <li><strong class="font-semibold text-studio-ink">Decision threshold:</strong> Calibrated an optimal decision boundary of 0.3300 targeting a BPCER of ~3%, securing an Accuracy of 97.22%, an ROC-AUC of 1.000, an F1-Score of 0.9730, and zero false-negative spoof bypasses (APCER: 0.0000) on a held-out test set of 36 images (18 live, 18 spoof). That set is small, so these numbers need confirming on a larger one.</li>
                             <li><strong class="font-semibold text-studio-ink">Pipeline:</strong> Designed automated preprocessing and evaluation pipelines using OpenCV and Scikit-learn, generating diagnostic PAD curves and enabling single-image inference with confidence scores up to 99.84%.</li>
                             <li><strong class="font-semibold text-studio-ink">Limitations:</strong> All 240 images come from one dataset, so unseen sensors and spoof materials are untested; with 36 test images, one mistake moves accuracy by about 3 points.</li>
                         </ul>
-                        <p class="-mt-4 mb-8"><a href="/projects/fingerprint-liveness.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
+                        <p class="-mt-4 mb-8"><a href="/projects/fingerprint-liveness.html" class="case-link">Read the case study</a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
@@ -1412,13 +1403,13 @@
                         <h3 class="text-2xl font-display font-extrabold text-studio-ink mb-2">LendingClub Risk Prediction</h3>
                         <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">0.89 &rarr; 0.80</span> <span class="project-stat-label">accuracy once the leak is removed</span></li><li class="project-stat"><span class="project-stat-value">396K</span> <span class="project-stat-label">loan records</span></li></ul>
                         <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">A loan-default model whose 0.89 accuracy turned out to come from a leaky feature, and how checking the result showed it.</p>
-                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc list-inside">
+                        <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc pl-5">
                             <li><strong class="font-semibold text-studio-ink">Data:</strong> Built an end-to-end credit risk classification system on 396K+ loan records with missing value handling, categorical encoding, and MinMax scaling.</li>
                             <li><strong class="font-semibold text-studio-ink">Model:</strong> Trained a deep neural network with ReLU activations, dropout regularization, and sigmoid output to classify loan default risk.</li>
                             <li><strong class="font-semibold text-studio-ink">Finding:</strong> The notebook scored 0.89 test accuracy and 0.93 F1 on repaid loans, but the dataset&rsquo;s synthetic zip code decides most outcomes: 3 of its 10 zip codes have no defaults and 3 have only defaults. Without it, the same pipeline scores 0.80 and catches under 10% of defaults, no better than always predicting &ldquo;repaid&rdquo;.</li>
                             <li><strong class="font-semibold text-studio-ink">Next steps:</strong> Drop the zip code, then rebuild with class weights, a tuned threshold and a separate validation split, and compare against logistic regression and gradient-boosted trees.</li>
                         </ul>
-                        <p class="-mt-4 mb-8"><a href="/projects/lendingclub.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-studio-ink underline underline-offset-4 decoration-2 decoration-studio-ripe hover:text-studio-ripe">Read the full case study <span aria-hidden="true">&rarr;</span></a></p>
+                        <p class="-mt-4 mb-8"><a href="/projects/lendingclub.html" class="case-link">Read the case study</a></p>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-5 border-t-[2px] border-studio-ink/20">
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Python</span>
@@ -1432,7 +1423,7 @@
             </div>
 
             <a href="#github-repos" data-track="projects-browse-repos" class="mt-10 inline-flex items-center gap-2 font-mono text-sm font-bold text-studio-ink underline decoration-2 underline-offset-4 decoration-studio-ripe hover:text-studio-ripe transition-colors">
-                Browse all my GitHub repositories <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                More on GitHub <i data-lucide="arrow-down" class="w-4 h-4"></i>
             </a>
         </section>
 
@@ -1483,10 +1474,9 @@
                         <div>
                             <h3 class="font-display font-extrabold text-studio-ink text-xl mb-1">GenAI Engineer &bull; Uptime AI</h3>
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
-                                <p class="text-sm font-mono text-studio-ink font-bold tracking-wide">Present</p>
                                 <span class="flex items-center gap-1.5 text-[11px] font-mono font-bold text-studio-ink px-2.5 py-0.5 rounded-full bg-vine-200 border-[1.5px] border-studio-ink"><span class="w-1.5 h-1.5 rounded-full bg-vine-600"></span>Current role</span>
                             </div>
-                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc list-inside leading-relaxed">
+                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc pl-5 leading-relaxed">
                                 <li>Building generative AI applications as a GenAI Engineer at Uptime AI.</li>
                             </ul>
                         </div>
@@ -1503,9 +1493,8 @@
                             <h3 class="font-display font-extrabold text-studio-ink text-xl mb-1">AI/ML Engineer Intern &bull; MakeMyBrain</h3>
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
                                 <p class="text-sm font-mono text-studio-ink font-bold tracking-wide">May 2024 – Jul 2024</p>
-                                <span class="text-[11px] font-mono font-bold text-studio-ink px-2.5 py-0.5 rounded-full bg-banana-50 border-[1.5px] border-studio-ink">Internship</span>
                             </div>
-                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc list-inside leading-relaxed">
+                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc pl-5 leading-relaxed">
                                 <li>Built an end-to-end mood-based music recommendation RAG system, processing structured metadata, acoustic features, and textual profiles across audio catalogs.</li>
                                 <li>Engineered a hybrid search pipeline combining BM25 keyword search and semantic search (&alpha; = 0.4), boosting retrieval Recall@10 from 0.61 to 0.79 compared to lexical search alone.</li>
                                 <li>Implemented a cross-encoder re-ranking stage to filter top 30 retrieved candidates down to top 5–10 tracks before LLM generation, ensuring personalized and context-aware recommendations.</li>
@@ -1518,28 +1507,7 @@
                     </div>
                 </div>
 
-                <!-- 2. AlgoZenith -->
-                <div class="hard-card p-5 sm:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-studio-apricot reveal-child">
-                    <div class="flex items-start gap-5">
-                        <div class="hidden sm:block p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
-                            <i data-lucide="users" class="w-7 h-7"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display font-extrabold text-studio-ink text-xl mb-1">DSA Mentor &bull; AlgoZenith</h3>
-                            <p class="text-sm font-mono text-studio-ink mb-4 font-bold tracking-wide">Oct 2022 – May 2024</p>
-                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc list-inside leading-relaxed">
-                                <li>Mentored 500+ students in Data Structures and Algorithms, directly improving their problem-solving capabilities and interview success rates.</li>
-                                <li>Guided participants through rigorous coding challenges, time-complexity optimization techniques, and structured interview-focused problem-solving frameworks.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="shrink-0 self-start md:self-center md:w-44 px-5 py-4 rounded-xl bg-banana-50 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] md:text-center">
-                        <p class="font-display font-extrabold text-4xl text-studio-ink leading-none">500+</p>
-                        <p class="mt-2 text-[11px] font-mono font-bold text-studio-ink/75 uppercase tracking-wider leading-snug">Students mentored in DSA</p>
-                    </div>
-                </div>
-
-                <!-- 3. IIT Kharagpur -->
+                <!-- 2. IIT Kharagpur -->
                 <div class="hard-card p-5 sm:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-vine-200 reveal-child">
                     <div class="flex items-start gap-5">
                         <div class="hidden sm:block p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
@@ -1549,13 +1517,33 @@
                             <h3 class="font-display font-extrabold text-studio-ink text-xl mb-1">Teaching Assistant &bull; Indian Institute of Technology, Kharagpur</h3>
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
                                 <p class="text-sm font-mono text-studio-ink font-bold tracking-wide">Aug 2023 – May 2025</p>
-                                <span class="text-[11px] font-mono font-bold text-studio-ink px-2.5 py-0.5 rounded-full bg-banana-300 border-[1.5px] border-studio-ink">IIT Kharagpur</span>
                             </div>
-                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc list-inside leading-relaxed">
+                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc pl-5 leading-relaxed">
                                 <li>Assisted in conducting tutorials and evaluating assignments for undergraduate courses at IIT Kharagpur.</li>
                                 <li>Facilitated doubt-clearing sessions, helping students build stronger understanding of core concepts and analytical techniques.</li>
                             </ul>
                         </div>
+                    </div>
+                </div>
+
+                <!-- 3. AlgoZenith -->
+                <div class="hard-card p-5 sm:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 bg-studio-apricot reveal-child">
+                    <div class="flex items-start gap-5">
+                        <div class="hidden sm:block p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 mt-1 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
+                            <i data-lucide="users" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-studio-ink text-xl mb-1">DSA Mentor &bull; AlgoZenith</h3>
+                            <p class="text-sm font-mono text-studio-ink mb-4 font-bold tracking-wide">Oct 2022 – May 2024</p>
+                            <ul class="max-w-[62ch] text-sm sm:text-base font-body text-studio-ink/85 space-y-2.5 list-disc pl-5 leading-relaxed">
+                                <li>Mentored 500+ students in Data Structures and Algorithms, directly improving their problem-solving capabilities and interview success rates.</li>
+                                <li>Guided participants through rigorous coding challenges, time-complexity optimization techniques, and structured interview-focused problem-solving frameworks.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="shrink-0 self-start md:self-center md:w-44 px-5 py-4 rounded-xl bg-banana-50 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17] md:text-center">
+                        <p class="font-display font-extrabold text-4xl text-studio-ink leading-none">500+</p>
+                        <p class="mt-2 text-[11px] font-mono font-bold text-studio-ink/75 uppercase tracking-wider leading-snug">Students mentored in DSA</p>
                     </div>
                 </div>
             </div>
@@ -1711,20 +1699,19 @@
 
                         <div class="soft-card bg-vine-100 p-7 reveal-child">
                             <div class="flex justify-between items-start gap-3 mb-2">
-                                <h3 class="font-display font-extrabold text-studio-ink text-lg">S K P Vidya Vihar, Bhagalpur</h3>
-                                <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17] whitespace-nowrap">92%</span>
+                                <h3 class="font-display font-extrabold text-studio-ink text-lg">GATE 2024</h3>
+                                <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17] whitespace-nowrap">AIR 64</span>
                             </div>
-                            <p class="text-sm sm:text-base font-body text-studio-ink/85 font-medium">Class XII (CBSE)</p>
-                            <p class="text-xs font-mono text-studio-ink/70 mt-3">2020</p>
+                            <p class="text-sm sm:text-base font-body text-studio-ink/85 font-medium">Graduate Aptitude Test in Engineering</p>
+                            <p class="text-xs font-mono text-studio-ink/70 mt-3">99.8th percentile nationwide</p>
                         </div>
 
                         <div class="soft-card bg-studio-peach p-7 reveal-child">
-                            <div class="flex justify-between items-start gap-3 mb-2">
-                                <h3 class="font-display font-extrabold text-studio-ink text-lg">D P S Sabour, Bhagalpur</h3>
-                                <span class="text-xs font-mono px-3.5 py-1 rounded-full bg-studio-ink text-banana-400 font-bold border-[1.5px] border-studio-ink shadow-[2px_2px_0_#191A17] whitespace-nowrap">94.8%</span>
-                            </div>
-                            <p class="text-sm sm:text-base font-body text-studio-ink/85 font-medium">Class X (CBSE)</p>
-                            <p class="text-xs font-mono text-studio-ink/70 mt-3">2018</p>
+                            <h3 class="font-display font-extrabold text-studio-ink text-lg mb-3">School (CBSE)</h3>
+                            <dl class="school-rows">
+                                <div><dt>Class XII, S K P Vidya Vihar, Bhagalpur</dt><dd>2020</dd><dd><strong>92%</strong></dd></div>
+                                <div><dt>Class X, D P S Sabour, Bhagalpur</dt><dd>2018</dd><dd><strong>94.8%</strong></dd></div>
+                            </dl>
                         </div>
                     </div>
                 </div>
@@ -1733,16 +1720,6 @@
                     <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Recognition</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink mb-6">Awards & Activities</h2>
                     <div class="space-y-5">
-                        <div class="soft-card bg-banana-300/50 p-7 flex items-start gap-5 reveal-child">
-                            <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
-                                <i data-lucide="trophy" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-extrabold text-studio-ink text-lg mb-1">GATE 2024 — AIR 64</h3>
-                                <p class="text-sm sm:text-base font-body text-studio-ink/80 leading-relaxed">Ranked in the 99.8th percentile nationwide in the Graduate Aptitude Test in Engineering.</p>
-                            </div>
-                        </div>
-
                         <div class="soft-card bg-vine-100 p-7 flex items-start gap-5 reveal-child">
                             <div class="p-3.5 rounded-xl bg-studio-ink text-banana-400 shrink-0 border-[2px] border-studio-ink shadow-[3px_3px_0_#191A17]">
                                 <i data-lucide="star" class="w-6 h-6"></i>
@@ -1834,10 +1811,9 @@
                 <div>
                     <span class="eyebrow text-vine-600 bg-vine-100 px-3 py-1 rounded-md border border-studio-ink/30 font-bold inline-block mb-3">Open Source</span>
                     <div class="flex items-center gap-3 mb-2">
-                        <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">All GitHub Repositories</h2>
-                        <span class="whitespace-nowrap shrink-0 px-3.5 py-1 rounded-full bg-vine-200 text-studio-ink border-[2px] border-studio-ink text-xs font-mono font-bold shadow-[3px_3px_0_#191A17]">Live API</span>
+                        <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-studio-ink">More on GitHub</h2>
                     </div>
-                    <p class="text-studio-ink/75 text-base">Dynamically synchronized with <a href="https://github.com/SKR18156592" target="_blank" rel="noopener noreferrer" class="text-vine-600 font-bold underline hover:text-studio-ink">@SKR18156592</a>.</p>
+                    <p class="text-studio-ink/75 text-base">Smaller projects and experiments from <a href="https://github.com/SKR18156592" target="_blank" rel="noopener noreferrer" class="text-vine-600 font-bold underline hover:text-studio-ink">@SKR18156592</a>, newest first.</p>
                 </div>
                 <a href="https://github.com/SKR18156592?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="View all public repositories on GitHub" class="px-5 py-3 rounded-xl bg-banana-200 border-[2px] border-studio-ink text-studio-ink text-sm font-mono font-bold flex items-center gap-2.5 w-fit shadow-[3px_3px_0_#191A17] hover:bg-banana-300 hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#191A17] transition-all active:scale-95">
                     <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1929,7 +1905,7 @@
                 <div class="px-5 py-8 sm:p-10">
                     <div id="contact-form-panel">
                         <h3 class="font-display font-extrabold text-2xl text-studio-ink tracking-tight">Send a message</h3>
-                        <p class="mt-1.5 text-[15px] text-studio-ink/65">Goes straight to Suman's inbox. He'll reply by email.</p>
+                        <p class="mt-1.5 text-[15px] text-studio-ink/65">Goes straight to my inbox. I'll reply by email.</p>
 
                         <!-- Direct Backend Email Form (Web3Forms). The access key is public by design: it only lets this form deliver to Suman's inbox. -->
                         <!-- action/method are the no-JavaScript fallback (a POST, so nothing lands in the URL); script.js normally sends it with fetch. -->

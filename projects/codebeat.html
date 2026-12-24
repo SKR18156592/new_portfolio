@@ -186,7 +186,7 @@
 
         /* Case studies: "at a glance" facts, diagrams and the section index. */
         .facts { margin: 2em 0 0.5em; display: grid; grid-template-columns: max-content 1fr; gap: 0.55em 1.4em; padding: 20px 22px; border: 2px solid #191A17; border-radius: 14px; background: #FFFDF5; box-shadow: 4px 4px 0 #191A17; }
-        .facts dt { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #2C7466; padding-top: 3px; }
+        .facts dt { font-family: 'Instrument Sans', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #2C7466; padding-top: 3px; }
         .facts dd { font-size: 16px; line-height: 1.55; color: rgba(25, 26, 23, 0.86); }
         .facts a { color: #2C7466; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .diagram { margin: 1.4em 0 0.4em; padding: 14px; border: 2px solid #191A17; border-radius: 14px; overflow-x: auto; }
@@ -195,9 +195,12 @@
         @media (max-width: 639px) { .diagram + .caption::before { content: "Swipe sideways to see the whole diagram. "; font-weight: 700; color: #191A17; } }
         .prose h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; margin: 1.6em 0 0.4em; color: #191A17; }
         .toc { margin-top: 1.6em; display: flex; flex-wrap: wrap; gap: 8px; }
-        .toc a { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1.5px solid #191A17; border-radius: 8px; background: #FFF6D6; color: #191A17; text-decoration: none; }
+        .toc a { font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1.5px solid #191A17; border-radius: 8px; background: #FFF6D6; color: #191A17; text-decoration: none; }
         .toc a:hover { background: #FDD835; }
         @media (max-width: 639px) { .facts { grid-template-columns: 1fr; gap: 0.2em; } .facts dd + dt { margin-top: 0.7em; } }
+
+        /* Labels use the reading font, as on the home page; code and diagrams keep the code font. */
+        .font-mono { font-family: 'Instrument Sans', sans-serif !important; }
     </style>
     <script type="application/ld+json">
 {

@@ -193,10 +193,10 @@ fadeRows.forEach(row => {
 window.addEventListener('resize', () => fadeRows.forEach(updateScrollFade));
 
 // ==========================================
-// ENLARGE PROJECT DIAGRAMS (PHONES)
+// ENLARGE PROJECT DIAGRAMS
 // ==========================================
-// On phones the diagrams shrink until their labels can't be read, so tapping one
-// opens a copy at a readable size in an overlay that scrolls sideways.
+// Inside a card the diagram labels are small, so clicking or tapping a diagram opens a
+// copy at a readable size (on phones the overlay scrolls sideways).
 const diagramModal = document.getElementById('diagram-modal');
 const diagramBody = document.getElementById('diagram-modal-body');
 let diagramOpener = null;
@@ -210,6 +210,8 @@ function openDiagram(visual) {
     diagramModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
     diagramBody.scrollLeft = 0;
+    // "Swipe sideways" only helps when the diagram is wider than the window.
+    diagramModal.querySelector('p').hidden = diagramBody.scrollWidth <= diagramBody.clientWidth;
     // Move focus into the dialog, and remember where to return it on close.
     diagramOpener = document.activeElement;
     document.getElementById('diagram-modal-close').focus();
@@ -230,16 +232,14 @@ document.querySelectorAll('.project-card-item .project-visual').forEach(visual =
 
     const hint = document.createElement('button');
     hint.type = 'button';
-    hint.className = 'sm:hidden absolute bottom-2 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-studio-ink text-banana-400 border-[1.5px] border-banana-400 text-[10px] font-mono font-bold';
+    hint.className = 'diagram-hint absolute bottom-2 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-studio-ink text-banana-400 border-[1.5px] border-banana-400 text-[10px] font-mono font-bold';
     hint.setAttribute('aria-label', 'Enlarge diagram');
-    hint.innerHTML = '<i data-lucide="maximize-2" class="w-3 h-3"></i><span>Tap to enlarge</span>';
+    hint.innerHTML = '<i data-lucide="maximize-2" class="w-3 h-3"></i><span>Enlarge</span>';
     // Extra bottom padding on phones keeps the hint off the diagram (sm:p-4 resets it).
     visual.classList.add('relative', 'pb-10');
     visual.appendChild(hint);
 
-    visual.addEventListener('click', () => {
-        if (phoneQuery.matches) openDiagram(visual);
-    });
+    visual.addEventListener('click', () => openDiagram(visual));
 });
 
 // ==========================================
@@ -273,55 +273,6 @@ lucide.createIcons();
 document.getElementById('diagram-modal-close').addEventListener('click', closeDiagram);
 diagramModal.addEventListener('click', (e) => {
     if (e.target === diagramModal) closeDiagram();
-});
-
-const phrases = [
-    "GenAI & Machine Learning Engineer",
-    "Building Practical AI Systems",
-    "IIT Kharagpur Alumnus"
-];
-let phraseIndex = 0;
-let charIndex = phrases[0].length;
-let isDeleting = true;
-let typewriterTimer = null;
-const typewriterEl = document.getElementById('typewriter-text');
-
-function typeEffect() {
-    if (document.hidden) return;
-
-    const currentPhrase = phrases[phraseIndex];
-    if (isDeleting) {
-        typewriterEl.textContent = currentPhrase.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typewriterEl.textContent = currentPhrase.substring(0, charIndex + 1);
-        charIndex++;
-    }
-
-    let delay = isDeleting ? 45 : 90;
-
-    if (!isDeleting && charIndex === currentPhrase.length) {
-        isDeleting = true;
-        delay = 1800;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        delay = 400;
-    }
-
-    typewriterTimer = setTimeout(typeEffect, delay);
-}
-// Visitors who ask for reduced motion keep the first phrase, without the typing animation.
-const typewriterEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (typewriterEnabled) typewriterTimer = setTimeout(typeEffect, 1800);
-
-document.addEventListener('visibilitychange', () => {
-    if (!typewriterEnabled) return;
-    if (document.hidden) {
-        if (typewriterTimer) clearTimeout(typewriterTimer);
-    } else {
-        typeEffect();
-    }
 });
 
 function showToast(message) {
@@ -549,9 +500,14 @@ function escapeHTML(str) {
     ) : '';
 }
 
-const REPOS_ON_PHONES = 4;
+const REPOS_ON_PHONES = 3;
 
 function renderRepos(repos, container) {
+    // Repositories that already have a project card above are not repeated here.
+    const featured = new Set([...document.querySelectorAll('.project-card-item a[href^="https://github.com/SKR18156592/"]')]
+        .map(a => a.href.split('/').pop().toLowerCase()));
+    repos = repos?.filter(repo => !featured.has(repo.name.toLowerCase()));
+
     if (!repos || repos.length === 0) {
         container.innerHTML = `
             <div class="col-span-full p-8 text-center hard-card rounded-xl border-[2px] border-studio-ink text-studio-ink text-sm font-mono">
@@ -576,7 +532,7 @@ function renderRepos(repos, container) {
                             <span class="w-4 h-4 flex items-center justify-center shrink-0 text-vine-600">
                                 <i data-lucide="folder-git-2" class="w-4 h-4"></i>
                             </span>
-                            <span class="font-bold text-studio-ink truncate max-w-[180px] group-hover:underline">${escapeHTML(repo.name)}</span>
+                            <span class="font-bold text-studio-ink group-hover:underline">${escapeHTML(repo.name)}</span>
                         </div>
                         <span class="w-4 h-4 flex items-center justify-center shrink-0">
                             <i data-lucide="arrow-up-right" class="w-4 h-4 text-studio-ink/50 group-hover:text-studio-ink transition-colors"></i>
@@ -595,18 +551,6 @@ function renderRepos(repos, container) {
                                 ${escapeHTML(repo.language)}
                             </span>
                         ` : ''}
-                        <span class="flex items-center gap-1">
-                            <span class="w-3.5 h-3.5 flex items-center justify-center shrink-0">
-                                <i data-lucide="star" class="w-3.5 h-3.5"></i>
-                            </span>
-                            ${repo.stargazers_count}
-                        </span>
-                        <span class="flex items-center gap-1">
-                            <span class="w-3.5 h-3.5 flex items-center justify-center shrink-0">
-                                <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
-                            </span>
-                            ${repo.forks_count}
-                        </span>
                     </div>
                     <span class="whitespace-nowrap shrink-0">${new Date(repo.pushed_at || repo.updated_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span>
                 </div>
@@ -685,8 +629,8 @@ async function fetchGitHubRepos() {
             })
             // Keep only what renderRepos uses; the full API payload is large. Sorted and dated by
             // the last code push, so editing a repo's description doesn't move it to the top.
-            .map(({ name, html_url, description, language, stargazers_count, forks_count, pushed_at }) =>
-                ({ name, html_url, description, language, stargazers_count, forks_count, pushed_at }));
+            .map(({ name, html_url, description, language, pushed_at }) =>
+                ({ name, html_url, description, language, pushed_at }));
 
         renderRepos(repos, container);
 

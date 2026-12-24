@@ -30,18 +30,12 @@ export default {
                 }
             },
             animation: {
-                'spin-slow': 'spin 12s linear infinite',
                 'scale-in': 'scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                'float': 'float 4s ease-in-out infinite',
             },
             keyframes: {
                 scaleIn: {
                     '0%': { opacity: '0', transform: 'scale(0.96)' },
                     '100%': { opacity: '1', transform: 'scale(1)' },
-                },
-                float: {
-                    '0%, 100%': { transform: 'translateY(0px)' },
-                    '50%': { transform: 'translateY(-6px)' },
                 }
             }
         }
