@@ -943,7 +943,8 @@ function formatMarkdown(text) {
         .replace(/>/g, '&gt;')
         .replace(/```\w*\n?([\s\S]*?)\n?```/g, '<pre class="bg-studio-ink text-banana-400 p-2.5 rounded-xl my-1.5 font-mono text-xs overflow-x-auto"><code>$1</code></pre>')
         .replace(/`([^`]+)`/g, '<code class="bg-banana-200 px-1 py-0.5 rounded text-xs font-mono font-bold text-studio-ink">$1</code>')
-        // Markdown links, https only. Quotes are excluded from the URL so it can't break out of href.
+        // Markdown links, https and email only. Quotes are excluded from the URL so it can't break out of href.
+        .replace(/\[([^\]\n]+)\]\((mailto:[^\s)"'<>]+@[^\s)"'<>]+)\)/g, '<a href="$2" class="font-bold text-vine-600 underline underline-offset-2 hover:text-studio-ripe">$1</a>')
         .replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)"']+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="font-bold text-vine-600 underline underline-offset-2 hover:text-studio-ripe">$1</a>')
         .replace(/###(.*?)(?:<br>|\n|$)/g, '<strong class="block text-studio-ink font-display font-extrabold text-xs sm:text-sm mt-1.5 mb-0.5 tracking-tight">$1</strong>')
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-studio-ink">$1</strong>')
