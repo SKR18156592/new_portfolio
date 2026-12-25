@@ -338,13 +338,13 @@ export default async function handler(req, res) {
         });
 
         const params = {
-            model: "openai/gpt-4o-mini",
+            model: "openai/gpt-6-luna",
             messages: [
                 { role: "system", content: systemPrompt },
                 ...history,
                 { role: "user", content: message }
             ],
-            temperature: 0.5, // enough variety to sound natural, low enough to keep facts steady
+            reasoning: { effort: "none" }, // answer straight away: thinking first is slower and billed as output
             max_tokens: 700,  // room for a detailed answer; the prompt keeps most replies short
         };
 

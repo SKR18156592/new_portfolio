@@ -11,7 +11,7 @@ A one-page portfolio (plus case studies in `projects/` and short engineering not
 |---|---|
 | `index.html` | The whole site's content, plus the few custom styles (cards, buttons) that sit outside Tailwind. |
 | `script.js` | All client-side JavaScript. Buttons declare their action with `data-action`, `data-copy` or `data-preset` attributes, handled by one click listener at the end of the file: **don't add inline `onclick` handlers or inline `<script>`s**, because the Content-Security-Policy blocks them. |
-| `api/chat.js` | Vercel serverless function behind the chat widget. Calls `openai/gpt-4o-mini` through OpenRouter. |
+| `api/chat.js` | Vercel serverless function behind the chat widget. Calls `openai/gpt-6-luna` through OpenRouter. |
 | `styles.css` | Tailwind output built from `src/tailwind.css` and `tailwind.config.js`. **Committed**, so Vercel serves it as-is. |
 | `icons.js` | The [Lucide](https://lucide.dev) icons the page uses (about 4 KB gzipped instead of the full ~104 KB library), built by `scripts/build-icons.mjs` from every `data-lucide="..."` in `index.html` and `script.js`. **Committed**, like `styles.css`. |
 | `.githooks/pre-commit` | Rebuilds `styles.css` whenever `index.html`, `script.js`, a page in `notes/` or `projects/`, or the Tailwind config is committed, and `icons.js` whenever `index.html` or `script.js` is. A commit fails if an icon name isn't in Lucide. |

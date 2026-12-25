@@ -844,7 +844,7 @@
                     <div>
 
                         <div class="project-visual -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 sm:mb-7 sm:h-64 rounded-t-[10px] border-b-[2px] border-studio-ink overflow-hidden p-2 sm:p-4 flex items-center justify-center" style="background-color:#FFFDF5">
-                            <svg viewBox="0 0 720 240" class="w-full h-full block" role="img" aria-label="AI Twin architecture: the visitor's chat widget sends the message and signed history to api/chat.js on Vercel, which runs an origin check, a 10 requests per minute rate limit backed by Upstash Redis, and HMAC verification of the history, then calls GPT-4o mini through OpenRouter with the page's own text from index.html as the knowledge base; the reply comes back with a new signature">
+                            <svg viewBox="0 0 720 240" class="w-full h-full block" role="img" aria-label="AI Twin architecture: the visitor's chat widget sends the message and signed history to api/chat.js on Vercel, which runs an origin check, a 10 requests per minute rate limit backed by Upstash Redis, and HMAC verification of the history, then calls GPT-6 Luna through OpenRouter with the page's own text from index.html as the knowledge base; the reply comes back with a new signature">
     <defs>
         <marker id="pv-a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
         <marker id="pv-a7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
@@ -901,7 +901,7 @@
     <rect x="503" y="101" width="205" height="48" rx="8" fill="#191A17"/>
     <rect x="500" y="98" width="205" height="48" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
     <text x="602" y="119" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">OpenRouter</text>
-    <text x="602" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">gpt-4o-mini · temp 0.5</text>
+    <text x="602" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">gpt-6-luna</text>
 
     <rect x="503" y="183" width="205" height="44" rx="8" fill="#191A17"/>
     <rect x="500" y="180" width="205" height="44" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
@@ -922,7 +922,7 @@
                         <ul class="project-stats flex flex-wrap gap-2 mb-4" aria-label="Key results"><li class="project-stat"><span class="project-stat-value">33</span> <span class="project-stat-label">weekly test questions</span></li><li class="project-stat"><span class="project-stat-value">10/min</span> <span class="project-stat-label">rate limit per IP</span></li><li class="project-stat"><span class="project-stat-value">2.0 s</span> <span class="project-stat-label">median reply time</span></li></ul>
                         <p class="project-tagline font-body text-base font-medium text-studio-ink leading-snug mb-8">The chat assistant on this site: it answers from this page, streams its replies, and guards its public API with rate limits and signed history.</p>
                         <ul class="project-points text-sm font-body text-studio-ink/85 space-y-2.5 leading-relaxed mb-8 list-disc pl-5">
-                            <li><strong class="font-semibold text-studio-ink">What it is:</strong> Built and deployed the AI assistant on this site: a Vercel serverless function that answers visitors' questions about my background with GPT-4o mini through OpenRouter, scoped to decline off-topic requests.</li>
+                            <li><strong class="font-semibold text-studio-ink">What it is:</strong> Built and deployed the AI assistant on this site: a Vercel serverless function that answers visitors' questions about my background with GPT-6 Luna through OpenRouter, scoped to decline off-topic requests.</li>
                             <li><strong class="font-semibold text-studio-ink">Grounding:</strong> Made the page itself the knowledge base: the function extracts the visible text of index.html into the system prompt, so the assistant stays in sync with every edit and there's no separate data to maintain. When a question is about a project, that project's case study is added too. <a href="/notes/page-as-knowledge-base.html" data-track="note-knowledge-base" class="font-semibold text-vine-600 underline underline-offset-2">Why no vector database &rarr;</a></li>
                             <li><strong class="font-semibold text-studio-ink">Security:</strong> Protected the public endpoint with an origin allowlist, a per-IP limit of 10 requests a minute shared across serverless instances through Upstash Redis (with an in-memory fallback), and caps on message and history length.</li>
                             <li><strong class="font-semibold text-studio-ink">Memory without a database:</strong> Kept multi-turn context without a database by HMAC-signing every reply; the server drops any history turn whose signature doesn't verify, so visitors can't forge what the assistant said. Covered by tests using Node's built-in test runner. <a href="/notes/signed-chat-history.html" data-track="note-signed-history" class="font-semibold text-vine-600 underline underline-offset-2">How it works &rarr;</a></li>
@@ -937,7 +937,7 @@
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Node.js</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Vercel Functions</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">OpenRouter</span>
-                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">GPT-4o mini</span>
+                        <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">GPT-6 Luna</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Upstash Redis</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">HMAC</span>
                         <span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-banana-50 text-studio-ink border-[1.5px] border-studio-ink">Prompt Engineering</span>

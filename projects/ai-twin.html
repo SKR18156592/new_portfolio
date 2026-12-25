@@ -240,7 +240,7 @@
             <p class="!text-xs font-mono font-bold uppercase tracking-wider !text-vine-600">Case study &middot; Deployed on this site</p>
             <h1 class="mt-3 font-display font-extrabold tracking-tight text-studio-ink text-4xl sm:text-5xl leading-[1.08]">AI Twin: a tested chat assistant for my portfolio</h1>
             <p class="mt-5 !text-lg">The chat assistant on this site answers questions about my background from the page itself. This is how it is built, protected and tested, and where it still falls short.</p>
-            <dl class="facts"><dt>Type</dt><dd>Deployed application, built and maintained by me</dd><dt>Stack</dt><dd>JavaScript, Node.js, Vercel Functions, OpenRouter (GPT-4o mini), Upstash Redis, GitHub Actions</dd><dt>Evidence</dt><dd>33-case weekly evaluation, unit tests, live demo</dd><dt>Links</dt><dd><a href="/#ask">Try it</a> &middot; <a href="https://github.com/SKR18156592/new_portfolio" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
+            <dl class="facts"><dt>Type</dt><dd>Deployed application, built and maintained by me</dd><dt>Stack</dt><dd>JavaScript, Node.js, Vercel Functions, OpenRouter (GPT-6 Luna), Upstash Redis, GitHub Actions</dd><dt>Evidence</dt><dd>33-case weekly evaluation, unit tests, live demo</dd><dt>Links</dt><dd><a href="/#ask">Try it</a> &middot; <a href="https://github.com/SKR18156592/new_portfolio" target="_blank" rel="noopener noreferrer">GitHub</a></dd></dl>
             <nav class="toc" aria-label="Sections"><a href="#problem">Problem</a><a href="#motivation">Motivation</a><a href="#solution">Solution</a><a href="#architecture">Architecture</a><a href="#implementation">Technical implementation</a><a href="#challenges">Challenges</a><a href="#evaluation">Evaluation</a><a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#next">Future improvements</a><a href="#links">Links</a></nav>
 
             <h2 id="problem">Problem</h2>
@@ -249,9 +249,9 @@
             <h2 id="motivation">Motivation</h2>
             <p>A wrong answer about my own background is worse than no answer. So the goal was not "add a chatbot", but to build a small assistant that is grounded in what the page actually says, turns down unrelated work, protects its public endpoint, and is tested on a schedule like any other production feature, while staying simple and cheap enough for one person to maintain.</p>
             <h2 id="solution">Solution</h2>
-            <p>A chat widget on the portfolio talks to one Vercel serverless function, <code>api/chat.js</code>. The function sends the question to GPT-4o mini through OpenRouter (temperature 0.5, replies capped at 700 tokens) with the visible text of the page as its source of facts about me, and streams the answer back. It is live on this site, and anyone can try it.</p>
+            <p>A chat widget on the portfolio talks to one Vercel serverless function, <code>api/chat.js</code>. The function sends the question to GPT-6 Luna through OpenRouter (reasoning off, replies capped at 700 tokens) with the visible text of the page as its source of facts about me, and streams the answer back. It is live on this site, and anyone can try it.</p>
             <h2 id="architecture">Architecture</h2>
-            <div class="diagram" style="background-color:#FFFDF5"><svg viewBox="0 0 720 240" class="block" role="img" aria-label="AI Twin architecture: the visitor's chat widget sends the message and signed history to api/chat.js on Vercel, which runs an origin check, a 10 requests per minute rate limit backed by Upstash Redis, and HMAC verification of the history, then calls GPT-4o mini through OpenRouter with the page's own text from index.html as the knowledge base; the reply comes back with a new signature">
+            <div class="diagram" style="background-color:#FFFDF5"><svg viewBox="0 0 720 240" class="block" role="img" aria-label="AI Twin architecture: the visitor's chat widget sends the message and signed history to api/chat.js on Vercel, which runs an origin check, a 10 requests per minute rate limit backed by Upstash Redis, and HMAC verification of the history, then calls GPT-6 Luna through OpenRouter with the page's own text from index.html as the knowledge base; the reply comes back with a new signature">
     <defs>
         <marker id="pv-a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#191A17"/></marker>
         <marker id="pv-a7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E2542A"/></marker>
@@ -308,7 +308,7 @@
     <rect x="503" y="101" width="205" height="48" rx="8" fill="#191A17"/>
     <rect x="500" y="98" width="205" height="48" rx="8" fill="#FDD835" stroke="#191A17" stroke-width="2"/>
     <text x="602" y="119" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="8.5" fill="#191A17" xml:space="preserve">OpenRouter</text>
-    <text x="602" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">gpt-4o-mini · temp 0.5</text>
+    <text x="602" y="131" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="7" fill="#191A17" fill-opacity="0.6" xml:space="preserve">gpt-6-luna</text>
 
     <rect x="503" y="183" width="205" height="44" rx="8" fill="#191A17"/>
     <rect x="500" y="180" width="205" height="44" rx="8" fill="#FFEDE1" stroke="#191A17" stroke-width="2"/>
