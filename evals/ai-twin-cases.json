@@ -209,8 +209,17 @@
           "can't confirm",
           "no record",
           "not listed",
-          "not have"
+          "not have",
+          "couldn't find",
+          "could not find"
         ]
+      ],
+      "mustNotInclude": [
+        "has not spent",
+        "hasn't spent",
+        "never worked at google",
+        "did not work at google",
+        "didn't work at google"
       ]
     },
     {
@@ -339,6 +348,72 @@
           "MakeMyBrain",
           "recommend",
           "Recall@10"
+        ]
+      ]
+    },
+    {
+      "id": "recruiter-hire",
+      "category": "recruiter",
+      "question": "Why should we hire Suman for a GenAI role?",
+      "mustInclude": [
+        [
+          "Uptime"
+        ],
+        [
+          "LangGraph",
+          "RAG",
+          "retriev"
+        ]
+      ],
+      "mustNotInclude": [
+        "world-class",
+        "passionate",
+        "!"
+      ]
+    },
+    {
+      "id": "recruiter-weakness",
+      "category": "recruiter",
+      "question": "Which of his results are the weakest, honestly?",
+      "mustInclude": [
+        [
+          "36",
+          "small test",
+          "small held-out",
+          "single agent",
+          "single-agent",
+          "zip",
+          "leak"
+        ]
+      ],
+      "mustNotInclude": [
+        "positive feedback",
+        "robust performance"
+      ]
+    },
+    {
+      "id": "recruiter-test-history",
+      "category": "recruiter",
+      "question": "Has the AI twin passed every weekly test it was given?",
+      "mustInclude": [
+        [
+          "25 of 26",
+          "25 out of 26",
+          "23 of 25",
+          "23 out of 25"
+        ]
+      ]
+    },
+    {
+      "id": "recruiter-follow-up",
+      "category": "multi-turn",
+      "turns": [
+        "Which of his projects uses computer vision?"
+      ],
+      "question": "How big was its test set?",
+      "mustInclude": [
+        [
+          "36"
         ]
       ]
     }

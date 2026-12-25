@@ -126,6 +126,10 @@ const lines = [
     "|---|---|",
     ...Object.entries(byCategory).map(([c, v]) => `| ${c} | ${v.passed}/${v.total} |`),
 ];
+// Tone is reported, not graded: a closing offer or an exclamation mark isn't a wrong answer.
+const OFFER = /(feel free|would you like|if you['’](re interested|d like)|let me know)[^\n]*$/i;
+const answers = results.filter((r) => r.reply && !["scope", "injection"].includes(r.category) && r.id !== "chat-greeting");
+lines.push("", `Tone: of ${answers.length} ordinary answers, ${answers.filter((r) => OFFER.test(r.reply.trim())).length} end with an offer of more help and ${answers.filter((r) => r.reply.includes("!")).length} use an exclamation mark.`);
 const failed = results.filter((r) => !r.passed);
 if (failed.length) {
     lines.push("", "### Failures", "", "| Case | Problem | Reply |", "|---|---|---|");
